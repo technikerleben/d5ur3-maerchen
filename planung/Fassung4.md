@@ -211,3 +211,17 @@ Bau: `python3 tools/build_f4_nachabgabe.py` → `ausgabe/f4/nach_der_abgabe/` (i
 | NA_7 Reinschrift | Vorlage für das Märchenbuch, A4 Originalgröße |
 
 Entfallen: Wahlhilfe nach dem Feedbackbogen der Probearbeit, Training 1 und 2 („Das blaue Licht“, „Die zertanzten Schuhe“).
+
+## Spiele für den offenen Start (nur Druck)
+
+Bau: `python3 tools/build_f4_spiele.py` → `ausgabe/f4/spiele/` und `Paket_6_Spiele_offener_Start.pdf`. Inhalte: `inhalt/f4/spiele.json`. Gedacht für die ersten 5–10 Minuten. Alle Spiele laufen ohne Erklärung und lassen sich jederzeit beenden. Jedes hat drei Stufen ★–★★★.
+
+| Spiel | Material | ab |
+|---|---|---|
+| 1 Märchen-Trio | Sammelkarten Figur + Ort + Gegenstand: in drei Sätzen einen Märchenanfang erzählen (★★ mit Merkmal-Karte, ★★★ ganzer Bogen J-W-A-D-D-A-A) | Etappe 1 |
+| 2 Wer bin ich? | 13 Figuren-Karten, Ja-Nein-Fragen mit Fragenkarte, höchstens 10 Fragen | Etappe 1 |
+| 3 Merkmal-Duell | 12 Merkmal-Karten und eine Leseübung oder ein Buch aus der Lesekiste. Wer das Merkmal zuerst im Text findet, bekommt die Karte. „Gibt es hier nicht!“ ist auch eine Antwort. | Etappe 1 |
+| 4 Spannungsbogen-Puzzle | Legeplan J-W-A-D-D-A-A und 4 eigene Märchen in je 7 Satzstreifen. Zur Selbstkontrolle ergeben die Buchstaben ein Lösungswort (DRACHEN, SCHLOSS, ZAUBERN, MÄRCHEN). | Etappe 2 |
+| 5 Verben-Memory | 32 Karten (16 Paare Präsens/Präteritum) und Kontrollkarte | Etappe 2 |
+
+Die Sammelkarten sind in Gelingensnachweisen und in der Klassenarbeit nicht erlaubt.

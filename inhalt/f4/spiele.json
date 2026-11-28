@@ -1,0 +1,346 @@
+{
+ "_hinweis": "Fassung 4 · Spiele für den offenen Start (nur Druck). Spiel 1–3 laufen mit den Märchen-Sammelkarten von C (41 Karten: 13 Figuren, 6 Orte, 10 Gegenstände, 12 Märchenmerkmale). Spiel 4 und 5 bringen eigenes Kartenmaterial mit. Gebaut mit tools/build_f4_spiele.py.",
+ "karten": {
+  "figuren": [
+   "der König",
+   "die Königin",
+   "der Prinz",
+   "die Prinzessin",
+   "das jüngste Kind",
+   "das arme Kind",
+   "die Hexe",
+   "die Fee",
+   "der Zwerg",
+   "der Riese",
+   "der Wolf",
+   "das sprechende Tier",
+   "die Stiefmutter"
+  ],
+  "orte": [
+   "der dunkle Wald",
+   "das Schloss",
+   "die kleine Hütte",
+   "der Turm",
+   "der Brunnen",
+   "der geheimnisvolle Berg"
+  ],
+  "gegenstaende": [
+   "der goldene Schlüssel",
+   "der Zauberspiegel",
+   "die goldene Kugel",
+   "der verzauberte Ring",
+   "der Zauberstab",
+   "die Spindel",
+   "der magische Apfel",
+   "die Siebenmeilenstiefel",
+   "der Schatz",
+   "der Zaubertrank"
+  ],
+  "merkmale": [
+   "die Zahl 3",
+   "die Zahl 7",
+   "die Magie",
+   "die Verwandlung",
+   "Gut und Böse",
+   "die Prüfung",
+   "die Belohnung",
+   "die Bestrafung",
+   "die unbestimmte Zeit",
+   "der unbestimmte Ort",
+   "„Es war einmal …“",
+   "„Und wenn sie nicht gestorben sind …“"
+  ]
+ },
+ "spiele": [
+  {
+   "nr": 1,
+   "titel": "Märchen-Trio",
+   "icon": "zwei",
+   "wer": "zu zweit",
+   "zeit": "5–10 Minuten",
+   "ab": "ab Etappe 1",
+   "brauchst": "Märchen-Sammelkarten: Figuren, Orte, Gegenstände (und Merkmale für ★★)",
+   "ziel": "Ihr erfindet blitzschnell Märchenanfänge.",
+   "schritte": [
+    "Legt die Karten in drei verdeckten Stapeln hin: **Figuren · Orte · Gegenstände**.",
+    "Kind A zieht von jedem Stapel eine Karte.",
+    "Kind A erzählt einen Märchenanfang in **drei Sätzen**. Alle drei Karten kommen darin vor.",
+    "Kind B hört zu und sagt: „Ich habe das Märchenmerkmal … gehört.“ Dann stellt es eine Frage: „Und wie geht es weiter?“",
+    "Wechselt."
+   ],
+   "starter": [
+    "Es war einmal …",
+    "… wollte …",
+    "Aber …"
+   ],
+   "stufen": [
+    "★ Drei Sätze mit drei Karten.",
+    "★★ Zieht zusätzlich eine **Merkmal-Karte**. Das Merkmal muss vorkommen.",
+    "★★★ Erzählt das ganze Märchen in sieben Sätzen: **J – W – A – D – D – A – A**."
+   ]
+  },
+  {
+   "nr": 2,
+   "titel": "Wer bin ich?",
+   "icon": "figur",
+   "wer": "zu zweit oder zu dritt",
+   "zeit": "5–10 Minuten",
+   "ab": "ab Etappe 1",
+   "brauchst": "Märchen-Sammelkarten: die 13 Figuren · diese Fragenkarte",
+   "ziel": "Ihr erratet eine Märchenfigur mit Ja-Nein-Fragen.",
+   "schritte": [
+    "Mischt die **Figuren-Karten** und legt sie verdeckt hin.",
+    "Kind A zieht eine Karte und hält sie an die Stirn, ohne hinzuschauen. Die anderen sehen die Figur.",
+    "Kind A stellt **Ja-Nein-Fragen**. Die anderen antworten nur mit „Ja“ oder „Nein“.",
+    "Wer die Figur mit **höchstens 10 Fragen** errät, bekommt die Karte.",
+    "Dann ist das nächste Kind dran."
+   ],
+   "fragen": [
+    "Bin ich gut?",
+    "Bin ich böse?",
+    "Kann ich zaubern?",
+    "Bin ich ein Mensch?",
+    "Bin ich ein Tier?",
+    "Bin ich groß?",
+    "Wohne ich in einem Schloss?",
+    "Wohne ich im Wald?",
+    "Gehöre ich zur königlichen Familie?",
+    "Bin ich arm?",
+    "Helfe ich anderen?",
+    "Werde ich am Ende bestraft?"
+   ],
+   "stufen": [
+    "★ Nutzt die Fragen von der Karte.",
+    "★★ Erfindet eigene Fragen.",
+    "★★★ Wer die Figur errät, nennt ein Märchen, in dem sie vorkommt."
+   ]
+  },
+  {
+   "nr": 3,
+   "titel": "Merkmal-Duell",
+   "icon": "lupe",
+   "wer": "zu zweit",
+   "zeit": "5–10 Minuten",
+   "ab": "ab Etappe 1",
+   "brauchst": "Märchen-Sammelkarten: die 12 Märchenmerkmale · ein Märchen (Leseübung oder Buch aus der Lesekiste)",
+   "ziel": "Ihr findet Märchenmerkmale im Text – wer ist schneller?",
+   "schritte": [
+    "Legt das Märchen zwischen euch. Mischt die **Merkmal-Karten** und legt sie verdeckt hin.",
+    "Dreht die oberste Karte um. Beide suchen das Merkmal im Text.",
+    "Wer es zuerst findet, zeigt mit dem Finger auf die Stelle und liest sie vor.",
+    "Stimmt es? Dann bekommt dieses Kind die Karte.",
+    "Ihr findet das Merkmal nicht? Sagt beide: **„Gibt es hier nicht!“** Die Karte kommt unter den Stapel. Nicht jedes Märchen hat alle Merkmale."
+   ],
+   "stufen": [
+    "★ Sucht nur in einem kurzen Abschnitt.",
+    "★★ Nennt die Zeile: „Zeile 4: …“",
+    "★★★ Erklärt: „Das ist das Merkmal …, weil …“"
+   ]
+  },
+  {
+   "nr": 4,
+   "titel": "Spannungsbogen-Puzzle",
+   "icon": "bogen",
+   "wer": "allein oder zu zweit",
+   "zeit": "5–10 Minuten",
+   "ab": "ab Etappe 2",
+   "brauchst": "Legeplan · Umschlag mit sieben Satzstreifen",
+   "ziel": "Ihr bringt ein Märchen in die richtige Reihenfolge.",
+   "schritte": [
+    "Nehmt einen Umschlag. Darin sind sieben Satzstreifen von **einem** Märchen.",
+    "Lest alle Streifen.",
+    "Legt sie auf den Legeplan: **J – W – A – D – D – A – A**. Die Signalwörter helfen euch.",
+    "Lest das Märchen von oben nach unten vor.",
+    "**Prüfen:** Lest die kleinen Buchstaben rechts von oben nach unten. Ergibt sich ein Märchenwort? Dann stimmt eure Reihenfolge!"
+   ],
+   "stufen": [
+    "★ Ein Märchen legen.",
+    "★★ Zwei Umschläge mischen und beide Märchen legen.",
+    "★★★ Erzählt das Märchen danach ohne Streifen weiter: Was passiert am nächsten Tag?"
+   ]
+  },
+  {
+   "nr": 5,
+   "titel": "Verben-Memory",
+   "icon": "eins",
+   "wer": "zu zweit bis zu viert",
+   "zeit": "5–10 Minuten",
+   "ab": "ab Etappe 2",
+   "brauchst": "32 Memory-Karten · Kontrollkarte",
+   "ziel": "Ihr findet Verben in Gegenwart und Vergangenheit.",
+   "schritte": [
+    "Mischt die Karten und legt sie verdeckt in Reihen hin.",
+    "Wer dran ist, dreht zwei Karten um und liest sie laut vor.",
+    "Passen sie zusammen (zum Beispiel **gehen – ging**)? Dann darfst du sie behalten und noch einmal.",
+    "Passen sie nicht? Dreh sie wieder um. Das nächste Kind ist dran.",
+    "Am Ende prüft ihr eure Paare mit der Kontrollkarte."
+   ],
+   "stufen": [
+    "★ Mit offenen Karten Paare suchen.",
+    "★★ Klassisches Memory.",
+    "★★★ Wer ein Paar findet, sagt einen Märchensatz damit: „Der Prinz **ging** in den Wald.“"
+   ]
+  }
+ ],
+ "verben": [
+  [
+   "gehen",
+   "ging"
+  ],
+  [
+   "kommen",
+   "kam"
+  ],
+  [
+   "rufen",
+   "rief"
+  ],
+  [
+   "sprechen",
+   "sprach"
+  ],
+  [
+   "sehen",
+   "sah"
+  ],
+  [
+   "laufen",
+   "lief"
+  ],
+  [
+   "finden",
+   "fand"
+  ],
+  [
+   "nehmen",
+   "nahm"
+  ],
+  [
+   "geben",
+   "gab"
+  ],
+  [
+   "fliegen",
+   "flog"
+  ],
+  [
+   "schlafen",
+   "schlief"
+  ],
+  [
+   "fallen",
+   "fiel"
+  ],
+  [
+   "sitzen",
+   "saß"
+  ],
+  [
+   "stehen",
+   "stand"
+  ],
+  [
+   "singen",
+   "sang"
+  ],
+  [
+   "trinken",
+   "trank"
+  ]
+ ],
+ "puzzle": [
+  {
+   "titel": "Der Müllerssohn und der Drache",
+   "symbol": "★",
+   "wort": "DRACHEN",
+   "saetze": [
+    "Es war einmal ein armer Müllerssohn.",
+    "Er wollte die Königstochter heiraten.",
+    "Aber der König verlangte eine goldene Feder von dem Drachen auf dem Berg.",
+    "Da wanderte der Müllerssohn sieben Tage lang bis zum Berg.",
+    "Plötzlich stand der Drache vor ihm und spuckte Feuer.",
+    "Also sang der Müllerssohn ein Lied, bis der Drache einschlief, und zog ihm leise eine Feder aus.",
+    "Er brachte die Feder zum König und feierte Hochzeit mit der Königstochter."
+   ]
+  },
+  {
+   "titel": "Der Zauberfisch",
+   "symbol": "☾",
+   "wort": "SCHLOSS",
+   "saetze": [
+    "Es war einmal eine arme Fischersfrau.",
+    "Sie wünschte sich ein warmes Haus für ihre Kinder.",
+    "Aber der Winter kam, und sie hatte kein Geld.",
+    "Da fing sie einen kleinen Fisch, der sprechen konnte und ihr Hilfe versprach.",
+    "Plötzlich packte der gierige Händler den Fisch und wollte ihn verkaufen.",
+    "Doch der Fisch sprang zurück ins Meer und verwandelte den Händler in einen Stein.",
+    "Am nächsten Morgen stand ein Häuschen am Strand, und die Frau lebte glücklich darin."
+   ]
+  },
+  {
+   "titel": "Die Prinzessin im Turm",
+   "symbol": "♛",
+   "wort": "ZAUBERN",
+   "saetze": [
+    "Es war einmal eine Prinzessin, die in einem hohen Turm wohnte.",
+    "Sie wollte so gern den Wald und die Blumen sehen.",
+    "Aber eine Hexe hatte die Tür verschlossen und den goldenen Schlüssel versteckt.",
+    "Da bat die Prinzessin einen Raben, den Schlüssel zu suchen.",
+    "Als der Rabe den Schlüssel brachte, kam plötzlich die Hexe mit ihrem Zauberstab die Treppe herauf.",
+    "Schnell schloss die Prinzessin auf, und der Zauberstab fiel hinunter und zerbrach.",
+    "Von da an lebte die Prinzessin frei, und die Hexe kam nie wieder."
+   ]
+  },
+  {
+   "titel": "Der Zwerg und das Korn",
+   "symbol": "✿",
+   "wort": "MÄRCHEN",
+   "saetze": [
+    "Es war einmal ein kleiner Zwerg, der allein in einer Hütte lebte.",
+    "Er wollte ein großes Fest für alle Tiere des Waldes geben.",
+    "Aber ein Riese hatte das ganze Korn aus dem Dorf gestohlen.",
+    "Da ging der Zwerg dreimal zum Riesen und bat freundlich um das Korn.",
+    "Beim dritten Mal packte der Riese ihn und wollte ihn in einen Sack stecken.",
+    "Doch der Zwerg sprach einen Zauberspruch, und der Riese schrumpfte so klein wie eine Maus.",
+    "Nun hatten alle genug Brot, und das Fest dauerte drei Tage lang."
+   ]
+  }
+ ],
+ "legeplan": [
+  [
+   "J",
+   "jemand",
+   "Es war einmal …"
+  ],
+  [
+   "W",
+   "wollte",
+   "wünschte sich"
+  ],
+  [
+   "A",
+   "aber",
+   "Aber … · Doch …"
+  ],
+  [
+   "D",
+   "dann",
+   "Da … · dreimal"
+  ],
+  [
+   "D",
+   "Höhepunkt",
+   "Plötzlich …"
+  ],
+  [
+   "A",
+   "Lösung",
+   "Also … · Schnell …"
+  ],
+  [
+   "A",
+   "Schluss",
+   "Nun … · glücklich"
+  ]
+ ]
+}

@@ -484,7 +484,7 @@ def pruefe_seiten(b: f2.Bau):
     import re
     n = 0
     for pdf in sorted(AUS.rglob("*.pdf")):
-        if pdf.name.startswith(("Gesamtpaket", "Paket_")) or "Reinschrift" in pdf.name or "_teile" in pdf.parts or "pakete" in pdf.parts:
+        if pdf.name.startswith(("Gesamtpaket", "Paket_")) or "Reinschrift" in pdf.name or "Memorykarten" in pdf.name or "_teile" in pdf.parts or "pakete" in pdf.parts:
             continue
         d = fitz.open(pdf)
         for i, pg in enumerate(d):
