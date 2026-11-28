@@ -72,7 +72,7 @@ Stand: 28.11.2026 · nach Absprache mit den Kolleg:innen · ersetzt Fassung 3
 | Teil | Dateien |
 |---|---|
 | Lernweg | `Lernweg_F4_A4.pdf` (1 Seite, Struktur der Kollegin) |
-| Plakat | `Plakat_Wo_stehe_ich_A3.pdf` (A3 quer): Start, Etappe 1, Etappe 2, Klassenarbeit, Nach der Abgabe, Wahlzeit – die Kinder hängen ihre Klammer weiter |
+| Plakat | `Plakat_Wo_stehe_ich_Streifen_A4.pdf`: Titelblatt (A4 quer) und 6 Streifen, 3 je A4-Seite (Start, Etappe 1, Etappe 2, Klassenarbeit, Nach der Abgabe, Wahlzeit). Auseinanderschneiden, oben auf ein Trägerplakat kleben; die Kinder klemmen ihre Klammer seitlich ans Feld |
 | Etappe 1 | **GN1 digital** (`apps/gn1-digital`): Variante A jetzt „Das Lämmchen und das Fischchen“, weil „Die Sterntaler“ Leseübung 1 ist. Dazu GN1 A/B auf Papier als Ersatz, Erwartungshorizont, Förderpaket 1 mit GN1F |
 | Etappe 2 | `Etappe2_Bilder_im_Kopf_A4.pdf` („Jorinde und Joringel“, zu zweit, Arbeitsseite), **GN2 A/B neu**, Erwartungshorizont, Förderpaket 2 |
 | Klassenarbeit | `KA_0_Auftrag` (Situation, So arbeitest du, Auftrag, Wahl des Anfangs, Bewertungskriterien), 5 Anfänge als normale und als F-Fassung mit Schreibrahmen, `KA_Erwartungshorizonte` (je Anfang: Anknüpfung, Aufgabe 1, K1–K6, Original-Ende zum Vergleich), `KA_Bewertungsbogen` |

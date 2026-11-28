@@ -340,27 +340,59 @@ def zeitplan_html() -> str:
         "<p style='margin-top:2mm'>Bei viel Krankheit und dadurch zu wenig Schreibzeit wird eine Sonderlösung gefunden.</p>") % (KA["abgabe"], rows))
 
 
-def plakat_html() -> str:
-    """Plakat „Wo stehe ich?“ (A3 quer): jede Spalte ein Block des Lernwegs, jedes Feld ein Ort für die Klammer."""
-    feld = lambda i, t, frei=False: "<div class='feld%s'>%s %s</div>" % (" frei" if frei else "", sym(i, 9), t)  # noqa: E731
-    sp = [
-        ("Start", "Lernweg holen, Klammer beschriften", feld("klammer", "Startklar")),
-        ("Etappe 1", "Märchenmerkmale", feld("zwei", "zu zweit: „Frau Holle“") + feld("eins", "Quiz mit meinem Märchen") + feld("haken", "Nachweis 1 am Laptop")),
-        ("Etappe 2", "Spannungsbogen und spannend erzählen", feld("eins", "Schreibplan für mein Märchen") + feld("zwei", "zu zweit: Bilder im Kopf") + feld("haken", "Nachweis 2")),
-        ("Klassenarbeit", "nur in der Schule · Abgabe bis %s" % esc(KA["abgabe"]), feld("stern", "Anfang gewählt") + feld("plan", "geplant") + feld("eins", "ich schreibe") + feld("haken", "geprüft und abgegeben")),
-        ("Nach der Abgabe", "ohne Note", feld("zwei", "Schreibkonferenz") + feld("eins", "Kopie überarbeitet")),
-        ("Wahlzeit", "freiwillig", feld("buch", "P1 Märchenbuch", True) + feld("lesen", "P2 Vorlesen", True) + feld("figur", "P3 Umformen", True)),
+def plakat_spalten() -> list:
+    """Spalten des Plakats „Wo stehe ich?“: (Titel, Untertitel, [(Symbol, Feld, freiwillig)])."""
+    return [
+        ("Start", "Lernweg holen, Klammer beschriften", [("klammer", "Startklar", False)]),
+        ("Etappe 1", "Märchenmerkmale", [("zwei", "zu zweit: „Frau Holle“", False), ("eins", "Quiz mit meinem Märchen", False), ("haken", "Nachweis 1 am Laptop", False)]),
+        ("Etappe 2", "Spannungsbogen, spannend erzählen", [("eins", "Schreibplan für mein Märchen", False), ("zwei", "zu zweit: Bilder im Kopf", False), ("haken", "Nachweis 2", False)]),
+        ("Klassenarbeit", "Abgabe bis %s" % KA["abgabe"], [("stern", "Anfang gewählt", False), ("plan", "geplant", False), ("eins", "ich schreibe", False), ("haken", "geprüft und abgegeben", False)]),
+        ("Nach der Abgabe", "ohne Note", [("zwei", "Schreibkonferenz", False), ("eins", "Kopie überarbeitet", False)]),
+        ("Wahlzeit", "freiwillig", [("buch", "P1 Märchenbuch", True), ("lesen", "P2 Vorlesen", True), ("figur", "P3 Umformen", True)]),
     ]
-    spalten = "".join("<div class=spalte><h2>%s</h2><div class=w>%s</div>%s</div>" % (esc(a), b, c) for a, b, c in sp)
-    return doc(f2.PLAKAT_CSS, (
-        "<div style='display:flex;justify-content:space-between;align-items:flex-end'><h1>Wo stehe ich?</h1>"
-        "<div style='font-size:18pt;max-width:55%%'>%s Häng deine Klammer an den Schritt, an dem du gerade arbeitest.<br>"
-        "%s Partner gesucht? Arbeite mit einem anderen Kind, das gleich weit ist wie du.</div></div><div class=raster>%s</div>")
-        % (sym("klammer", 9), sym("zwei", 9), spalten))
+
+
+STREIFEN_CSS = F2_CSS + """
+@page{size:A4 portrait;margin:6mm 0 12mm 0}
+body{font-size:16pt}
+.blatt{display:grid;grid-template-columns:repeat(3,1fr);height:278mm}
+.streifen{border-left:1.2pt dashed #555;border-right:1.2pt dashed #555;padding:0 5mm;display:flex;flex-direction:column;gap:3mm;position:relative}
+.streifen+.streifen{border-left:none}
+.kleben{height:16mm;border:1pt dotted #777;border-radius:2mm;display:flex;align-items:center;justify-content:center;font-size:14pt;color:#555;margin-top:1mm}
+.streifen h2{font-size:24pt;line-height:1.05;text-align:center;margin:1mm 0 0}
+.streifen .w{font-size:14pt;color:#333;text-align:center;line-height:1.2;min-height:11mm}
+.feld{flex:1;max-height:58mm;border:2pt solid #111;border-radius:3mm;padding:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;text-align:center;font-size:17pt;font-weight:700;line-height:1.15}
+.feld.frei{border-style:dashed}
+.schere{position:absolute;top:-1mm;left:-3.6mm;font-size:14pt;background:#fff}
+"""
+
+
+def plakat_streifen_html(spalten) -> str:
+    st = []
+    for k, (t, w, felder) in enumerate(spalten):
+        ff = "".join("<div class='feld%s'>%s<span>%s</span></div>" % (" frei" if fr else "", sym(i, 11), esc(x)) for i, x, fr in felder)
+        st.append("<div class=streifen>%s<div class=kleben>hier festkleben</div><h2>%s</h2><div class=w>%s</div>%s</div>"
+                  % ("<span class=schere>✂</span>" if k == 0 else "", esc(t), esc(w), ff))
+    return doc(STREIFEN_CSS, "<div class=blatt>%s</div>" % "".join(st))
+
+
+def plakat_titel_html() -> str:
+    css = F2_CSS + "@page{size:A4 landscape;margin:12mm 14mm 14mm 14mm}h1{font-size:72pt;margin-bottom:8mm}.h{font-size:24pt;line-height:1.4;margin-bottom:4mm}"
+    return doc(css, ("<h1>Wo stehe ich?</h1><div class=h>%s Häng deine Klammer an den Schritt, an dem du gerade arbeitest.</div>"
+                     "<div class=h>%s Partner gesucht? Arbeite mit einem anderen Kind, das gleich weit ist wie du.</div>"
+                     "<div class=h style='font-size:16pt;color:#333;margin-top:10mm'>Für die Lehrkraft: Die Streifen auseinanderschneiden, oben mit Klebeband "
+                     "auf ein Trägerplakat kleben, mit etwas Abstand. Die Klammern kommen seitlich an das Feld.</div>") % (sym("klammer", 12), sym("zwei", 12)))
 
 
 def bau_raum(b: f2.Bau):
-    b.mach(plakat_html(), AUS / "Plakat_Wo_stehe_ich_A3.pdf", "Plakat", 14, 1)
+    sp = plakat_spalten()
+    teile = [b.mach(plakat_titel_html(), AUS / "_plakat_titel.pdf", "Plakat", 14, 1),
+             b.mach(plakat_streifen_html(sp[:3]), AUS / "_plakat_s1.pdf", "Plakat", 14, 1),
+             b.mach(plakat_streifen_html(sp[3:]), AUS / "_plakat_s2.pdf", "Plakat", 14, 1)]
+    verbinde(teile, AUS / "Plakat_Wo_stehe_ich_Streifen_A4.pdf")
+    for t in teile:
+        t.unlink()
+    (AUS / "Plakat_Wo_stehe_ich_A3.pdf").unlink(missing_ok=True)
     b.mach(lernweg_html(), AUS / "Lernweg_F4_A4.pdf", "Lernweg", 11, 1)
     b.mach(zeitplan_html(), AUS / "Zeitplan_F4_Lehrkraft_A4.pdf", "Zeitplan", 11, 1)
 
@@ -379,7 +411,7 @@ EXTERN_DRUCK = [
 
 
 def druck_liste() -> list[tuple]:
-    r = [("Raum", "Plakat_Wo_stehe_ich_A3.pdf", "A3 quer, einseitig", "1 je Raum", "dazu Wäscheklammern mit Namen"),
+    r = [("Raum", "Plakat_Wo_stehe_ich_Streifen_A4.pdf", "A4, einseitig, 3 Seiten", "1 je Raum", "Titel + 2 Seiten mit je 3 Streifen: auseinanderschneiden, oben auf ein Trägerplakat kleben; Klammern seitlich ans Feld"),
          ("Kinder", "Lernweg_F4_A4.pdf", "A4, einseitig", "je Kind 1", "zu Beginn; bleibt in der Mappe"),
          ("Etappe 1", "etappe1/GN1_A_A4.pdf", "A4, beidseitig", "nur als Ersatz", "GN1 läuft am Laptop (apps/gn1-digital)"),
          ("Etappe 1", "etappe1/GN1_B_A4.pdf", "A4, beidseitig", "nur als Ersatz", ""),
