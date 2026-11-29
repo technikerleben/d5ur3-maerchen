@@ -224,6 +224,12 @@ def folien():
         "<p class='sm'>Deutsch · Jahrgang 5 · höchstens 10 Minuten pro Input</p>"
         "<div class='notes'><ul><li>Übersicht über alle Inputs: <b>G</b>. Direkt zu einem Input: Menü (<b>M</b>) → Teil 1–5 (Teil 0 = Start).</li>"
         "<li>Prinzip: Ich zeige, was in meinem Kopf passiert – nicht das Merkblatt erklären.</li></ul></div></section>")
+    out.append("<section class='slide full' data-title='Offener Start'>"
+               "<img src='assets/img/offener_start.webp' alt='Plakat Offener Start: 1 Lernbuddy und Folienstift auf den Tisch, 2 Energie ausfüllen, "
+               "3 Logbuch auf den Tisch, 4 Mappe und Etui auf den Tisch, 5 Märchenspiele holen und gemeinsam spielen. Ruhige Atmosphäre schaffen.'>"
+               "<p class='src'>Bild: KI-generiert</p>"
+               "<div class='notes'><ul><li>Offener Start: Die Kinder richten ihren Platz ein (Lernbuddy, Energie, Logbuch, Mappe).</li>"
+               "<li>Wer fertig ist, holt ein Märchenspiel. Ruhige Atmosphäre.</li></ul></div></section>")
     karten = "".join("<div class='ip'><span class='n'>%d</span><span class='t'>%s</span><span class='w'>%s</span></div>"
                      % (i["nr"], esc(i["titel"]), esc(i["wann"])) for i in D["inputs"])
     out.append("<section class='slide' data-title='Die fünf Inputs'><p class='label'>Überblick</p><h2 class='h'>Fünf Inputs – <em>ein Prinzip.</em></h2>"

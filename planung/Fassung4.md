@@ -169,7 +169,7 @@ Keine Lösungen zu Gelingensnachweisen und Klassenarbeit. Die Blattnummern stehe
 
 Gebaut wird mit `tools/build_inputs_f4.py`: Inhalt `inhalt/f4/inputs_laut.json`, Vorlage `tools/vorlagen/html_vortrag.html` (Kern unverändert).
 
-**Folien:** Titel und Überblick, dann für jeden Input:
+**Folien:** Titel, Bild „Offener Start“, Überblick, dann für jeden Input:
 1. Kapitelfolie
 2. Mein Ziel heute: Vorschlag für den Lernbuddy mit Kurzform (Merkmale finden · Märchen in 7 Sätzen · Stelle spannend machen · Ende planen · Tipps geben, überarbeiten), dazu woran merke ich es und welche Strategie hilft
 3. Mein Auftrag
