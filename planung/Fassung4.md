@@ -171,13 +171,14 @@ Gebaut wird mit `tools/build_inputs_f4.py`: Inhalt `inhalt/f4/inputs_laut.json`,
 
 **Folien:** Titel und Überblick, dann für jeden Input:
 1. Kapitelfolie
-2. Mein Auftrag
-3. Strategie erklärt: Prüffragen, Signale, wann sie hilft
-4. Ich denke laut: Mit jedem Klick werden die Textstelle markiert, die Gedankenblase gezeigt und das Ergebnis erweitert. Ein Irrtum wird gezeigt und korrigiert.
-5. So klingt lautes Denken
-6. Jetzt ihr
+2. Mein Ziel heute: Vorschlag für den Lernbuddy (Ziel, woran merke ich es, welche Strategie hilft)
+3. Mein Auftrag
+4. Strategie erklärt: Prüffragen, Signale, wann sie hilft
+5. Ich denke laut: Mit jedem Klick werden die Textstelle markiert, die Gedankenblase gezeigt und das Ergebnis erweitert. Ein Irrtum wird gezeigt und korrigiert.
+6. So klingt lautes Denken
+7. Jetzt ihr
 
-Insgesamt 34 Folien, jeder Input ist ein Abschnitt.
+Insgesamt 39 Folien, jeder Input ist ein Abschnitt.
 
 **Steuerung (wie in allen Vorträgen):**
 - → / Leertaste weiter, ← zurück

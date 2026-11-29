@@ -64,11 +64,24 @@ html[data-theme=k53] .dotted li::before{background:var(--o400);border:2px solid 
 html[data-theme=k53] #progress .tick{background:var(--b300)}
 
 /* Übersicht */
-.inputs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .ip{background:#fff;border-radius:24px;padding:28px 24px;border-top:10px solid var(--b600);box-shadow:0 6px 18px rgba(36,86,136,.12);display:flex;flex-direction:column;gap:12px;min-height:330px}
 .ip .n{font:700 84px/1 var(--f-display);color:var(--b600)}
-.ip .t{font:700 34px/1.15 var(--f-text);color:var(--ink)}
+.ip .t{font:700 32px/1.15 var(--f-text);color:var(--ink);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .ip .w{font:500 24px/1.3 var(--f-text);color:var(--muted);margin-top:auto}
+
+/* Ziel für den Lernbuddy */
+.ziel{background:#fff;border:4px solid var(--b600);border-radius:28px;padding:30px 44px;margin-bottom:30px;box-shadow:0 6px 18px rgba(36,86,136,.12)}
+.ziel .zk{font:700 22px var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--b600);margin-bottom:10px}
+.ziel .zk::before{content:"✎ "}
+.ziel .zt{font:600 50px/1.25 var(--f-text);color:var(--ink)}
+.zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.zbox{background:var(--m50);border-left:14px solid var(--m600);border-radius:24px;padding:22px 30px}
+.zbox.s{background:var(--b50);border-left-color:var(--b600)}
+.zbox h3{font:700 22px var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--m800);margin:0 0 8px}
+.zbox.s h3{color:var(--b600)}
+.zbox p{font:500 32px/1.3 var(--f-text);color:var(--ink);margin:0}
+.read .zgrid{grid-template-columns:1fr}
 
 /* Auftrag */
 .situation{background:linear-gradient(135deg,var(--o50),var(--o100));border-left:14px solid var(--o600);border-radius:24px;padding:36px 44px;font:500 44px/1.35 var(--f-text);color:var(--ink);margin-bottom:28px}
@@ -218,6 +231,14 @@ def folien():
                    "<p class='chap-no' aria-hidden='true'>%d</p><p class='label'>Input %d · %s</p><h2 class='h'>%s</h2>"
                    "<div class='notes'><p><b>Hinweis:</b> %s</p></div></section>"
                    % (esc(kopf), n, esc(i["titel"]), n, n, esc(i["wann"]), esc(i["titel"]), md(i["hinweis"])))
+        lb = i["lernbuddy"]
+        out.append("<section class='slide' data-title='%s'><p class='label'>%s</p><h2 class='h'>Mein Ziel <em>heute</em></h2>"
+                   "<div class='ziel'><div class='zk'>Vorschlag für deinen Lernbuddy</div><div class='zt'>%s</div></div>"
+                   "<div class='zgrid'><div class='zbox step'><h3>✓ Daran merke ich es</h3><p>%s</p></div>"
+                   "<div class='zbox s step'><h3>Diese Strategie hilft mir</h3><p>%s</p></div></div>"
+                   "<div class='notes'><ul><li>Ziel vorlesen. Die Kinder schreiben es in den Lernbuddy – gern in eigenen Worten.</li>"
+                   "<li>Klick: Woran merke ich, dass ich es geschafft habe?</li><li>Klick: Welche Strategie hilft? Sie wird gleich erklärt.</li></ul></div></section>"
+                   % (esc("%d · Mein Ziel heute" % n), esc(kopf), md(lb["ziel"]), md(lb["merke"]), md(lb["strategie"])))
         for fo in i["folien"]:
             nr += 1
             t, lab = fo["typ"], "<p class='label'>%s</p>" % esc(kopf)

@@ -523,8 +523,9 @@ def skript_html(n: int) -> str:
     return doc(GN_CSS + "body{font-size:11.5pt}table{font-size:11.5pt;width:100%;border-collapse:collapse}td{border:1pt solid #999;padding:1.1mm 2mm;vertical-align:top}", (
         "<div class=meta>Lehrkraft · Skript · %s</div><h1>Input %d · %s</h1>"
         "<p style='margin-bottom:2mm'><b>Präsentation:</b> apps/inputs (Menü M → Teil %d springt zu diesem Input · S öffnet die Sprechernotizen) · höchstens 10 Minuten · "
-        "⚠ = hier den Irrtum zeigen und laut korrigieren.</p><p style='margin-bottom:3mm'><b>Hinweis:</b> %s</p><table>%s</table>")
-        % (esc(i["wann"]), n, esc(i["titel"]), n + 1, md(i["hinweis"]), "".join(rows)))
+        "⚠ = hier den Irrtum zeigen und laut korrigieren.</p><p style='margin-bottom:2mm'><b>Hinweis:</b> %s</p>"
+        "<p style='margin-bottom:3mm'><b>Ziel für den Lernbuddy (erste Folie):</b> %s · <i>Daran merke ich es:</i> %s · <i>Strategie:</i> %s</p><table>%s</table>")
+        % (esc(i["wann"]), n, esc(i["titel"]), n + 1, md(i["hinweis"]), md(i["lernbuddy"]["ziel"]), md(i["lernbuddy"]["merke"]), md(i["lernbuddy"]["strategie"]), "".join(rows)))
 
 
 def bau_skripte(b: f2.Bau):
