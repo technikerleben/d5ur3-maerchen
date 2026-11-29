@@ -68,4 +68,4 @@ Unterrichtsreihe 3 im Jahrgang 5 (Aufgabentyp 6, produktionsorientiertes Schreib
 
 ## Online
 
-https://d5ur3-maerchen.vercel.app – Startseite mit GN1 digital (`apps/gn1-digital/`) und Kontroll-Kiosk (`apps/kontroll-kiosk/`). Vercel baut automatisch bei jedem Push auf `main`.
+https://d5ur3-maerchen.vercel.app – Startseite mit GN1 digital (`apps/gn1-digital/`), Kontroll-Kiosk (`apps/kontroll-kiosk/`), Märchen-Beat (`apps/maerchen-beat/`) und den digitalen Spielen für den offenen Start: Spannungsbogen-Puzzle (`apps/spannungsbogen-puzzle/`) und Verben-Memory (`apps/verben-memory/`), gebaut mit `python3 tools/build_f4_spiele_digital.py` aus `inhalt/f4/spiele.json`. Vercel baut automatisch bei jedem Push auf `main`.

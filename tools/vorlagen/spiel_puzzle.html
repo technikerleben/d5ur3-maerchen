@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spannungsbogen-Puzzle · Märchen</title>
+<style>
+__FONTS__
+/* Märchen-Karten: weiße Karten mit Tuscherand und gestricheltem Innenrahmen, HBG-SRL-Farben.
+   Bedienung: Streifen antippen, dann Feld antippen (iPad) oder ziehen (Maus). */
+:root{--bg:#F5F4F1;--paper:#fff;--ink:#1E2A35;--muted:#5A6A78;--edge:#2C3D4C;--frame:#6A8599;
+--slate:#3E5668;--slate-d:#2C3D4C;--slate-p:#D0DCE6;--slate-g:#EEF3F7;
+--rust:#D97A4A;--rust-d:#9E4E22;--rust-p:#F5DDD1;--rust-g:#FBF0EB;
+--sage:#7DBB6F;--sage-d:#4D8B3F;--sage-p:#DDF0D8;--sage-g:#F0FAF0;
+--fh:Gagalin,Andika,system-ui,sans-serif;--fb:Andika,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.4 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--fh);font-weight:700;margin:0;line-height:1.1}
+button{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--edge);border-radius:12px;min-height:46px;padding:6px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:clamp(28px,3.6vw,40px);color:var(--slate-d);flex:1}
+.home{text-decoration:none;color:var(--slate);font-weight:700;border:2px solid var(--edge);border-radius:12px;padding:8px 14px;background:var(--paper)}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);position:relative}
+.card::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--frame);border-radius:12px;pointer-events:none;opacity:.7}
+.ziel{padding:16px 20px;margin-bottom:18px}
+.ziel b{color:var(--rust-d)}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.modes button[aria-pressed=true],.env[aria-pressed=true]{border-color:var(--rust);background:var(--rust-g);box-shadow:4px 4px 0 var(--rust-d)}
+.envs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.env{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 16px 22px;text-align:center;border-width:3px;border-radius:18px;box-shadow:5px 5px 0 var(--edge);min-height:170px;justify-content:center;background:var(--paper) linear-gradient(160deg,transparent 0 62%,var(--slate-g) 62%)}
+.env .sy{font-size:48px;line-height:1;color:var(--rust-d)}
+.env strong{font-family:var(--fh);font-size:22px;line-height:1.2}
+.env small{color:var(--muted);font-size:16px}
+.hint{color:var(--muted);font-size:16px;margin:14px 0 0}
+
+/* Spielfeld */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar .sp{flex:1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button[aria-selected=true]{background:var(--slate);color:#fff;border-color:var(--slate-d)}
+.go{background:var(--rust-d);border-color:var(--rust-d);color:#fff;font-weight:700;box-shadow:3px 3px 0 var(--edge)}
+.play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+.plan{padding:14px}
+.plan h2{font-size:22px;padding:4px 8px 10px;color:var(--slate-d)}
+.row{display:grid;grid-template-columns:48px 118px minmax(0,1fr);gap:10px;align-items:stretch;margin-bottom:8px}
+.lt{display:grid;place-items:center;font-family:var(--fh);font-size:30px;font-weight:700;color:#fff;background:var(--slate);border-radius:12px}
+.sig{display:flex;flex-direction:column;justify-content:center;line-height:1.15;font-size:15px;color:var(--muted)}
+.sig b{font-size:18px;color:var(--ink)}
+.slot{min-height:64px;border:2.5px dashed var(--frame);border-radius:12px;display:flex;align-items:stretch;background:var(--slate-g);cursor:pointer}
+.slot.target{border-color:var(--rust);background:var(--rust-g)}
+.slot .strip{flex:1;margin:-2.5px;box-shadow:none}
+.pool{padding:16px}
+.pool h2{font-size:20px;color:var(--slate-d);margin-bottom:10px}
+.pool .list{display:flex;flex-direction:column;gap:10px;min-height:60px}
+.pool.target{outline:3px dashed var(--rust);outline-offset:-6px}
+.strip{display:flex;align-items:center;gap:10px;background:var(--paper);border:2.5px solid var(--edge);border-radius:12px;padding:8px 10px;cursor:pointer;box-shadow:3px 3px 0 var(--edge);font-size:18px;line-height:1.3;text-align:left;user-select:none;touch-action:manipulation}
+.strip .sy{font-size:20px;color:var(--rust-d);flex:none;width:22px;text-align:center}
+.strip .tx{flex:1}
+.strip .bu{flex:none;width:30px;height:30px;border:1.5px solid var(--muted);border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--muted)}
+.strip.sel{border-color:var(--rust);background:var(--rust-g);box-shadow:4px 4px 0 var(--rust-d);transform:translate(-1px,-1px)}
+.empty{color:var(--muted);font-size:16px;padding:6px 2px}
+.check{margin-top:12px;padding:14px 18px;border-radius:14px;font-size:18px}
+.check.ok{background:var(--sage-p);border:2.5px solid var(--sage-d)}
+.check.no{background:var(--rust-g);border:2.5px solid var(--rust)}
+.check.info{background:var(--slate-g);border:2.5px solid var(--frame)}
+.word{font-family:var(--fh);font-size:30px;letter-spacing:.18em;color:var(--slate-d);margin:4px 0}
+.ok .word{color:var(--sage-d)}
+.story{margin-top:10px;background:var(--paper);border-radius:12px;padding:12px 16px;line-height:1.55}
+.plan.done .slot{border-style:solid;border-color:var(--sage-d);background:var(--sage-g)}
+.plan.done .lt{background:var(--sage-d)}
+@media(max-width:560px){.row{grid-template-columns:40px minmax(0,1fr)}.sig{grid-column:2}.slot{grid-column:1/-1}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Spannungsbogen-Puzzle</h1><a class="home" href="../../">‹ Startseite</a></div>
+
+  <section id="start">
+    <div class="card ziel"><b>Ziel:</b> Bring ein Märchen in die richtige Reihenfolge: J – W – A – D – D – A – A. Die Signalwörter helfen dir. Allein oder zu zweit.</div>
+    <div class="modes" role="group" aria-label="Schwierigkeit">
+      <button id="m1" aria-pressed="true">★ Ein Märchen legen</button>
+      <button id="m2" aria-pressed="false">★★ Zwei Märchen gemischt</button>
+    </div>
+    <div id="envs" class="envs"></div>
+    <p class="hint" id="envHint">Wähle einen Umschlag.</p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="bar">
+      <button id="back">‹ Umschläge</button>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <span class="sp"></span>
+      <button id="reset">Neu mischen</button>
+      <button id="pruefen" class="go">Prüfen</button>
+    </div>
+    <div class="play">
+      <div><div class="card plan" id="plan"></div><div id="msg"></div></div>
+      <div class="card pool" id="pool"><h2>Satzstreifen</h2><div class="list" id="poolList"></div></div>
+    </div>
+    <p class="hint">Tippe einen Streifen an und dann ein Feld im Legeplan. Mit der Maus kannst du die Streifen auch ziehen. Tippe einen gelegten Streifen an und dann auf „Satzstreifen“, um ihn zurückzulegen.</p>
+  </section>
+</div>
+
+<script>
+{
+const DATA = __DATA__;
+const P = DATA.puzzle, PLAN = DATA.legeplan;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let mode = 1, picked = [], boards = [], strips = [], order = [], sel = null, tab = 0, results = {};
+
+/* ---------- Umschläge ---------- */
+function renderEnvs() {
+  $('envs').innerHTML = P.map((m, i) => `<button class="env" data-i="${i}" aria-pressed="${picked.includes(i)}"><span class="sy">${esc(m.symbol)}</span><strong>${esc(m.titel)}</strong><small>7 Satzstreifen</small></button>`).join('');
+  $('envHint').textContent = mode === 1 ? 'Wähle einen Umschlag.' : picked.length ? 'Wähle noch einen zweiten Umschlag.' : 'Wähle zwei Umschläge. Ihre Streifen werden gemischt.';
+}
+function setMode(m) { mode = m; picked = []; $('m1').setAttribute('aria-pressed', m === 1); $('m2').setAttribute('aria-pressed', m === 2); renderEnvs(); }
+$('m1').onclick = () => setMode(1);
+$('m2').onclick = () => setMode(2);
+$('envs').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const i = +b.dataset.i;
+  if (picked.includes(i)) picked = picked.filter(x => x !== i); else picked.push(i);
+  renderEnvs();
+  if (picked.length === mode) start(picked.slice());
+});
+
+/* ---------- Spiel ---------- */
+function start(list) {
+  boards = list.map(i => ({m:i, slots:Array(7).fill(null)}));
+  strips = [];
+  list.forEach(i => P[i].saetze.forEach((s, k) => strips.push({id:strips.length, m:i, k, text:s, bu:P[i].wort[k]})));
+  order = shuffle(strips.map(s => s.id));
+  sel = null; tab = 0; results = {};
+  $('start').hidden = true; $('game').hidden = false;
+  render();
+  window.scrollTo(0, 0);
+}
+function where(id) { for (let b = 0; b < boards.length; b++) { const k = boards[b].slots.indexOf(id); if (k > -1) return {b, k}; } return null; }
+function stripHtml(s) {
+  return `<div class="strip${sel === s.id ? ' sel' : ''}" data-s="${s.id}" draggable="true" role="button" tabindex="0"><span class="sy">${esc(P[s.m].symbol)}</span><span class="tx">${esc(s.text)}</span><span class="bu">${esc(s.bu)}</span></div>`;
+}
+function render() {
+  $('tabs').innerHTML = boards.length > 1 ? boards.map((b, i) => `<button role="tab" data-t="${i}" aria-selected="${tab === i}">${esc(P[b.m].symbol)} ${esc(P[b.m].titel)}</button>`).join('') : '';
+  const bd = boards[tab], m = P[bd.m];
+  const done = results[tab] && results[tab].ok;
+  $('plan').className = 'card plan' + (done ? ' done' : '');
+  $('plan').innerHTML = `<h2>Legeplan ${esc(m.symbol)} ${esc(m.titel)}</h2>` + PLAN.map((r, k) => {
+    const id = bd.slots[k];
+    return `<div class="row"><div class="lt">${esc(r[0])}</div><div class="sig"><b>${esc(r[1])}</b>${esc(r[2])}</div><div class="slot${sel !== null && id !== sel ? ' target' : ''}" data-k="${k}">${id === null ? '' : stripHtml(strips[id])}</div></div>`;
+  }).join('');
+  const free = order.filter(id => !where(id));
+  $('poolList').innerHTML = free.length ? free.map(id => stripHtml(strips[id])).join('') : '<div class="empty">Alle Streifen liegen. Jetzt prüfen!</div>';
+  $('pool').classList.toggle('target', sel !== null && !!where(sel));
+  renderMsg();
+}
+function renderMsg() {
+  const r = results[tab];
+  if (!r) { $('msg').innerHTML = ''; return; }
+  $('msg').innerHTML = `<div class="check ${r.cls}">${r.html}</div>`;
+}
+function place(id, k) {
+  const bd = boards[tab], from = where(id), there = bd.slots[k];
+  if (from) boards[from.b].slots[from.k] = null;
+  if (there !== null && there !== id && from) boards[from.b].slots[from.k] = there;
+  bd.slots[k] = id;
+  sel = null; results = {};
+  render();
+}
+function unplace(id) { const w = where(id); if (w) boards[w.b].slots[w.k] = null; sel = null; results = {}; render(); }
+
+document.addEventListener('click', e => {
+  if ($('game').hidden) return;
+  const t = e.target.closest('[data-t]');
+  if (t) { tab = +t.dataset.t; sel = null; render(); return; }
+  const slot = e.target.closest('.slot');
+  const st = e.target.closest('.strip');
+  if (slot && sel !== null) { const sid = st ? +st.dataset.s : null; if (sid !== sel) { place(sel, +slot.dataset.k); return; } }
+  if (st) { const id = +st.dataset.s; sel = sel === id ? null : id; render(); return; }
+  if (e.target.closest('#pool') && sel !== null && where(sel)) { unplace(sel); return; }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('strip')) { e.preventDefault(); e.target.click(); }
+});
+/* Ziehen mit der Maus */
+document.addEventListener('dragstart', e => { const st = e.target.closest && e.target.closest('.strip'); if (st) { sel = +st.dataset.s; e.dataTransfer.setData('text/plain', st.dataset.s); e.dataTransfer.effectAllowed = 'move'; } });
+document.addEventListener('dragover', e => { if (e.target.closest && (e.target.closest('.slot') || e.target.closest('#pool'))) e.preventDefault(); });
+document.addEventListener('drop', e => {
+  const id = +e.dataTransfer.getData('text/plain'); if (isNaN(id)) return;
+  const slot = e.target.closest('.slot');
+  if (slot) { e.preventDefault(); place(id, +slot.dataset.k); }
+  else if (e.target.closest('#pool')) { e.preventDefault(); unplace(id); }
+});
+
+$('pruefen').onclick = () => {
+  const bd = boards[tab], m = P[bd.m];
+  if (bd.slots.some(x => x === null)) {
+    results[tab] = {cls:'info', html:'Lege zuerst alle sieben Streifen in den Legeplan.'};
+  } else {
+    const letters = bd.slots.map(id => strips[id].bu).join('');
+    const ok = bd.slots.every((id, k) => strips[id].m === bd.m && strips[id].k === k);
+    const fremd = bd.slots.some(id => strips[id].m !== bd.m);
+    if (ok) {
+      const story = bd.slots.map(id => esc(strips[id].text)).join(' ');
+      const alle = boards.every((b, i) => i === tab || (results[i] && results[i].ok));
+      results[tab] = {cls:'ok', ok:true, html:`<div>Lies die Buchstaben von oben nach unten:</div><div class="word">${esc(letters)}</div><div><b>Das ist ein Märchenwort – eure Reihenfolge stimmt!</b> Lest das Märchen jetzt laut vor:</div><div class="story">${story}</div><div style="margin-top:10px">★★★ Erzählt weiter: Was passiert am nächsten Tag?</div>${boards.length > 1 && !alle ? '<div style="margin-top:8px"><b>Jetzt das zweite Märchen!</b></div>' : ''}`};
+    } else {
+      results[tab] = {cls:'no', html:`<div>Lies die Buchstaben von oben nach unten:</div><div class="word">${esc(letters)}</div><div><b>Das ist noch kein Märchenwort.</b> ${fremd ? 'Achtung: Hier liegt ein Streifen aus dem anderen Märchen. Schau auf das Zeichen links. ' : ''}Lies die Signalwörter links noch einmal und tausche Streifen.</div>`};
+    }
+  }
+  render();
+};
+$('reset').onclick = () => start(boards.map(b => b.m));
+$('back').onclick = () => { $('game').hidden = true; $('start').hidden = false; picked = []; renderEnvs(); };
+
+renderEnvs();
+}
+</script>
+</body>
+</html>

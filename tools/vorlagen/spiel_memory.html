@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verben-Memory · Märchen</title>
+<style>
+__FONTS__
+/* Märchen-Karten: weiße Karten mit Tuscherand und gestricheltem Innenrahmen, HBG-SRL-Farben.
+   Paar = Präsens (✦) + Präteritum. Keine Namen werden gespeichert. */
+:root{--bg:#F5F4F1;--paper:#fff;--ink:#1E2A35;--muted:#5A6A78;--edge:#2C3D4C;--frame:#6A8599;
+--slate:#3E5668;--slate-d:#2C3D4C;--slate-p:#D0DCE6;--slate-g:#EEF3F7;
+--rust:#D97A4A;--rust-d:#9E4E22;--rust-p:#F5DDD1;--rust-g:#FBF0EB;
+--sage:#7DBB6F;--sage-d:#4D8B3F;--sage-p:#DDF0D8;--sage-g:#F0FAF0;
+--fh:Gagalin,Andika,system-ui,sans-serif;--fb:Andika,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.4 var(--fb);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--fh);font-weight:700;margin:0;line-height:1.1}
+button,input{font:inherit;color:var(--ink)}
+button{background:var(--paper);border:2px solid var(--edge);border-radius:12px;min-height:46px;padding:6px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 40px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:clamp(28px,3.6vw,40px);color:var(--slate-d);flex:1}
+.home{text-decoration:none;color:var(--slate);font-weight:700;border:2px solid var(--edge);border-radius:12px;padding:8px 14px;background:var(--paper)}
+.box{background:var(--paper);border:3px solid var(--edge);border-radius:18px;box-shadow:5px 5px 0 var(--edge);position:relative;padding:18px 22px}
+.box::before{content:"";position:absolute;inset:7px;border:1.5px dashed var(--frame);border-radius:12px;pointer-events:none;opacity:.7}
+.box+.box{margin-top:18px}
+.ziel b{color:var(--rust-d)}
+.box h2{font-size:22px;color:var(--slate-d);margin:4px 0 10px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chips button[aria-pressed=true]{border-color:var(--rust);background:var(--rust-g);box-shadow:3px 3px 0 var(--rust-d)}
+.names{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.names input{border:2px solid var(--frame);border-radius:10px;padding:8px 12px;min-height:46px;width:160px;font-size:18px}
+.opt{display:flex;gap:10px;align-items:center;cursor:pointer;margin-bottom:16px}
+.opt input{width:24px;height:24px;accent-color:var(--rust-d)}
+.go{background:var(--rust-d);border-color:var(--rust-d);color:#fff;font-weight:700;font-size:22px;padding:10px 30px;box-shadow:4px 4px 0 var(--edge)}
+.muted{color:var(--muted);font-size:16px}
+
+/* Spiel */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.players{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.pl{border:2.5px solid var(--frame);border-radius:999px;padding:6px 16px;background:var(--paper);font-size:18px;white-space:nowrap}
+.pl b{font-family:var(--fh);margin-left:6px}
+.pl.now{border-color:var(--rust);background:var(--rust-g);box-shadow:3px 3px 0 var(--rust-d);font-weight:700}
+.turn{font-size:20px;margin:0 0 10px;min-height:1.4em}
+.turn b{color:var(--rust-d)}
+.grid{display:grid;gap:clamp(8px,1.2vw,14px);grid-template-columns:repeat(8,minmax(0,1fr))}
+.grid.n16{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px;margin:0 auto}
+@media(max-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{aspect-ratio:4/3;perspective:900px;border:0;padding:0;background:none;min-height:0;border-radius:14px}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.mc.down .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--edge);border-radius:14px;box-shadow:4px 4px 0 var(--edge);display:grid;place-items:center;text-align:center;padding:4px}
+.mc .f{background:var(--paper);font-weight:700;font-size:clamp(17px,2vw,26px);line-height:1.1}
+.mc .f::before{content:"";position:absolute;inset:6px;border:1.5px dashed var(--frame);border-radius:9px;pointer-events:none}
+.mc .f i{font-style:normal;color:var(--rust-d);font-size:.75em;margin-right:.15em}
+.mc .b{transform:rotateY(180deg);background:var(--slate) radial-gradient(circle,rgba(255,255,255,.18) 0 2px,transparent 3px) 0 0/22px 22px;color:var(--rust-p);font-size:26px}
+.mc.sel .f{border-color:var(--rust);background:var(--rust-g);box-shadow:5px 5px 0 var(--rust-d)}
+.mc.found .f{border-color:var(--sage-d);background:var(--sage-p);box-shadow:none;color:var(--sage-d)}
+.mc.found .f::before{border-color:var(--sage-d)}
+.mc.found{cursor:default}
+.mc.open-found{visibility:hidden}
+.mc.wrong .f{border-color:var(--rust);animation:wob .4s}
+@keyframes wob{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ovl{position:fixed;inset:0;display:grid;place-items:center;background:rgba(245,244,241,.82);padding:16px;z-index:5}
+.ovl .box{max-width:560px;width:100%;text-align:center}
+.pair{font-family:var(--fh);font-size:clamp(30px,5vw,44px);color:var(--sage-d);margin:8px 0}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:18px}
+td,th{padding:6px 10px;border-bottom:1.5px solid var(--slate-p);text-align:left}
+th{color:var(--slate-d)}
+.score{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.score div{display:flex;justify-content:space-between;border-bottom:1.5px solid var(--slate-p);padding:4px 0;font-size:20px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+@media(prefers-reduced-motion:reduce){.mc .in{transition:none}.mc.wrong .f{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Verben-Memory</h1><a class="home" href="../../">‹ Startseite</a></div>
+
+  <section id="setup">
+    <div class="box ziel"><b>Ziel:</b> Findet Verben in Gegenwart und Vergangenheit, zum Beispiel <b>gehen – ging</b>. Die Karte mit ✦ zeigt das Präsens. Lest jede Karte laut vor, die ihr umdreht.</div>
+    <div class="box">
+      <h2>Wie spielt ihr?</h2>
+      <div class="chips" id="modes"></div>
+      <h2>Wie viele Kinder?</h2>
+      <div class="chips" id="count"></div>
+      <div class="names" id="names"></div>
+      <h2>Wie viele Paare?</h2>
+      <div class="chips" id="size"></div>
+      <label class="opt"><input type="checkbox" id="satz"> ★★★ Wer ein Paar findet, sagt einen Märchensatz damit.</label>
+      <button class="go" id="start">Los geht’s</button>
+      <p class="muted">Die Namen werden nicht gespeichert.</p>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <div class="bar"><div class="players" id="players"></div><button id="stop">Aufhören</button></div>
+    <p class="turn" id="turn"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="box">
+      <h2>Alle Paare gefunden!</h2>
+      <div class="score" id="score"></div>
+      <h2 style="margin-top:18px">Kontrollkarte: Prüft eure Paare</h2>
+      <table><thead><tr><th>heute (Präsens)</th><th>im Märchen (Präteritum)</th></tr></thead><tbody id="kontrolle"></tbody></table>
+      <div class="row2"><button class="go" id="again">Nochmal</button><button id="toSetup">Einstellungen</button></div>
+    </div>
+  </section>
+</div>
+
+<div class="ovl" id="ovl" hidden><div class="box"><div id="ovlText"></div><div class="row2"><button class="go" id="ovlOk">Weiter</button></div></div></div>
+
+<script>
+{
+const VERBEN = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const MODES = [['open','★ Offene Karten'],['closed','★★ Klassisches Memory']];
+const C = {mode:'closed', n:2, pairs:8, satz:false, names:['Kind 1','Kind 2','Kind 3','Kind 4']};
+let cards = [], players = [], cur = 0, up = [], lock = false, found = 0, played = [];
+
+/* ---------- Einstellungen ---------- */
+function renderSetup() {
+  $('modes').innerHTML = MODES.map(([k, t]) => `<button data-mode="${k}" aria-pressed="${C.mode === k}">${t}</button>`).join('');
+  $('count').innerHTML = [1, 2, 3, 4].map(n => `<button data-n="${n}" aria-pressed="${C.n === n}">${n === 1 ? 'allein' : n + ' Kinder'}</button>`).join('');
+  $('names').innerHTML = C.n > 1 ? C.names.slice(0, C.n).map((nm, i) => `<input data-name="${i}" value="${esc(nm)}" maxlength="14" aria-label="Name ${i + 1}" autocomplete="off">`).join('') : '';
+  $('size').innerHTML = [[8, '8 Paare (kurz)'], [VERBEN.length, VERBEN.length + ' Paare (alle)']].map(([n, t]) => `<button data-p="${n}" aria-pressed="${C.pairs === n}">${t}</button>`).join('');
+  $('satz').checked = C.satz;
+}
+$('setup').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.mode) C.mode = b.dataset.mode;
+  else if (b.dataset.n) C.n = +b.dataset.n;
+  else if (b.dataset.p) C.pairs = +b.dataset.p;
+  else return;
+  renderSetup();
+});
+$('names').addEventListener('input', e => { const i = e.target.dataset.name; if (i !== undefined) C.names[+i] = e.target.value; });
+$('satz').onchange = e => { C.satz = e.target.checked; };
+
+/* ---------- Spiel ---------- */
+function start() {
+  const auswahl = shuffle(VERBEN).slice(0, C.pairs);
+  played = auswahl.slice().sort((a, b) => VERBEN.indexOf(a) - VERBEN.indexOf(b));
+  cards = shuffle(auswahl.flatMap((v, p) => [{p, t:v[0], pres:true}, {p, t:v[1], pres:false}])).map((c, i) => ({...c, i, done:false}));
+  players = Array.from({length:C.n}, (_, i) => ({name:(C.names[i] || '').trim() || 'Kind ' + (i + 1), score:0}));
+  cur = 0; up = []; lock = false; found = 0;
+  $('setup').hidden = true; $('end').hidden = true; $('game').hidden = false;
+  $('grid').className = 'grid' + (cards.length <= 16 ? ' n16' : '');
+  $('grid').innerHTML = cards.map(c => `<button class="mc${C.mode === 'closed' ? ' down' : ''}" data-c="${c.i}" aria-label="${C.mode === 'closed' ? 'verdeckte Karte' : esc(c.t)}"><div class="in"><div class="f">${c.pres ? '<span><i>✦</i>' + esc(c.t) + '</span>' : '<span>' + esc(c.t) + '</span>'}</div><div class="b">✦</div></div></button>`).join('');
+  renderPlayers();
+  setTurn();
+}
+const el = i => $('grid').querySelector(`[data-c="${i}"]`);
+function renderPlayers() {
+  $('players').innerHTML = players.map((p, i) => `<span class="pl${i === cur && players.length > 1 ? ' now' : ''}">${esc(p.name)}<b>${p.score}</b></span>`).join('');
+}
+function setTurn(txt) {
+  const who = players.length > 1 ? `<b>${esc(players[cur].name)}</b> ist dran. ` : '';
+  $('turn').innerHTML = txt || who + (C.mode === 'closed' ? 'Dreh zwei Karten um und lies sie laut vor.' : 'Tippe zwei Karten an, die zusammenpassen.');
+}
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('.mc'); if (!b || lock) return;
+  const c = cards[+b.dataset.c];
+  if (c.done || up.includes(c.i)) return;
+  up.push(c.i);
+  if (C.mode === 'closed') { b.classList.remove('down'); b.setAttribute('aria-label', c.t); }
+  b.classList.add('sel');
+  if (up.length === 2) check();
+});
+function check() {
+  const [a, b] = up.map(i => cards[i]);
+  if (a.p === b.p) {
+    a.done = b.done = true; found++; players[cur].score++;
+    [a, b].forEach(c => { const x = el(c.i); x.classList.remove('sel'); x.classList.add('found'); });
+    const v = played.find(x => x[0] === (a.pres ? a.t : b.t));
+    up = []; renderPlayers();
+    const weiter = () => {
+      if (C.mode === 'open') [a, b].forEach(c => el(c.i).classList.add('open-found'));
+      if (found === cards.length / 2) return finish();
+      setTurn((players.length > 1 ? `<b>${esc(players[cur].name)}</b> hat ein Paar und ist noch einmal dran!` : 'Ein Paar! Weiter so.'));
+    };
+    if (C.satz) {
+      lock = true;
+      $('ovlText').innerHTML = `<div class="pair">${esc(v[0])} – ${esc(v[1])}</div><p>Sag einen Märchensatz mit <b>„${esc(v[1])}“</b>.<br><span class="muted">Zum Beispiel: Der Prinz ging in den Wald.</span></p>`;
+      $('ovl').hidden = false;
+      $('ovlOk').onclick = () => { $('ovl').hidden = true; lock = false; weiter(); };
+      $('ovlOk').focus();
+    } else { setTimeout(weiter, C.mode === 'open' ? 600 : 0); }
+  } else {
+    lock = true;
+    up.forEach(i => el(i).classList.add('wrong'));
+    setTurn('Die passen nicht zusammen.' + (players.length > 1 ? ' Gleich ist das nächste Kind dran.' : ''));
+    setTimeout(() => {
+      up.forEach(i => { const x = el(i); x.classList.remove('sel', 'wrong'); if (C.mode === 'closed') { x.classList.add('down'); x.setAttribute('aria-label', 'verdeckte Karte'); } });
+      up = []; lock = false;
+      cur = (cur + 1) % players.length;
+      renderPlayers(); setTurn();
+    }, C.mode === 'closed' ? 2200 : 900);
+  }
+}
+function finish() {
+  $('game').hidden = true; $('end').hidden = false;
+  const best = Math.max(...players.map(p => p.score));
+  $('score').innerHTML = players.length > 1
+    ? players.slice().sort((a, b) => b.score - a.score).map(p => `<div><span>${p.score === best ? '⭐ ' : ''}${esc(p.name)}</span><b>${p.score} Paare</b></div>`).join('')
+    : `<div><span>Du hast alle Paare gefunden.</span><b>${players[0].score} Paare</b></div>`;
+  $('kontrolle').innerHTML = played.map(v => `<tr><td>✦ ${esc(v[0])}</td><td><b>${esc(v[1])}</b></td></tr>`).join('');
+  window.scrollTo(0, 0);
+}
+$('start').onclick = start;
+$('again').onclick = start;
+$('toSetup').onclick = () => { $('end').hidden = true; $('setup').hidden = false; renderSetup(); };
+$('stop').onclick = () => { $('game').hidden = true; $('setup').hidden = false; renderSetup(); };
+
+renderSetup();
+}
+</script>
+</body>
+</html>
