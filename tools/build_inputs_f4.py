@@ -75,6 +75,8 @@ html[data-theme=k53] #progress .tick{background:var(--b300)}
 .ziel .zk{font:700 22px var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--b600);margin-bottom:10px}
 .ziel .zk::before{content:"✎ "}
 .ziel .zt{font:600 50px/1.25 var(--f-text);color:var(--ink)}
+.ziel .kurz{display:inline-block;margin-top:16px;border:3px dashed var(--o600);border-radius:14px;padding:6px 18px;font:700 36px var(--f-text);color:var(--ink);background:var(--o50)}
+.ziel .kurz span{font-weight:500;font-size:24px;color:var(--o700);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 .zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
 .zbox{background:var(--m50);border-left:14px solid var(--m600);border-radius:24px;padding:22px 30px}
 .zbox.s{background:var(--b50);border-left-color:var(--b600)}
@@ -233,12 +235,13 @@ def folien():
                    % (esc(kopf), n, esc(i["titel"]), n, n, esc(i["wann"]), esc(i["titel"]), md(i["hinweis"])))
         lb = i["lernbuddy"]
         out.append("<section class='slide' data-title='%s'><p class='label'>%s</p><h2 class='h'>Mein Ziel <em>heute</em></h2>"
-                   "<div class='ziel'><div class='zk'>Vorschlag für deinen Lernbuddy</div><div class='zt'>%s</div></div>"
+                   "<div class='ziel'><div class='zk'>Vorschlag für deinen Lernbuddy</div><div class='zt'>%s</div>"
+                   "<div class='kurz'><span>kurz:</span> %s</div></div>"
                    "<div class='zgrid'><div class='zbox step'><h3>✓ Daran merke ich es</h3><p>%s</p></div>"
                    "<div class='zbox s step'><h3>Diese Strategie hilft mir</h3><p>%s</p></div></div>"
-                   "<div class='notes'><ul><li>Ziel vorlesen. Die Kinder schreiben es in den Lernbuddy – gern in eigenen Worten.</li>"
+                   "<div class='notes'><ul><li>Ziel vorlesen. Die Kinder schreiben es in den Lernbuddy – die Kurzform reicht, eigene Worte sind erlaubt.</li>"
                    "<li>Klick: Woran merke ich, dass ich es geschafft habe?</li><li>Klick: Welche Strategie hilft? Sie wird gleich erklärt.</li></ul></div></section>"
-                   % (esc("%d · Mein Ziel heute" % n), esc(kopf), md(lb["ziel"]), md(lb["merke"]), md(lb["strategie"])))
+                   % (esc("%d · Mein Ziel heute" % n), esc(kopf), md(lb["ziel"]), esc(lb["kurz"]), md(lb["merke"]), md(lb["strategie"])))
         for fo in i["folien"]:
             nr += 1
             t, lab = fo["typ"], "<p class='label'>%s</p>" % esc(kopf)

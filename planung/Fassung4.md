@@ -171,7 +171,7 @@ Gebaut wird mit `tools/build_inputs_f4.py`: Inhalt `inhalt/f4/inputs_laut.json`,
 
 **Folien:** Titel und Überblick, dann für jeden Input:
 1. Kapitelfolie
-2. Mein Ziel heute: Vorschlag für den Lernbuddy (Ziel, woran merke ich es, welche Strategie hilft)
+2. Mein Ziel heute: Vorschlag für den Lernbuddy mit Kurzform (Merkmale finden · Märchen in 7 Sätzen · Stelle spannend machen · Ende planen · Tipps geben, überarbeiten), dazu woran merke ich es und welche Strategie hilft
 3. Mein Auftrag
 4. Strategie erklärt: Prüffragen, Signale, wann sie hilft
 5. Ich denke laut: Mit jedem Klick werden die Textstelle markiert, die Gedankenblase gezeigt und das Ergebnis erweitert. Ein Irrtum wird gezeigt und korrigiert.
