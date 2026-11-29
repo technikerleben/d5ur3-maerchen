@@ -182,7 +182,7 @@ Insgesamt 39 Folien, jeder Input ist ein Abschnitt.
 
 **Steuerung (wie in allen Vorträgen):**
 - → / Leertaste weiter, ← zurück
-- G Übersicht, M Menü mit Sprung zu Input 1–5
+- G Übersicht, M Menü: Teil 0 = Start, Teil 1–5 = Input 1–5
 - S Sprechernotizen mit den Klick-Gedanken und dem Hinweis für die Lehrkraft
 - F Vollbild, B schwarz, A Animationen, R Aufnahme
 - iPad-Gesten, Leseansicht auf dem Handy, Druck

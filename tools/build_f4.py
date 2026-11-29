@@ -525,7 +525,7 @@ def skript_html(n: int) -> str:
         "<p style='margin-bottom:2mm'><b>Präsentation:</b> apps/inputs (Menü M → Teil %d springt zu diesem Input · S öffnet die Sprechernotizen) · höchstens 10 Minuten · "
         "⚠ = hier den Irrtum zeigen und laut korrigieren.</p><p style='margin-bottom:2mm'><b>Hinweis:</b> %s</p>"
         "<p style='margin-bottom:3mm'><b>Ziel für den Lernbuddy (erste Folie):</b> %s (kurz: <b>%s</b>) · <i>Daran merke ich es:</i> %s · <i>Strategie:</i> %s</p><table>%s</table>")
-        % (esc(i["wann"]), n, esc(i["titel"]), n + 1, md(i["hinweis"]), md(i["lernbuddy"]["ziel"]), esc(i["lernbuddy"]["kurz"]), md(i["lernbuddy"]["merke"]), md(i["lernbuddy"]["strategie"]), "".join(rows)))
+        % (esc(i["wann"]), n, esc(i["titel"]), n, md(i["hinweis"]), md(i["lernbuddy"]["ziel"]), esc(i["lernbuddy"]["kurz"]), md(i["lernbuddy"]["merke"]), md(i["lernbuddy"]["strategie"]), "".join(rows)))
 
 
 def bau_skripte(b: f2.Bau):

@@ -202,6 +202,8 @@ function lrender(sl){
   const zonen = e.zonen.map(([k, l]) => `<div class="zone"><div class="zl">${lesc(l)}</div><div class="chips">${z[k].filter(c => c.weg === undefined || c.weg === n - 1).map(chip).join("")}</div></div>`).join("");
   box.innerHTML = `<h3>${lesc(e.titel)}</h3><div class="${e.art === "bogen" ? "bogen" : e.art === "tabelle" ? "tab" : "liste"}">${zonen}</div>`;
 }
+/* Teile im Menü ab 0 zählen: Teil n = Input n (Teil 0 = Start) */
+document.querySelectorAll('#mParts a').forEach((x, k) => x.textContent = k);
 const lalle = () => slides.forEach(lrender);
 HOOKS.onSlide = sl => lrender(sl);
 HOOKS.onStep = sl => lrender(sl);
@@ -220,7 +222,7 @@ def folien():
         "<div class='mark'>Märchen</div><h1 class='h'>Laut denken<br><em>Strategien erklären</em></h1>"
         "<p class='kw'>Fünf Inputs zur Märchenreihe</p><div class='line'></div>"
         "<p class='sm'>Deutsch · Jahrgang 5 · höchstens 10 Minuten pro Input</p>"
-        "<div class='notes'><ul><li>Übersicht über alle Inputs: <b>G</b>. Direkt zu einem Input: Menü (<b>M</b>) → Teil 2–6.</li>"
+        "<div class='notes'><ul><li>Übersicht über alle Inputs: <b>G</b>. Direkt zu einem Input: Menü (<b>M</b>) → Teil 1–5 (Teil 0 = Start).</li>"
         "<li>Prinzip: Ich zeige, was in meinem Kopf passiert – nicht das Merkblatt erklären.</li></ul></div></section>")
     karten = "".join("<div class='ip'><span class='n'>%d</span><span class='t'>%s</span><span class='w'>%s</span></div>"
                      % (i["nr"], esc(i["titel"]), esc(i["wann"])) for i in D["inputs"])
