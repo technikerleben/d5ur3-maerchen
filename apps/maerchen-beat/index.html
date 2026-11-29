@@ -169,18 +169,22 @@ const LISTS = {
 const seen = new Set();
 LISTS.gemischt.w = ['figuren','orte','zauber','holle'].flatMap(k => LISTS[k].w).filter(x => !seen.has(x[0]) && seen.add(x[0]));
 
+/* Muster je Runde: Großbuchstabe = Wort, Kleinbuchstabe = dasselbe Wort mit Goldrahmen,
+   W = Wolf (klatschen), H = psst (still). R4/R8/RS/RG = zufällig gemischt. Runden laufen von leicht nach schwer. */
 const LEVELS = [
-  {n:'Aufwärmen', r:'Sprich jedes Wort im Takt.', d:'4 Wörter, jedes zweimal', k:'four'},
-  {n:'Volles Raster', r:'Acht verschiedene Wörter – bleib im Takt!', d:'8 verschiedene Wörter', k:'eight'},
-  {n:'Stopp!', r:'🐺 Wolf: klatschen statt sprechen · 🤫 still sein', d:'Hemmen: Wolf und Psst-Karte', k:'stop'},
-  {n:'Goldrahmen', r:'Goldener Rahmen: das Wort flüstern', d:'Umschalten: laut oder leise', k:'gold'},
-  {n:'Gedächtnis', r:'Merk dir die Karten – dann drehen sie sich um!', d:'Arbeitsgedächtnis: verdeckte Karten', k:'mem'}
+  {n:'Zwei Wörter', r:'Sprich jedes Wort im Takt.', d:'Feste Muster: AAAA BBBB → AABB AABB → ABAB ABAB', p:['AAAABBBB','AAAABBBB','AABBAABB','AABBAABB','ABABABAB','ABABABAB']},
+  {n:'Vier Wörter', r:'Sprich jedes Wort im Takt.', d:'Feste Muster: AABB CCDD → ABAB CDCD → ABCD ABCD', p:['AABBCCDD','AABBCCDD','ABABCDCD','ABCDABCD','ABCDABCD']},
+  {n:'Bunt gemischt', r:'Die Karten sind gemischt – bleib im Takt!', d:'Zufällige Reihenfolge, am Ende acht Wörter', p:['R4','R4','R4','R8','R8']},
+  {n:'Stopp!', r:'🐺 Wolf: klatschen statt sprechen · 🤫 still sein', d:'Hemmen: erst feste Plätze, dann gemischt', p:['AAWWBBWW','AAWWBBHH','AWBWCHDH','RS','RS']},
+  {n:'Goldrahmen', r:'Goldener Rahmen: das Wort flüstern', d:'Umschalten: laut und leise, erst im Muster', p:['AAAAaaaa','AAaaBBbb','AaBbAaBb','RG','RG']},
+  {n:'Gedächtnis', r:'Merk dir die Karten – dann drehen sie sich um!', d:'Verdeckte Karten, erst im Muster', p:['AAAABBBB','AABBAABB','AABBCCDD','ABABCDCD','R4'], mem:true}
 ];
 
 const S = {level:0, list:'gemischt', bpm:80, faster:true, rounds:5, sound:true};
-try { Object.assign(S, JSON.parse(localStorage.getItem('maerchenBeat') || '{}')); } catch (e) {}
+try { Object.assign(S, JSON.parse(localStorage.getItem('maerchenBeat2') || '{}')); } catch (e) {}
 if (!LISTS[S.list]) S.list = 'gemischt';
-const save = () => { try { localStorage.setItem('maerchenBeat', JSON.stringify(S)); } catch (e) {} };
+S.level = Math.max(0, Math.min(5, S.level | 0));
+const save = () => { try { localStorage.setItem('maerchenBeat2', JSON.stringify(S)); } catch (e) {} };
 
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -205,16 +209,24 @@ $('bpmUp').onclick = () => setBpm(S.bpm + 5);
 $('faster').onchange = e => { S.faster = e.target.checked; save(); };
 
 /* ---------- Karten ---------- */
-function buildGrid(k) {
-  let cells;
-  if (k === 'four' || k === 'mem') { const w = pick(4); cells = shuffle([...w, ...w]).map(x => ({w:x[0], e:x[1]})); }
-  else {
-    cells = pick(8).map(x => ({w:x[0], e:x[1]}));
+function buildGrid(pt) {
+  const W = {w:'Wolf', e:'🐺', t:'wolf'}, H = {w:'psst', e:'🤫', t:'hush'};
+  if (pt[0] === 'R') {
+    if (pt === 'R4') { const w = pick(4); return shuffle([...w, ...w]).map(x => ({w:x[0], e:x[1]})); }
+    const cells = pick(8).map(x => ({w:x[0], e:x[1]}));
     const idx = shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
-    if (k === 'stop') { cells[idx[0]] = {w:'Wolf', e:'🐺', t:'wolf'}; cells[idx[1]] = {w:'Wolf', e:'🐺', t:'wolf'}; cells[idx[2]] = {w:'psst', e:'🤫', t:'hush'}; }
-    if (k === 'gold') idx.slice(0, 3).forEach(i => cells[i].g = true);
+    if (pt === 'RS') { cells[idx[0]] = {...W}; cells[idx[1]] = {...W}; cells[idx[2]] = {...H}; }
+    if (pt === 'RG') idx.slice(0, 3).forEach(i => cells[i].g = true);
+    return cells;
   }
-  return cells;
+  const letters = [...new Set(pt.toUpperCase().replace(/[WH]/g, ''))];
+  const words = pick(letters.length);
+  return [...pt].map(ch => {
+    if (ch === 'W') return {...W};
+    if (ch === 'H') return {...H};
+    const x = words[letters.indexOf(ch.toUpperCase())];
+    return {w:x[0], e:x[1], g: ch !== ch.toUpperCase()};
+  });
 }
 function renderGrid(cells, flipped) {
   $('grid').innerHTML = cells.map((c, i) => `<div class="card ${c.t || ''} ${c.g ? 'gold' : ''} ${flipped ? 'flip' : ''}" id="c${i}"><div class="inner"><div class="face"><span class="emo">${c.e}</span><span class="word">${c.w}</span>${c.t === 'wolf' ? '<span class="tag">👏 klatschen</span>' : ''}</div><div class="backf">✦</div></div></div>`).join('');
@@ -244,10 +256,10 @@ function startGame() {
   ac.resume();
   master.gain.value = S.sound ? 0.9 : 0;
   $('bSound').textContent = S.sound ? 'Ton aus' : 'Ton an';
-  const k = lv().k, cn = k === 'mem' ? 8 : 4;
+  const L0 = lv(), cn = L0.mem ? 8 : 4;
   seq = []; grids = [];
   for (let r = 0; r < S.rounds; r++) {
-    grids[r] = buildGrid(k);
+    grids[r] = buildGrid(L0.p[Math.floor(r * L0.p.length / S.rounds)]);
     for (let i = 0; i < cn; i++) seq.push({t:'c', r, i, n:cn});
     for (let i = 0; i < 8; i++) seq.push({t:'p', r, i});
   }
@@ -285,7 +297,7 @@ function setHud(r) {
   $('hBpm').textContent = `Runde ${r + 1} von ${S.rounds} · ${bpmOf(r)} bpm`;
 }
 function apply(ev) {
-  const mem = lv().k === 'mem';
+  const mem = !!lv().mem;
   if (ev.t === 'c') {
     if (ev.i === 0) { renderGrid(grids[ev.r], false); setHud(ev.r); }
     if (ev.i < ev.n - 4) { if (ev.i === 0) setCount('Merken!', 'small'); return; }
