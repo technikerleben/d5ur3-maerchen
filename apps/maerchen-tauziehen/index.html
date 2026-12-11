@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Questrial&display=swap" rel="stylesheet">
 <style>
-/* Märchen-Tauziehen · Klassenspiel am Beamer: Team Drache gegen Team Einhorn, Verben im Präteritum.
+/* Märchen-Tauziehen · Klassenspiel am Beamer: Team Schloss gegen Team Wald, Verben im Präteritum.
    Gestaltung wie Märchen-Beat: SRL-Farben, Lilita One / Questrial, warmes Papier. */
 :root{color-scheme:light dark;
 --bg:light-dark(#F5F4F1,#17212b);--paper:light-dark(#fff,#223140);--ink:light-dark(#1E2A35,#EEF3F7);
@@ -16,7 +16,7 @@
 --frame:#6A8599;--slate:#3E5668;--slate-d:#2C3D4C;--slate-g:light-dark(#EEF3F7,#1d2a36);
 --rust:#D97A4A;--rust-d:#9E4E22;--rust-g:light-dark(#FBF0EB,#3b2a21);
 --sage:#7DBB6F;--sage-d:#4D8B3F;--sage-p:light-dark(#DDF0D8,#22382a);--gold:#C17B00;--gold-p:light-dark(#FFF4D6,#3a3018);
---drache:#4D8B3F;--drache-p:light-dark(#DDF0D8,#22382a);--einhorn:#8A5AA8;--einhorn-p:light-dark(#F0E6F6,#33263d);
+--drache:#8A5AA8;--drache-p:light-dark(#F0E6F6,#33263d);--einhorn:#4D8B3F;--einhorn-p:light-dark(#DDF0D8,#22382a);
 --fh:"Lilita One",system-ui,sans-serif;--fb:"Questrial",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--fb);overflow-x:clip}
@@ -131,7 +131,7 @@ h1{font-size:clamp(38px,6vw,60px);color:light-dark(var(--slate-d),var(--ink))}
 <body>
 <main id="menu" class="band">
   <h1>Märchen-Tauziehen</h1>
-  <p class="lead">Team Drache gegen Team Einhorn: Wer die Verben im Präteritum richtig bildet, zieht die goldene Kugel zu sich. Für die ganze Klasse am Beamer.</p>
+  <p class="lead">Team Schloss gegen Team Wald: Wer die Verben im Präteritum richtig bildet, zieht die goldene Kugel zu sich. Für die ganze Klasse am Beamer.</p>
   <section class="setup">
     <div class="col">
       <h2>So geht’s</h2>
@@ -156,7 +156,7 @@ h1{font-size:clamp(38px,6vw,60px);color:light-dark(var(--slate-d),var(--ink))}
       <h2>Ton</h2>
       <div id="snd" class="chips"></div>
       <button id="start" class="go">Los geht’s</button>
-      <p class="keys">← Drache zieht · → Einhorn zieht · Leertaste: nächste Aufgabe · L: Lösung · Z: rückgängig · 1 2 3: Runde wechseln · T: Zeit neu · F: Vollbild · Esc: Menü</p>
+      <p class="keys">← Schloss zieht · → Wald zieht · Leertaste: nächste Aufgabe · L: Lösung · Z: rückgängig · 1 2 3: Runde wechseln · T: Zeit neu · F: Vollbild · Esc: Menü</p>
     </aside>
   </section>
 </main>
@@ -180,7 +180,7 @@ h1{font-size:clamp(38px,6vw,60px);color:light-dark(var(--slate-d),var(--ink))}
     </div>
     <div class="arena">
       <div class="team d" id="tD">
-        <div class="emo">🐉</div><h3>Team Drache</h3><div class="wins" id="wD"></div>
+        <div class="emo">🏰</div><h3>Team Schloss</h3><div class="wins" id="wD"></div>
         <button class="pull" id="pD">◂ zieht</button>
         <button class="card" id="cD" aria-pressed="false">🪄 Zauberkarte</button>
       </div>
@@ -192,7 +192,7 @@ h1{font-size:clamp(38px,6vw,60px);color:light-dark(var(--slate-d),var(--ink))}
         <div class="steps" id="steps"></div>
       </div>
       <div class="team e" id="tE">
-        <div class="emo">🦄</div><h3>Team Einhorn</h3><div class="wins" id="wE"></div>
+        <div class="emo">🌲</div><h3>Team Wald</h3><div class="wins" id="wE"></div>
         <button class="pull" id="pE">zieht ▸</button>
         <button class="card" id="cE" aria-pressed="false">🪄 Zauberkarte</button>
       </div>
@@ -344,7 +344,7 @@ function renderRope() {
   $('ball').style.left = xOf(G.pos) + '%';
   $('line').style.transform = `translateX(${G.pos * 0.6}%)`;
   const a = Math.abs(G.pos);
-  $('steps').textContent = G.pos === 0 ? 'Die Kugel ist in der Mitte.' : `${G.pos < 0 ? 'Drache' : 'Einhorn'} führt · noch ${S.len - a} ${S.len - a === 1 ? 'Schritt' : 'Schritte'} bis zum Tor`;
+  $('steps').textContent = G.pos === 0 ? 'Die Kugel ist in der Mitte.' : `${G.pos < 0 ? 'Schloss' : 'Wald'} führt · noch ${S.len - a} ${S.len - a === 1 ? 'Schritt' : 'Schritte'} bis zum Tor`;
   $('wD').textContent = '⭐'.repeat(G.wins.d);
   $('wE').textContent = '⭐'.repeat(G.wins.e);
 }
@@ -418,7 +418,7 @@ function paintTimer() {
 }
 
 /* ---------- Ziehen ---------- */
-function pull(side) {           /* side: -1 Drache, +1 Einhorn */
+function pull(side) {           /* side: -1 Schloss, +1 Wald */
   if (G.over) return;
   const step = G.joker ? 2 : 1;
   G.joker = false;              /* Zauberapfel gilt für den nächsten Zug */
@@ -439,11 +439,11 @@ function win(t) {
   G.wins[t]++;
   stopTimer();
   sndWin();
-  const name = t === 'd' ? 'Drache' : 'Einhorn';
-  $('winEmo').textContent = t === 'd' ? '🐉' : '🦄';
+  const name = t === 'd' ? 'Schloss' : 'Wald';
+  $('winEmo').textContent = t === 'd' ? '🏰' : '🌲';
   $('winTitle').textContent = `Team ${name} gewinnt!`;
   $('winTitle').style.color = `var(--${t === 'd' ? 'drache' : 'einhorn'})`;
-  $('winFormel').textContent = `„Und wenn sie nicht gestorben sind, dann ziehen sie noch heute.“ · Stand: Drache ${G.wins.d} · Einhorn ${G.wins.e}`;
+  $('winFormel').textContent = `„Und wenn sie nicht gestorben sind, dann ziehen sie noch heute.“ · Stand: Schloss ${G.wins.d} · Wald ${G.wins.e}`;
   renderRope();
   $('win').hidden = false;
   $('again').focus();
