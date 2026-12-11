@@ -241,7 +241,11 @@ function tone(t, f0, f1, dur, vol, type) {
   o.connect(g).connect(master); o.start(t); o.stop(t + dur + .02);
 }
 function sound(ev, t) {
-  if (ev.t === 'c') { const last4 = ev.i >= ev.n - 4; if (last4) tone(t, ev.i === ev.n - 4 ? 1600 : 1200, 1100, .06, .35, 'triangle'); }
+  if (ev.t === 'c') {
+    /* Der Puls läuft beim Einzählen weiter (Pauke), dazu ein deutlicher Klick bei 4 – 3 – 2 – 1. */
+    tone(t, 150, 45, .22, .55, 'sine');
+    if (ev.i >= ev.n - 4) tone(t, ev.i === ev.n - 1 ? 1700 : 1250, 1100, .08, .6, 'triangle');
+  }
   else if (ev.t === 'p') { tone(t, 150, 45, .22, .9, 'sine'); tone(t, 3000, 2500, .03, .08, 'square'); }
   else if (ev.t === 'end') { [523, 659, 784, 1047].forEach((f, i) => tone(t + i * .13, f, f, .5, .25, 'sine')); }
 }
@@ -302,7 +306,7 @@ function apply(ev) {
     if (ev.i === 0) { renderGrid(grids[ev.r], false); setHud(ev.r); }
     if (ev.i < ev.n - 4) { if (ev.i === 0) setCount('Merken!', 'small'); return; }
     if (mem && ev.i === ev.n - 4) document.querySelectorAll('.card').forEach(c => c.classList.add('flip'));
-    setCount(String(ev.i - (ev.n - 4) + 1), mem ? 'small' : 'veil');
+    setCount(String(ev.n - ev.i), mem ? 'small' : 'veil');
   } else if (ev.t === 'p') {
     if (ev.i === 0) setCount('');
     const prev = document.querySelector('.card.on'); if (prev) prev.classList.remove('on');
