@@ -1,0 +1,191 @@
+{
+ "_hinweis": "Fassung 4 · Auswertungs-App der Klassenarbeit „Ein Märchen zu Ende schreiben“ (Variante A, Festlegung C 13.12.2026): K1–K6 nach dem Bewertungsbogen der Kollegin, leicht gekürzt, dazu K7 Schreibplan (10 Punkte), zusammen 100. Punkte, Kriterien, Zusatz und Notengrenzen stehen in klassenarbeit.json (bogen); hier stehen Stufenbeschreibungen und Rückmeldetexte. Bau: python3 tools/build_auswertung_f4.py",
+ "kurz": {
+  "K1": "Aufbau",
+  "K2": "Märchenmerkmale",
+  "K3": "Schluss",
+  "K4": "Sprache",
+  "K5": "Verständlich",
+  "K6": "Prüfen",
+  "K7": "Schreibplan"
+ },
+ "stufen": {
+  "K1": [
+   "Eine Fortsetzung des Anfangs ist nicht erkennbar, oder der Text hat mit dem Anfang nichts zu tun.",
+   "Der Text knüpft kaum an den Anfang an; Höhepunkt oder Lösung fehlen.",
+   "Der Text schließt an den Anfang an; ein Höhepunkt ist zu erkennen, und es gibt eine Lösung, auch wenn sie knapp ist.",
+   "Der Text macht genau dort weiter, wo der Anfang aufhört; die gefährlichste Stelle ist deutlich erzählt; die Lösung passt zum Problem.",
+   "Anschluss, Versuche, Höhepunkt und Lösung greifen schlüssig ineinander; Figuren und Problem aus dem Anfang werden folgerichtig weitergeführt."
+  ],
+  "K2": [
+   "Passende Märchenmerkmale fehlen.",
+   "Ein oder zwei Merkmale sind eingebaut, oder sie passen nicht zur Handlung.",
+   "Mindestens vier Märchenmerkmale sind eingebaut; einzelne wirken noch aufgezählt.",
+   "Mindestens vier Merkmale sind passend in die Handlung eingebaut (z. B. magische Zahl, Zauber, Gut gegen Böse, Helfer:in).",
+   "Mehr als vier Merkmale tragen die Handlung; Merkmale aus dem Anfang werden aufgegriffen und weitergeführt."
+  ],
+  "K3": [
+   "Ein Schluss fehlt.",
+   "Der Text hört auf, ohne dass klar wird, wie es ausgeht; Belohnung oder Strafe fehlen.",
+   "Es wird erzählt, wer belohnt oder bestraft wird, oder es gibt einen Schlusssatz.",
+   "Belohnung oder Strafe passen zur Handlung, und ein passender Schlusssatz rundet das Märchen ab.",
+   "Der Schluss löst alle offenen Fäden; Belohnung und Strafe sind folgerichtig, der Schlusssatz klingt wie im Märchen."
+  ],
+  "K4": [
+   "Der Text ist nicht im Präteritum geschrieben; eigene Formulierungen sind kaum erkennbar.",
+   "Die Zeitform wechselt häufig; die Wörter sind allgemein (machen, gehen, schön); die Sätze beginnen gleich (Dann … Dann …).",
+   "Überwiegend im Präteritum; einzelne genaue Verben oder Adjektive; Satzanfänge teilweise abwechslungsreich.",
+   "Durchgehend im Präteritum (Märchenverben); genaue Verben und Adjektive; abwechslungsreiche Satzanfänge.",
+   "Anschaulich und märchenhaft erzählt, z. B. mit wörtlicher Rede, Zauberspruch oder Wiederholung; treffende Wörter gezielt eingesetzt."
+  ],
+  "K5": [
+   "Der Text ist nicht verständlich.",
+   "Die Reihenfolge springt, man muss raten, was passiert; Überschrift oder Name fehlen.",
+   "Die Handlung ist in sinnvoller Reihenfolge verständlich; Überschrift und Name sind da; Absätze fehlen noch.",
+   "Sinnvoll geordnet mit Absätzen; Überschrift und Name.",
+   "Klar gegliedert; die Absätze folgen den Schritten des Spannungsbogens; die Überschrift passt zum Inhalt."
+  ],
+  "K6": [
+   "Prüfspuren fehlen; Rechtschreibung, Zeichensetzung und wörtliche Rede sind überwiegend falsch.",
+   "Nur wenige Prüfspuren; viele Fehler bleiben stehen.",
+   "Der Märchen-Check ist bearbeitet; einige eigene Fehler sind gefunden und verbessert.",
+   "Viele eigene Fehler sind gefunden und verbessert; Satzzeichen und wörtliche Rede sind überwiegend richtig.",
+   "Sorgfältig geprüft: kaum Fehler bleiben stehen; die wörtliche Rede ist richtig gesetzt; die Verbesserungen sind sauber."
+  ],
+  "K7": [
+   "Es ist kein Schreibplan angelegt.",
+   "Nur einzelne Felder sind ausgefüllt, oder die Stichwörter passen nicht zum Anfang.",
+   "Versuche, Höhepunkt, Lösung und Schluss stehen in Stichwörtern und passen zum Anfang; kleinere Lücken sind möglich.",
+   "Alle Schritte sind knapp und passend geplant; die gefährlichste Stelle ist klar benannt; die in Aufgabe 2 angekreuzten Merkmale tauchen im Plan auf.",
+   "Der Plan ist vollständig, knapp und schlüssig; er ist erkennbar die Grundlage des Textes (Abweichungen beim Schreiben sind sinnvoll)."
+  ]
+ },
+ "k6_lrs": {
+  "titel": "K6 · Prüfen: Satzgrenzen und wörtliche Rede",
+  "beschreibung": "Nachteilsausgleich Rechtschreibung: Bewertet werden nur Satzschlusszeichen, Zeichen der wörtlichen Rede und die eigenen Verbesserungen dazu. Rechtschreibung wird nicht bewertet.",
+  "stufen": [
+   "Satzschlusszeichen und Zeichen der wörtlichen Rede fehlen fast immer; Prüfspuren fehlen.",
+   "Satzschlusszeichen fehlen noch häufig; nur wenige Prüfspuren.",
+   "Satzschlusszeichen stehen überwiegend richtig; einige Stellen sind mit dem Märchen-Check verbessert.",
+   "Satzgrenzen und Zeichen der wörtlichen Rede sind weitgehend sicher; eigene Fehler sind verbessert.",
+   "Satzgrenzen und wörtliche Rede sind durchgehend richtig, auch bei längeren Sätzen."
+  ],
+  "rueckmeldung": [
+   "In deinem Märchen fehlen die Satzschlusszeichen noch fast immer.",
+   "In deinem Märchen fehlen noch oft Satzschlusszeichen.",
+   "Die Satzschlusszeichen stehen in deinem Märchen meistens richtig.",
+   "Du setzt die Satzschlusszeichen und die Zeichen der wörtlichen Rede sicher.",
+   "Satzgrenzen und wörtliche Rede gelingen dir im ganzen Märchen durchgehend richtig."
+  ],
+  "tipp": "Lies dein Märchen Satz für Satz leise vor: Wo endet ein Satz? Wo spricht jemand? Setze dort Punkt und Redezeichen.",
+  "kann": "Satzschlusszeichen und wörtliche Rede setzen",
+  "staerke": "Du setzt Satzschlusszeichen und Redezeichen"
+ },
+ "k6_bewertung": "Bewertet wird der ganze Text: Rechtschreibung, Zeichensetzung und wörtliche Rede. Die Prüfspuren (Märchen-Check abgehakt, Verbesserungen mit anderem Stift) zeigen, dass das Kind selbst geprüft hat. Saubere Verbesserungen zählen als richtig.",
+ "k7_erwartung": "Schreibplan der Klassenarbeit (Vorlage D-D-A-A): Versuche (dann) · Höhepunkt (dann, gefährlichste Stelle) · Lösung (also) · Schluss (also, Belohnung oder Strafe). J-W-A erzählt der Anfang. Bewertet wird der Plan, nicht der Text – der Aufbau des Textes zählt in K1. Kinder mit Schreibrahmen legen denselben Schreibplan an.",
+ "rueckmeldung": {
+  "K1": [
+   "Dein Text knüpft noch nicht an den Märchenanfang an.",
+   "Du schreibst den Anfang weiter. Höhepunkt oder Lösung fehlen noch.",
+   "Du schreibst den Anfang weiter, mit einem Höhepunkt und einer Lösung.",
+   "Du machst genau dort weiter, wo der Anfang aufhört, und erzählst die gefährlichste Stelle deutlich.",
+   "Dein Märchen ist von Anfang bis Ende schlüssig: Problem, Höhepunkt und Lösung passen genau zusammen."
+  ],
+  "K2": [
+   "Märchenmerkmale fehlen in deinem Text noch.",
+   "Du baust erste Märchenmerkmale ein.",
+   "Du baust mindestens vier Märchenmerkmale ein.",
+   "Deine Märchenmerkmale passen gut in die Handlung.",
+   "Die Märchenmerkmale tragen dein ganzes Märchen – auch die aus dem Anfang."
+  ],
+  "K3": [
+   "Dein Märchen braucht noch einen Schluss.",
+   "Dein Märchen hört auf, aber es wird noch nicht klar, wie es ausgeht.",
+   "Du erzählst, wer belohnt oder bestraft wird, oder schreibst einen Schlusssatz.",
+   "Belohnung oder Strafe passen, und dein Schlusssatz rundet das Märchen ab.",
+   "Dein Schluss löst alles auf und klingt wie in einem echten Märchen."
+  ],
+  "K4": [
+   "Achte darauf, im Präteritum zu erzählen: ging, rief, fand.",
+   "Du erzählst schon teilweise im Präteritum. Viele Sätze beginnen noch gleich.",
+   "Du erzählst überwiegend im Präteritum und nutzt erste genaue Wörter.",
+   "Du erzählst im Präteritum, mit genauen Verben, Adjektiven und abwechslungsreichen Satzanfängen.",
+   "Du erzählst anschaulich und märchenhaft – man sieht die Bilder im Kopf."
+  ],
+  "K5": [
+   "Dein Text ist noch schwer zu verstehen.",
+   "Die Reihenfolge springt noch; Überschrift oder Name fehlen.",
+   "Man versteht, was nacheinander passiert; Überschrift und Name sind da.",
+   "Dein Märchen ist sinnvoll geordnet, mit Absätzen, Überschrift und Namen.",
+   "Dein Märchen ist klar gegliedert; die Überschrift passt genau."
+  ],
+  "K6": [
+   "Prüfe deinen Text noch mit dem Märchen-Check.",
+   "Du hast angefangen zu prüfen. Viele Fehler sind noch stehen geblieben.",
+   "Du prüfst mit dem Märchen-Check und verbesserst eigene Fehler.",
+   "Du findest viele eigene Fehler und verbesserst sie; die wörtliche Rede gelingt dir meist.",
+   "Du prüfst sehr sorgfältig; dein Text ist fast fehlerfrei."
+  ],
+  "K7": [
+   "Einen Schreibplan hast du noch nicht angelegt.",
+   "In deinem Schreibplan stehen erste Stichwörter. Einige Schritte fehlen noch.",
+   "Du planst Versuche, Höhepunkt, Lösung und Schluss.",
+   "Dein Plan zeigt klar die gefährlichste Stelle und deine Märchenmerkmale.",
+   "Dein Schreibplan ist vollständig und knapp – eine sehr gute Grundlage für dein Märchen."
+  ]
+ },
+ "ueberarbeitung": {
+  "K1": "Lies den Anfang und deine erste Zeile direkt hintereinander: Passt es nahtlos? Erzähle dann die gefährlichste Stelle ausführlicher.",
+  "K2": "Lege die Liste der Märchenmerkmale neben deinen Text. Kreuze an, was schon vorkommt, und baue noch ein Merkmal ein, das zur Handlung passt.",
+  "K3": "Schreibe deinen Schluss neu: Wer wird belohnt? Wer wird bestraft? Ende mit einem Märchen-Schlusssatz.",
+  "K4": "Unterstreiche alle Verben. Steht jedes im Präteritum? Tausche zwei allgemeine Wörter gegen genaue aus der Märchenverben-Liste.",
+  "K5": "Setze Absätze: Versuche – Höhepunkt – Lösung – Schluss. Prüfe, ob Überschrift und Name auf dem Blatt stehen.",
+  "K6": "Geh den Märchen-Check Punkt für Punkt durch und verbessere mit einem anderen Stift. Lass die wörtliche Rede von deinem Tandem prüfen.",
+  "K7": "Lege deinen Plan neben deinen Text: Steht jeder Schritt (dann – dann – also – also) in deinem Märchen? Ergänze, was fehlt."
+ },
+ "kann": {
+  "K1": "einen Märchenanfang passend weiterschreiben",
+  "K2": "Märchenmerkmale einbauen",
+  "K3": "einen Märchenschluss schreiben",
+  "K4": "im Präteritum und mit genauen Wörtern erzählen",
+  "K5": "verständlich und geordnet schreiben",
+  "K6": "deinen Text prüfen und verbessern",
+  "K7": "einen Schreibplan anlegen"
+ },
+ "staerke": {
+  "K1": "Dein Märchen schließt passend an",
+  "K2": "Deine Märchenmerkmale passen",
+  "K3": "Dein Schluss passt zum Märchen",
+  "K4": "Du erzählst im Präteritum mit genauen Wörtern",
+  "K5": "Dein Märchen ist gut geordnet",
+  "K6": "Du prüfst und verbesserst deinen Text",
+  "K7": "Dein Schreibplan ist gut"
+ },
+ "gesamt": {
+  "Leistungsstandard": "Du schreibst ein spannendes, schlüssiges Märchen, das wie ein echtes Märchen klingt.",
+  "Regelstandard": "Du schreibst ein geordnetes Märchen, das gut an den Anfang anschließt.",
+  "Mindeststandard": "Du hast die wichtigen Grundlagen erreicht, um einen Märchenanfang zu Ende zu schreiben.",
+  "in Ansätzen": "Du zeigst schon einzelne wichtige Grundlagen. An einigen Stellen brauchst du noch Unterstützung."
+ },
+ "zusatz_optionen": [
+  [
+   0,
+   "kein Zusatz"
+  ],
+  [
+   5,
+   "originelle Idee, die zum Märchen passt (+5)"
+  ],
+  [
+   10,
+   "besonders originelle Idee, die das Märchen trägt (+10)"
+  ]
+ ],
+ "vorsaetze": [
+  "„Ich lese meinen Text in der Schreibkonferenz laut vor.“",
+  "„Ich frage nach einem Tipp und probiere ihn aus.“",
+  "„Ich prüfe jede Zeile mit dem Märchen-Check.“",
+  "„Ich schreibe die gefährlichste Stelle noch spannender.“"
+ ],
+ "k7_erwartung_kurz": "Stichwörter zu D-D-A-A: Versuche · Höhepunkt (gefährlichste Stelle) · Lösung · Schluss (Belohnung/Strafe); passt zum Anfang; Merkmale aus Aufgabe 2 eingeplant"
+}

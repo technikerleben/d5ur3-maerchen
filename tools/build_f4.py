@@ -37,6 +37,7 @@ f2.AUS = f3.AUS = AUS
 f2.STRAT = f3.STRAT = {k["id"]: k for k in L(IN / "strategien.json")["karten"]}
 f2.RAUM = f3.RAUM = L(IN / "raum.json")
 KA = L(IN / "klassenarbeit.json")
+AUSW = L(IN / "auswertung.json")
 STERNE = {1: "★", 2: "★★", 3: "★★★"}
 sym, kopf, F2_CSS, TEXTDB = f2.sym, f2.kopf, f2.F2_CSS, f2.TEXTDB
 
@@ -146,6 +147,8 @@ def auftrag_html() -> str:
               + "<div style='font-size:16pt;font-weight:700;margin:3mm 0 1mm'>So arbeitest du</div><ul style='margin-left:7mm;font-size:14.5pt'>%s</ul>" % so
               + "<div style='font-size:16pt;font-weight:700;margin:3mm 0 1mm'>Dein Auftrag</div><table class='st eng' style='font-size:14pt'>%s</table>" % auftrag)
     zellen = ["<td style='width:50%%'><b>%s:</b> %s</td>" % (esc(k), esc(t)) for k, t in KA["bewertet"]]
+    if len(zellen) % 2:
+        zellen[-1] = zellen[-1].replace("<td style='width:50%'>", "<td colspan=2>")
     bew = "".join("<tr>%s</tr>" % "".join(zellen[i:i + 2]) for i in range(0, len(zellen), 2))
     wahl = "".join(
         "<div class=anfang style='margin:0 0 1.2mm;padding:1.2mm 3mm;font-size:13.5pt'><b>%s &nbsp; %s</b> – %s <i style='font-size:12.5pt'>(%s)</i></div>"
@@ -182,7 +185,7 @@ def schreibplan_html(a: dict) -> str:
     rows = "".join("<tr><td style='width:16mm;text-align:center;font-size:26pt;font-weight:700'>%s</td><td style='width:62mm'><b>%s</b> · <i>%s</i><br>%s<br>%s</td>"
                    "<td style='height:46mm'></td></tr>" % (bu, esc(t), w, esc(f1), esc(f2_)) for bu, t, w, f1, f2_ in SCHRITTE)
     return doc(F2_CSS, kopf("Klassenarbeit · %s %s" % (STERNE[a["stufe"]], a["titel"]), "Schreibplan: Plane dein Ende", "plan")
-               + "<div class=hilft>Du darfst den Schreibplan nutzen, du musst aber nicht. Notiere nur Stichwörter. "
+               + "<div class=hilft>Dein Schreibplan wird mitbewertet. Gib ihn mit deinem Text ab. Notiere nur Stichwörter. "
                "Der Anfang hat J – W – A schon erzählt. Du schreibst D – D – A – A.</div>"
                "<table class=st style='table-layout:fixed;font-size:14pt'>%s</table>" % rows)
 
@@ -202,8 +205,9 @@ def erwartung_html(a: dict) -> str:
             + "<h2 style='font-size:15pt;margin:2mm 0 1.5mm'>Aufgabe 1</h2><table><tr><th>Merkmal</th><th>Beispiel</th></tr>%s</table>"
             % "".join("<tr><td style='width:45mm'>%s</td><td>%s</td></tr>" % (esc(m), md(x)) for m, x in a["aufgabe1"])
             + "<p style='font-size:12.5pt'>F-Fassung: richtig sind %s.</p>" % ", ".join("„%s“" % x for x in a["aufgabe1_f"]["loesung"])
-            + "<h2 style='font-size:15pt;margin:2mm 0 1.5mm'>Das Ende (Kriterien K1–K6)</h2><table><tr><th>Kriterium</th><th>Worauf achten bei diesem Anfang</th></tr>%s</table>"
-            % "".join("<tr><td style='width:36mm'><b>%s</b></td><td>%s</td></tr>" % (esc(k), esc(t)) for k, t in a["erwartung"])
+            + "<h2 style='font-size:15pt;margin:2mm 0 1.5mm'>Das Ende (Kriterien K1–K7)</h2><table><tr><th>Kriterium</th><th>Worauf achten bei diesem Anfang</th></tr>%s</table>"
+            % "".join("<tr><td style='width:36mm'><b>%s</b></td><td>%s</td></tr>" % (esc(k), esc(t))
+                      for k, t in a["erwartung"] + [["K7 Schreibplan", AUSW["k7_erwartung_kurz"]]])
             + ("<p style='font-size:12.5pt;margin-top:2mm'><b>Zum Vergleich, nicht erwartet – das Original:</b> %s</p>" % esc(a["original"]) if a.get("original") else ""))
 
 
@@ -213,7 +217,7 @@ def bogen_html() -> str:
     rows = "".join("<tr><td><b>%s</b></td><td><b>%s</b> <span style='font-size:10pt'>%s</span></td>%s<td></td></tr>"
                    % (k, esc(n), esc(t), "".join("<td style='text-align:center'>☐ %d</td>" % p for p in pts)) for k, n, t, pts in bg["kriterien"])
     noten = " · ".join("%s ab %d" % (n, p) for n, p in bg["noten"][:-1]) + " · darunter ungenügend"
-    linie = "<div style='border-bottom:1px solid #999;height:8mm'></div>"
+    linie = "<div style='border-bottom:1px solid #999;height:6mm'></div>"
     return doc(GN_CSS + "body{font-size:11pt}table{font-size:11pt}td,th{padding:1mm 1.4mm}h1{margin-bottom:1mm}", (
         "<div class=meta>Klassenarbeit · Deutsch · Märchen</div><h1>Bewertungsbogen</h1>"
         "<table style='margin-bottom:2mm'><tr><td style='width:50%%'>Name:</td><td>Abgabe am:</td></tr>"
@@ -223,9 +227,9 @@ def bogen_html() -> str:
         "<tr><td></td><td><b>Zusatz</b> <span style='font-size:10pt'>%s</span></td><td colspan=5></td><td></td></tr>"
         "<tr><td></td><td colspan=6 style='text-align:right'><b>Summe (höchstens 100)</b></td><td></td></tr></table>"
         "<p style='margin:2mm 0'><b>Note:</b> ____________________ &nbsp; <span style='font-size:10.5pt'>Notengrenzen in Punkten: %s</span></p>"
-        "<p style='margin-top:3mm'><b>Das gelingt dir schon:</b></p>%s%s"
-        "<p style='margin-top:3mm'><b>Daran arbeitest du bei der Überarbeitung (ohne Note):</b></p>%s%s"
-        "<p style='margin-top:6mm'>Datum, Unterschrift Lehrkraft: ______________________ &nbsp; Unterschrift Erziehungsberechtigte: ______________________</p>")
+        "<p style='margin-top:2mm'><b>Das gelingt dir schon:</b></p>%s%s"
+        "<p style='margin-top:2mm'><b>Daran arbeitest du bei der Überarbeitung (ohne Note):</b></p>%s%s"
+        "<p style='margin-top:4mm'>Datum, Unterschrift Lehrkraft: ______________________ &nbsp; Unterschrift Erziehungsberechtigte: ______________________</p>")
         % (kopfz, rows, esc(bg["zusatz"]), esc(noten), linie, linie, linie, linie))
 
 
@@ -287,8 +291,8 @@ def bau_arbeit(b: f2.Bau):
         sf = verbinde(anf_f + [plan, rahmen], aus / f"{name}_F_A4.pdf")
         b.bericht.append("%-40s %d S. · F: %d S.  (%s)" % (f"klassenarbeit/{name}_A4.pdf", s, sf, STERNE[a["stufe"]]))
         erw.append(erwartung_html(a))
-    b.mach(doc(GN_CSS + "body{font-size:11.5pt}table{font-size:11.5pt}td,th{padding:1.1mm 1.8mm}h1{margin-bottom:1mm}",
-               "<div style='break-before:page'></div>".join(erw)), aus / "KA_Erwartungshorizonte_A4.pdf", "Erwartungshorizonte", 11.5, len(erw))
+    b.mach(doc(GN_CSS + "body{font-size:11pt}table{font-size:11pt}td,th{padding:0.8mm 1.6mm}h1{margin-bottom:1mm}",
+               "<div style='break-before:page'></div>".join(erw)), aus / "KA_Erwartungshorizonte_A4.pdf", "Erwartungshorizonte", 11, len(erw))
     b.mach(bogen_html(), aus / "KA_Bewertungsbogen_A4.pdf", "Bewertungsbogen", 9.4, 1)
     for x in tmp.iterdir():
         x.unlink()
@@ -319,7 +323,7 @@ def lernweg_html() -> str:
             + o("Märchenverben im Präteritum") + gn("Gelingensnachweis 2")),
         blk(5, "Klassenarbeit: ein Märchen zu Ende schreiben", "nur in der Schule · Abgabe spätestens %s" % KA["abgabe"],
             "<div class=p><b>Mein Anfang:</b> ______________________ &nbsp; ☐ ★ &nbsp; ☐ ★★ &nbsp; ☐ ★★★</div>"
-            + "<div class=zw>%s</div>" % "".join(o(x) for x in ["Anfang lesen und markieren", "Aufgabe 1 und 2", "Schreibplan (freiwillig)", "Text schreiben",
+            + "<div class=zw>%s</div>" % "".join(o(x) for x in ["Anfang lesen und markieren", "Aufgabe 1 und 2", "Schreibplan", "Text schreiben",
                                                                "Märchen-Check", "abgegeben am ________"])),
         blk(6, "Nach der Abgabe", "ohne Note",
             "<div class=zw>%s</div>" % "".join(o(x) for x in ["Schreibkonferenz", "Überarbeitungsplan", "Kopie überarbeiten (grüner Stift)", "Wahlhilfe"])

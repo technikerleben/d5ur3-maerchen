@@ -11,7 +11,7 @@
  ],
  "auftrag": [
   "Wähle einen Anfang. Lies ihn genau. Markiere wichtige Stellen. Löse Aufgabe 1 und 2.",
-  "Plane dein Ende mit dem Schreibplan. Du darfst ihn nutzen, du musst aber nicht.",
+  "Plane dein Ende mit dem Schreibplan. Der Plan wird mitbewertet. Gib ihn mit deinem Text ab.",
   "Schreibe das Märchen auf liniertem Papier zu Ende. Mach genau da weiter, wo der Anfang aufhört. Schreibe eine Überschrift und deinen Namen darauf.",
   "Schreibe im Präteritum. Die Märchenverben helfen dir.",
   "Baue die Merkmale ein, die du in Aufgabe 2 angekreuzt hast.",
@@ -41,6 +41,10 @@
   [
    "Prüfen",
    "Fehler gefunden und verbessert"
+  ],
+  [
+   "Schreibplan",
+   "Versuche, Höhepunkt, Lösung, Schluss"
   ]
  ],
  "rohentwurf": "Dein Text ist ein **Rohentwurf**: Verbesserungen dürfen darin stehen. Danach überarbeitest du ihn ohne Note – in der Schreibkonferenz und in der Reinschrift.",
@@ -617,9 +621,9 @@
     [
      0,
      5,
-     10,
-     15,
-     20
+     9,
+     14,
+     18
     ]
    ],
    [
@@ -629,9 +633,9 @@
     [
      0,
      6,
-     13,
-     19,
-     25
+     11,
+     17,
+     22
     ]
    ],
    [
@@ -641,9 +645,9 @@
     [
      0,
      4,
-     8,
+     7,
      11,
-     15
+     14
     ]
    ],
    [
@@ -653,9 +657,9 @@
     [
      0,
      5,
-     10,
-     15,
-     20
+     9,
+     14,
+     18
     ]
    ],
    [
@@ -665,9 +669,9 @@
     [
      0,
      3,
-     7,
-     10,
-     13
+     6,
+     8,
+     11
     ]
    ],
    [
@@ -680,6 +684,18 @@
      4,
      5,
      7
+    ]
+   ],
+   [
+    "K7",
+    "Schreibplan",
+    "Versuche, Höhepunkt, Lösung und Schluss in Stichwörtern geplant; passt zum Anfang; Grundlage des Textes",
+    [
+     0,
+     3,
+     5,
+     8,
+     10
     ]
    ]
   ],
@@ -716,6 +732,7 @@
     "ungenügend",
     0
    ]
-  ]
+  ],
+  "_hinweis": "Variante A (Festlegung C 13.12.2026): Bogen der Kollegin um K7 Schreibplan ergänzt; K1–K5 leicht gekürzt, zusammen 100 Punkte, Notengrenzen unverändert."
  }
 }

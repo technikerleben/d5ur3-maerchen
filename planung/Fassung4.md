@@ -19,12 +19,12 @@ Stand: 28.11.2026 · nach Absprache mit den Kolleg:innen · ersetzt Fassung 3
 | Frage | Entscheidung |
 |---|---|
 | Anfänge | mehrere zur Auswahl, unterschiedlich anspruchsvoll, damit alle Kinder Leistung zeigen können; je Anfang ein Erwartungshorizont |
-| Hilfsmittel | alle erlaubt (Märchen-Hilfe, Märchenverben, Merkblätter, Schreibplan) |
+| Hilfsmittel | alle erlaubt (Märchen-Hilfe, Märchenverben, Merkblätter); der Schreibplan ist Pflicht und wird bewertet (K7) |
 | Kooperation | erlaubt. Regel für die Kinder: Ideen besprechen und Feedback geben ja, Sätze anderer übernehmen nein |
 | Schreiben | von Hand; Mappen werden eingesammelt |
 | Start | nach GN2 geht es los; spätestens ab 12.01. schreiben alle, auch ohne GN2 |
 | Abgabe | spätestens 13.01. |
-| Bewertung | Kriterien des Feedbackbogens der Kollegin (100 Punkte, K1–K6, Notengrenzen 87/73/59/45/18) |
+| Bewertung | Kriterien des Feedbackbogens der Kollegin, ergänzt um **K7 Schreibplan** (Variante A, 13.12.2026): K1 18 · K2 22 · K3 14 · K4 18 · K5 11 · K6 7 · K7 10 = 100 Punkte, Notengrenzen 87/73/59/45/18; der Schreibplan ist Pflicht und wird mit dem Text abgegeben |
 | Lückentext | erlaubt für Kinder mit Förderschwerpunkt Lernen, LRS oder geringen Deutschkenntnissen; auf dem Bewertungsbogen vermerkt |
 | Schreibzeit | keine Höchstzeit; bei viel Krankheit wird eine Sonderlösung gefunden |
 | Lesen | freitags in Sprache: offenes Lesen der Leseübungen 1–5 im eigenen Tempo, dazu die Lesekiste aus der Bibliothek |
@@ -226,3 +226,13 @@ Bau: `python3 tools/build_f4_spiele.py` → `ausgabe/f4/spiele/` und `Paket_6_Sp
 | 5 Verben-Memory | 32 Karten (16 Paare Präsens/Präteritum) und Kontrollkarte | Etappe 2 |
 
 Die Sammelkarten sind in Gelingensnachweisen und in der Klassenarbeit nicht erlaubt.
+
+## Auswertung der Klassenarbeit (13.12.2026)
+
+`apps/auswertung-klassenarbeit/index.html`, gebaut mit `tools/build_auswertung_f4.py` aus `inhalt/f4/klassenarbeit.json` (Bogen, Anfänge, Erwartungen) und `inhalt/f4/auswertung.json` (Stufen, Rückmeldungen). Aufbau wie die Zootiere-App.
+
+- **Bewertung (Variante A, Festlegung C):** Bewertungsbogen der Kollegin plus **K7 Schreibplan** (D-D-A-A in Stichwörtern, passt zum Anfang). Punkte: K1 Aufbau 18 · K2 Merkmale 22 · K3 Schluss 14 · K4 Sprache 18 · K5 Verständlich 11 · K6 Prüfen 7 · K7 Schreibplan 10 = 100. Stufen 0–4 je Kriterium, Mindeststandard überall = 51 Punkte. Zusatz originelle Idee 0/5/10 gleicht aus (höchstens 100). Notengrenzen 87/73/59/45/18.
+- Bewertet wird der Plan nur in K7, der Aufbau des Textes nur in K1. Kinder mit Schreibrahmen legen denselben Schreibplan an (er liegt in der F-Fassung bei).
+- Auftragsblatt, Schreibplan-Blatt, Bewertungsbogen, Erwartungshorizonte und Lernweg sind angepasst („Der Plan wird mitbewertet. Gib ihn mit deinem Text ab.“).
+- **App:** Anfang (★–★★★) mit Anknüpfung und Erwartungen je K, Schreibrahmen und LRS-Nachteilsausgleich (K6 dann nur Satzschlusszeichen und wörtliche Rede), automatische Rückmeldung mit Überarbeitungstipp für die Schreibkonferenz. Druck: Rückmeldung fürs Kind (1 Seite), **ausgefüllter Bewertungsbogen im Layout der Kollegin**, Raster für Eltern, jeweils auch als Klassensatz. CSV, JSON-Sicherung, Daten nur im Browser.
+- Die alte `apps/auswertung-lek` (Fassung 3, 24 Punkte) bleibt unverändert liegen.

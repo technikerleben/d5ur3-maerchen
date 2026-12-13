@@ -38,7 +38,8 @@ Unterrichtsreihe 3 im Jahrgang 5 (Aufgabentyp 6, produktionsorientiertes Schreib
 - `python3 tools/build_pruefung.py` – Lernerfolgskontrolle V1/V2 mit Bewertungsseite, LEK F, Erwartungshorizont, Training 1/2 und Musterfortsetzungen → `ausgabe/abschluss/`
 - `python3 tools/build_wahlzeit.py` – Lernweg, Wahlhilfe, Projekte P1–P3, Reinschriftvorlage → `ausgabe/wahlzeit/`
 - `python3 tools/build_kiosk.py` – Kontroll-Kiosk aus `inhalt/kiosk.json` (Zeilenangaben automatisch), prüft alle Ansichten im Browser
-- `python3 tools/build_auswertung.py` – Auswertungs-App der LEK aus `inhalt/pruefung.json` (Vorlage `tools/vorlagen/auswertung_lek.html`), mit Rechenprüfung
+- `python3 tools/build_auswertung_f4.py` – **Auswertungs-App der Klassenarbeit (Fassung 4)** aus `inhalt/f4/klassenarbeit.json` und `inhalt/f4/auswertung.json` (Vorlage `tools/vorlagen/auswertung_ka.html`, nach Zootiere) → `apps/auswertung-klassenarbeit/index.html`; Rechenprüfung und Browsertest mit Screenshots in `ausgabe/f4/auswertung/` (nicht im Repo)
+- `python3 tools/build_auswertung.py` – Auswertungs-App der LEK (Fassung 3, Archiv) aus `inhalt/pruefung.json` (Vorlage `tools/vorlagen/auswertung_lek.html`), mit Rechenprüfung
 - `python3 tools/build_pakete.py` – Druckpakete (Schüler, Nachweise, Förder, Lehrkraft, Digital) und Druckplan W1–W6
 - `python3 tools/build_f4.py alles` – **Fassung 4** (aktuell): GN1 digital und Papier, Etappe 2 (Bilder im Kopf, GN2), Klassenarbeit (Auftrag, 5 Anfänge normal/F, Erwartungshorizonte, Bewertungsbogen), Inputs 1–5, Lernweg, Zeitplan, Druckanleitung → `ausgabe/f4/`
 - `python3 tools/build_f3.py alles` – Fassung 3 (Archiv): Etappen 1–4, Inputs 1–5, Sprache 1–4, GN1 digital (`apps/gn1-digital/`, wird im Browser durchgespielt), Lerntheke, Raum, Lernweg F3, Zeitplan, Druckanleitungen → `ausgabe/f3/`
@@ -59,6 +60,7 @@ Unterrichtsreihe 3 im Jahrgang 5 (Aufgabentyp 6, produktionsorientiertes Schreib
 | Wahlzeit: Lernweg (+F), Wahlhilfe, Projekte P1–P3, Reinschriftvorlage Märchenbuch | erstellt 19.10.2026 (`python3 tools/build_wahlzeit.py` → `ausgabe/wahlzeit/`) |
 | Kontroll-Kiosk Blatt 1–11, Training 12–13 | erstellt 19.10.2026 (`python3 tools/build_kiosk.py` → `apps/kontroll-kiosk/index.html`, offline, ohne Kinderdaten) |
 | Auswertungs-App LEK (K1–K6, 0–4 Punkte, Gewichtung, Notenschlüssel) | erstellt 19.10.2026 (`python3 tools/build_auswertung.py` → `apps/auswertung-lek/index.html`) |
+| Auswertungs-App Klassenarbeit F4 (K1–K7, 100 Punkte, Bewertungsbogen der Kollegin + Schreibplan, Variante A) | erstellt 13.12.2026 (`python3 tools/build_auswertung_f4.py` → `apps/auswertung-klassenarbeit/index.html`) |
 | Druckpakete und Druckplan W1–W6 | erstellt 19.10.2026 (`python3 tools/build_pakete.py` → `ausgabe/pakete/`, ZIP nicht im Repo) |
 
 ## Grundlagen
