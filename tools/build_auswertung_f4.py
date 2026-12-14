@@ -103,6 +103,24 @@ def teste() -> list[str]:
             pg.click(f"[data-cid='{k}'][data-level='2']")
         if not pg.inner_text("#corePoints").startswith("51") or not pg.inner_text("#gradeSuggestion").startswith("4"):
             f.append("Mindeststandard überall: erwartet 51 / Note 4, angezeigt %s / %s" % (pg.inner_text("#corePoints"), pg.inner_text("#gradeSuggestion")))
+        box = pg.inner_text("#retestBox")
+        if "freiwillig" not in box:
+            f.append("Note 4: Re-Test freiwillig erwartet, angezeigt: %s" % box[:80])
+        vorschlag = pg.evaluate("retestAreas(current())")
+        if vorschlag != ["K2", "K1", "K4"]:
+            f.append("Re-Test-Vorschlag bei Mindeststandard überall: erwartet K2, K1, K4, erhalten %s" % vorschlag)
+        for k in KS:
+            pg.click(f"[data-cid='{k}'][data-level='1']")
+        if "verpflichtend" not in pg.inner_text("#retestBox"):
+            f.append("Note 5: Re-Test Pflicht erwartet")
+        pg.fill("#retestDate", "26.01., 3. Std.")
+        pg.dispatch_event("#retestDate", "input")
+        pg.emulate_media(media="print")
+        pg.evaluate("renderPrint(current(),document.getElementById('printSheet'))")
+        pg.pdf(path=str(SHOTS / "rueckmeldung_retest.pdf"), format="A4", margin={"top": "14mm", "bottom": "14mm", "left": "14mm", "right": "14mm"})
+        pg.emulate_media(media="screen")
+        for k in KS:
+            pg.click(f"[data-cid='{k}'][data-level='2']")
         pg.select_option("#bonus", "10")
         pg.fill("#bonusNote", "Der Zwerg kann nur noch reimen")
         pg.dispatch_event("#bonusNote", "input")
@@ -130,7 +148,7 @@ def teste() -> list[str]:
         f += ["Browserfehler: " + e for e in fehler]
     try:
         import pymupdf as fitz
-        for name, maxs in (("rueckmeldung", 1), ("bewertungsbogen", 1), ("raster", 2)):
+        for name, maxs in (("rueckmeldung", 1), ("rueckmeldung_retest", 1), ("bewertungsbogen", 1), ("raster", 2)):
             d = fitz.open(SHOTS / f"{name}.pdf")
             print("  %-16s %d S." % (name, len(d)))
             if len(d) > maxs:
