@@ -355,8 +355,8 @@ MANIFEST = {
     "scope": "./",
     "display": "standalone",
     "orientation": "portrait",
-    "background_color": "#F5F4F1",
-    "theme_color": "#2C3D4C",
+    "background_color": "#F7F3E8",
+    "theme_color": "#23453C",
     "icons": [
         {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
         {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -383,10 +383,10 @@ self.addEventListener("fetch", e => {
 
 ICON_HTML = """<!doctype html><html><head><style>%s
 html,body{margin:0}
-.i{width:512px;height:512px;background:#2C3D4C;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Andika;color:#fff}
+.i{width:512px;height:512px;background:#23453C;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Andika;color:#fff}
 .i svg{width:190px;height:150px}
-.i span{display:block;width:220px;height:22px;border-radius:11px;background:#D97A4A;margin-top:30px}
-.i em{font-style:normal;font-size:60px;margin-top:22px;color:#D0DCE6}
+.i span{display:block;width:220px;height:22px;border-radius:11px;background:#B23A48;margin-top:30px}
+.i em{font-style:normal;font-size:60px;margin-top:22px;color:#D3E3DD}
 </style></head><body><div class="i">
 <svg viewBox="0 0 120 96" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M10 80V30l25 22 25-40 25 40 25-22v50z"/><circle cx="60" cy="12" r="1" fill="#fff"/></svg>
 <span></span><em>Märchen</em></div></body></html>"""
