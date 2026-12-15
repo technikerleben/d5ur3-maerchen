@@ -252,3 +252,5 @@ Nach dem Vorbild der Zootiere-Lernapp (gleiche Vorlage, gleicher Datenschutz: ke
 | Für Eltern | Deutsch, Ukrainisch, Arabisch, Türkisch, Englisch, Französisch; Hinweis: Text der Klassenarbeit nur in der Schule |
 
 **Nicht in der App** (prüft das Bauskript): die fünf Anfänge der Klassenarbeit, Texte von GN1 und GN2, Kiosk-Lösungen, Material der Kollegin. Kein Schreibfeld für ganze Texte.
+
+**QR-Elternzettel** (`python3 tools/build_qrzettel_f4.py` → `ausgabe/f4/qr/`): `QR_Lernapp_Elternzettel_A4.pdf` und `QR_Lernapp_Elternzettel_Einfach_A4.pdf`, je 2 Seiten A4 in Graustufen, in Originalgröße drucken. Seite 1 für die Eltern (Hinweis auf die Ferien, Datenschutz, Klassenarbeit nur in der Schule, Elterninfo in fünf weiteren Sprachen in der App), Seite 2 acht Schnipsel fürs Heft. Ausgeben vor dem 22.12.
