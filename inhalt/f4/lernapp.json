@@ -1,0 +1,727 @@
+{
+  "_hinweis": "Fassung 4 · Lern-App fürs Handy (lernapp/), gebaut mit tools/build_lernapp_f4.py. Alle Texte hier sind eigene Formulierungen (kein Material der Kollegin, keine Texte aus GN1/GN2 oder der Klassenarbeit; das prüft das Bauskript). Lesetexte, Stopps, Strategien, Märchen-Check, Projekte und Förder-Merkkarten kommen aus den bestehenden Inhaltsdateien.",
+  "app": {
+    "titel": "Märchen",
+    "kurz": "Märchen",
+    "untertitel": "Deutsch · Jahrgang 5 · Märchen erzählen",
+    "adresse": "https://d5ur3-maerchen.vercel.app/lernapp/"
+  },
+  "start": {
+    "hallo": "Hier übst du, woran man ein Märchen erkennt und wie man es spannend zu Ende erzählt. Du lernst in deinem Tempo. Die App ersetzt nicht deine Blätter in der Schule.",
+    "hinweis_haken": "Deine Häkchen bleiben nur auf diesem Handy. Niemand sonst sieht sie."
+  },
+  "start_hinweis": {
+    "titel": "Wichtig: Dein Handy in der Schule",
+    "absaetze": [
+      "In der Schule ist dein Handy **ausgeschaltet** und bleibt in deiner **Schultasche**.",
+      "Diese App ist zum Lernen **zu Hause**. In der Schule nutzt du sie nicht."
+    ],
+    "knopf": "Verstanden"
+  },
+  "weg": {
+    "etappe_text": "Input und Merkblatt → zu zweit und allein üben → Gelingensnachweis. Vier von fünf Zielen reichen für den nächsten Schritt.",
+    "lesen": {
+      "id": "lesen",
+      "titel": "Märchen lesen",
+      "text": "In Sprache, freitags – im Tandem oder allein: *Die Sterntaler ★ · Die 12 Monate ★ · Des Kaisers neue Kleider ★★ · Hänsel und Gretel ★★ · Die Bremer Stadtmusikanten ★★★.* Weitere Märchen findest du in der App unter **Wissen → Märchen lesen**.",
+      "punkte": ["Eine Leseübung gelesen", "Mein Märchen für Deutsch ausgewählt", "Noch ein Märchen gelesen (freiwillig)"]
+    },
+    "e1": {
+      "punkte": ["Videos „Was sind Märchen?“ und „Gebrüder Grimm“", "Input 1 gehört", "Merkblatt Märchenmerkmale gelesen", "Zu zweit: Märchenmerkmale in „Frau Holle“", "Quiz mit Beispielen aus meinem Märchen", "Gelingensnachweis 1 am Laptop (4 von 5)"]
+    },
+    "e2": {
+      "punkte": ["Märchenrap", "Input 2 gehört", "Merkblatt Spannungsbogen gelesen", "Schreibplan für mein Märchen (★ Lückentext oder ★★ frei)", "Input 3 · Zu zweit: Bilder im Kopf („Jorinde und Joringel“)", "Märchen-Hilfe: S. 3, 4, 5 und 10", "Märchenverben im Präteritum", "Gelingensnachweis 2 (4 von 5)"]
+    },
+    "stationen": [
+      {
+        "id": "ka",
+        "titel": "Klassenarbeit: ein Märchen zu Ende schreiben",
+        "text": "Nur in der Schule · Abgabe spätestens {abgabe}. Deinen Text schreibst du nur in der Schule. Zu Hause kannst du das **Planen** üben: **Üben → Training**.",
+        "punkte": ["Input 4 gehört", "Anfang gewählt (★, ★★ oder ★★★)", "Anfang gelesen und markiert", "Aufgabe 1 und 2", "Schreibplan", "Text geschrieben", "Märchen-Check", "Abgegeben"],
+        "ueben": "training"
+      },
+      {
+        "id": "na",
+        "titel": "Nach der Abgabe (ohne Note)",
+        "text": "Du überarbeitest deinen Text mit anderen Kindern.",
+        "punkte": ["Input 5 gehört", "Schreibkonferenz", "Überarbeitungsplan", "Kopie überarbeitet (grüner Stift)", "Wahlhilfe"]
+      },
+      {
+        "id": "wahl",
+        "titel": "Wahlzeit (freiwillig)",
+        "text": "Du wählst ein Projekt.",
+        "punkte": ["P1 · Unser Märchenbuch", "P2 · Ein Märchen gestaltend vorlesen", "P3 · Ein Märchen umformen"]
+      }
+    ]
+  },
+  "wissen": {
+    "strategien_intro": "Diese Karten liegen in der Schule auf der Lerntheke. Hier kannst du sie nachlesen.",
+    "check_intro": "Damit prüfst du dein Märchen. In der Klassenarbeit wird genau das bewertet.",
+    "check_zusatz": {"k": "K7", "name": "Schreibplan", "fragen": ["Ich habe D – D – A – A in Stichwörtern geplant.", "Mein Plan passt zum Anfang."]},
+    "etappen": [
+      {
+        "etappe": 1,
+        "abschnitte": [
+          {"titel": "Was ist ein Märchen?", "bloecke": [
+            ["Merke", "Ein Märchen ist eine sehr alte Geschichte. Früher haben die Menschen Märchen nur **erzählt**. Die Brüder **Jacob und Wilhelm Grimm** haben vor etwa 200 Jahren viele Märchen gesammelt und aufgeschrieben."],
+            ["Woran erkennst du ein Märchen?", "An seinen **Märchenmerkmalen**. Du findest sie in sechs Bereichen: **Anfang, Figuren, Handlung, Zauber, Ende** und **Sprache**."],
+            ["Frage", "Gibt es Märchen nur in Deutschland?"],
+            ["Gesicherte Antwort", "Nein. Auf der ganzen Welt erzählen Menschen Märchen. Viele haben dieselben Merkmale, zum Beispiel Zauber und ein gutes Ende."]
+          ]},
+          {"titel": "Anfang: Zeit und Ort sind unbestimmt", "bloecke": [
+            ["Merke", "Viele Märchen beginnen mit **„Es war einmal …“**. Du erfährst nicht genau, **wann** und **wo** die Geschichte spielt: *vor langer Zeit, in einem fernen Land, in einem großen Wald.*"],
+            ["Frage", "Ein Märchen beginnt so: *Vor langer Zeit lebte in einem fernen Königreich ein armer Fischer.* Ist das ein Märchenanfang, obwohl „Es war einmal“ fehlt?"],
+            ["Gesicherte Antwort", "Ja. „Vor langer Zeit“ und „in einem fernen Königreich“ sind unbestimmt. Nicht jedes Märchen hat alle Merkmale."]
+          ]},
+          {"titel": "Figuren: Gut und Böse", "bloecke": [
+            ["Merke", "Märchenfiguren sind meist **ganz gut** oder **ganz böse**: fleißig oder faul, mutig oder feige, ehrlich oder gemein. Typische Figuren sind König, Prinzessin, Hexe, Zwerg, Riese und **sprechende Tiere**."],
+            ["Frage", "*Die ältere Schwester war hochmütig und faul. Die jüngste aber war fleißig und half jedem.* Wer wird am Ende wohl belohnt?"],
+            ["Gesicherte Antwort", "Die jüngste Schwester. Im Märchen siegt das Gute. Das hilft dir beim Vorhersagen."]
+          ]},
+          {"titel": "Handlung: Prüfungen und Zahlen", "bloecke": [
+            ["Merke", "Die Hauptfigur muss **Prüfungen** bestehen: eine Aufgabe lösen, einer Figur helfen, ein Verbot beachten. Oft passiert etwas **dreimal**. Auch die Zahlen **7** und **12** kommen oft vor."],
+            ["Frage", "Ein Prinz muss drei Aufgaben lösen. Welche ist meistens am schwersten?"],
+            ["Gesicherte Antwort", "Die dritte. Dort ist die Spannung am größten."]
+          ]},
+          {"titel": "Zauber: Magie und Verwandlung", "bloecke": [
+            ["Merke", "Im Märchen passiert, was es in Wirklichkeit nicht gibt: **Zauberwesen** wie Hexen und Feen, **Zauberdinge** wie ein Spiegel, der spricht, **Zaubersprüche** und **Verwandlungen**."],
+            ["Prüffrage", "Gibt es das in Wirklichkeit? Wenn nicht, ist es oft Zauber."],
+            ["Frage", "*Der Frosch sprach: „Ich bin ein verzauberter Prinz.“* Welche Merkmale findest du?"],
+            ["Gesicherte Antwort", "Ein sprechendes Tier und eine Verwandlung. Beides ist Zauber."]
+          ]},
+          {"titel": "Ende: Belohnung und Bestrafung", "bloecke": [
+            ["Merke", "Am Ende wird das Gute **belohnt** und das Böse **bestraft**. Manche Märchen enden mit einer Schlussformel: **„Und wenn sie nicht gestorben sind, dann leben sie noch heute.“**"],
+            ["Frage", "Warum braucht ein Märchen am Ende eine Belohnung oder eine Strafe?"],
+            ["Gesicherte Antwort", "Weil im Märchen das Gute siegt. Man sieht: Wer gut handelt, dem geht es am Ende gut."]
+          ]},
+          {"titel": "Sprache: Präteritum, Formeln, Verkleinerungen", "bloecke": [
+            ["Merke", "Märchen erzählen von früher. Darum stehen die Verben im **Präteritum**: *lebte, ging, sprach.* Es gibt **Formeln** und **Reime**, und viele Wörter sind **verkleinert**: *Männlein, Häuschen, Töchterlein.*"],
+            ["Vergleiche", "*Der Otter lebt am Fluss.* – So schreibt man in einem Sachtext (Präsens).\n*Der König lebte in einem großen Schloss.* – So erzählt ein Märchen (Präteritum)."],
+            ["Frage", "Welcher Satz klingt wie ein Märchen? *Die Hexe wohnt im Wald.* oder *Die Hexe wohnte im Wald.*"],
+            ["Gesicherte Antwort", "*Die Hexe wohnte im Wald.* Das Verb steht im Präteritum."]
+          ]},
+          {"titel": "So findest du Merkmale", "bloecke": [
+            ["Drei Fragen helfen dir", "1. Gibt es das in Wirklichkeit?\n2. Kenne ich das aus anderen Märchen?\n3. Wie heißt das Merkmal auf dem Merkblatt?"],
+            ["So klingt lautes Denken", "*„Hier steht … . Das ist das Merkmal … , weil … .“*"],
+            ["Frage", "*Hier steht: „Spieglein, Spieglein an der Wand.“* Wie geht dein Satz weiter?"],
+            ["Gesicherte Antwort", "*Das ist das Merkmal Zauber, weil ein Spiegel in Wirklichkeit nicht sprechen kann.* Du kannst auch sagen: *Das ist ein Zauberspruch, weil er sich reimt und etwas Magisches bewirkt.*"]
+          ]}
+        ],
+        "abschluss": "Jetzt bist du dran: Mach das **Quiz** mit **deinem** Märchen aus der Leseübung. In der App übst du unter **Üben → Etappe 1**."
+      },
+      {
+        "etappe": 2,
+        "abschnitte": [
+          {"titel": "Der Spannungsbogen: J – W – A – D – D – A – A", "bloecke": [
+            ["Die sieben Schritte", "**J** – **j**emand: Wer? Wann? Wo?\n**W** – **w**ollte: Was wollte die Figur?\n**A** – **a**ber: Was kam dazwischen? Das Problem.\n**D** – **d**ann: Was tat die Figur? Oft dreimal.\n**D** – **d**ann: Wo wurde es am gefährlichsten? Der **Höhepunkt**.\n**A** – **a**lso: Wie wurde es gut? Die Lösung.\n**A** – **a**lso: Wie endete es? Belohnung oder Strafe."],
+            ["Merke", "Die Spannung steigt bis zum Höhepunkt. Danach fällt sie."],
+            ["Frage", "Mit welchem Buchstaben beginnt das Problem?"],
+            ["Gesicherte Antwort", "Mit **A** wie **aber**: *Aber dann kam etwas dazwischen …*"]
+          ]},
+          {"titel": "Ein Märchen in sieben Sätzen", "bloecke": [
+            ["Beispiel", "**J** Ein armer Junge namens Hans lebte mit seiner Mutter in einer Hütte.\n**W** Er wollte Brot für seine kranke Mutter holen.\n**A** Aber ein böser Riese hatte alles Korn im Land gestohlen.\n**D** Dann ging Hans in den Wald und half unterwegs einer alten Frau, die ihm eine Zauberbohne schenkte.\n**D** Dann kam er zur Burg des Riesen, und der Riese packte ihn mit seiner riesigen Hand.\n**A** Also warf Hans die Zauberbohne, und der Riese schrumpfte so klein wie eine Maus.\n**A** Also brachte Hans das Korn zurück, und alle im Land hatten wieder Brot."],
+            ["Frage", "Welcher Satz ist der Höhepunkt?"],
+            ["Gesicherte Antwort", "Der zweite D-Satz: Der Riese packt Hans. Hier ist es am gefährlichsten."]
+          ]},
+          {"titel": "Figuren und ihre Rollen", "bloecke": [
+            ["Merke", "**Held:in** – die Hauptfigur mit dem Problem.\n**Helfer:in** – hilft der Hauptfigur, oft mit Zauber.\n**Gegenspieler:in** – macht der Hauptfigur Ärger."],
+            ["So findest du die Rolle", "Frag: Was **tut** die Figur? Was **sagt** sie? Was **will** sie? Hilft sie der Hauptfigur oder schadet sie ihr?"],
+            ["Frage", "Wer ist im Märchen von Hans die Helferin, wer der Gegenspieler?"],
+            ["Gesicherte Antwort", "Die alte Frau ist die Helferin, denn sie schenkt Hans die Zauberbohne. Der Riese ist der Gegenspieler, denn er hat das Korn gestohlen."]
+          ]},
+          {"titel": "Bilder im Kopf", "bloecke": [
+            ["Merke", "Ein guter Text macht **Bilder im Kopf**. Frag dich bei jedem Satz: Was **sehe**, **höre** und **fühle** ich?"],
+            ["Vergleiche", "Blass: *Der Prinz ging in den Wald.*\nAnschaulich: *Mit klopfendem Herzen schlich der Prinz in den finsteren Wald. Unter seinen Füßen knackten die Äste.*"],
+            ["Frage", "Welche Wörter machen im zweiten Text die Bilder?"],
+            ["Gesicherte Antwort", "*mit klopfendem Herzen, schlich, finsteren, knackten.* Das sind genaue Verben, Adjektive und Geräusche."]
+          ]},
+          {"titel": "Treffende Verben", "bloecke": [
+            ["Merke", "Statt **gehen** und **sagen** gibt es genauere Verben. Sie zeigen, **wie** jemand etwas tut."],
+            ["Statt „gehen“", "schleichen, rennen, stapfen, eilen, stolpern, wandern"],
+            ["Statt „sagen“", "flüstern, rufen, schreien, fragen, murmeln, jammern, befehlen"],
+            ["Frage", "*Die Hexe sagte: „Komm nur herein, mein Kind.“* Die Hexe tut freundlich, ist aber böse. Welches Verb passt besser?"],
+            ["Gesicherte Antwort", "*lockte* oder *flüsterte*: *Die Hexe lockte: „Komm nur herein, mein Kind.“*"]
+          ]},
+          {"titel": "Satzanfänge: nicht immer „Dann“", "bloecke": [
+            ["Merke", "Wenn jeder Satz mit „Dann“ beginnt, wird es langweilig. Abwechslung macht spannend."],
+            ["Gute Satzanfänge", "Plötzlich … · Da … · Doch … · Kaum …, als … · Am nächsten Morgen … · Endlich … · Schließlich …"],
+            ["Frage", "*Dann hörte er ein Geräusch. Dann drehte er sich um.* Wie klingt es spannender?"],
+            ["Gesicherte Antwort", "Zum Beispiel: *Plötzlich hörte er ein Geräusch. Erschrocken drehte er sich um.*"]
+          ]},
+          {"titel": "Wörtliche Rede", "bloecke": [
+            ["Merke", "Wenn Figuren sprechen, wird es lebendig. Was jemand sagt, steht in **Anführungszeichen**: „ … “."],
+            ["Begleitsatz vorne", "*Der Wolf rief: „Mach auf!“* – Nach dem Begleitsatz steht ein **Doppelpunkt**."],
+            ["Begleitsatz hinten", "*„Wer klopft da?“, fragte die Hexe.* – Nach der Rede steht ein **Komma**, auch nach ? und !."],
+            ["Frage", "Setze die Zeichen: *Die Fee sprach Du hast drei Wünsche frei*"],
+            ["Gesicherte Antwort", "*Die Fee sprach: „Du hast drei Wünsche frei.“*"]
+          ]},
+          {"titel": "Ein Ende planen: D – D – A – A", "bloecke": [
+            ["Merke", "Der Anfang erzählt **J – W – A**. Du schreibst **D – D – A – A**."],
+            ["So planst du", "1. **Was steht schon da?** Markiere: Wer? Was ist das Problem? Welche Merkmale?\n2. **Wo hört der Anfang auf?** Dein erster Satz schließt genau dort an.\n3. **Plane in Stichwörtern:** Versuche, Höhepunkt, Lösung, Schluss."],
+            ["Frage", "Warum planst du in Stichwörtern und nicht in ganzen Sätzen?"],
+            ["Gesicherte Antwort", "Stichwörter gehen schnell. Du siehst sofort, ob dein Ende zum Anfang passt. Die schönen Sätze schreibst du danach."]
+          ]}
+        ],
+        "abschluss": "Jetzt bist du dran: Trage **dein** Märchen in den Schreibplan ein. In der App übst du unter **Üben → Etappe 2** und **Training**."
+      }
+    ],
+    "verben": {
+      "titel": "Märchenverben im Präteritum",
+      "hinweis": "Märchen stehen im Präteritum. Viele Verben ändern dabei ihren Vokal. Diese Verben brauchst du beim Erzählen oft.",
+      "zeilen": [
+        ["gehen", "ging"], ["kommen", "kam"], ["sehen", "sah"], ["sprechen", "sprach"], ["rufen", "rief"], ["laufen", "lief"],
+        ["finden", "fand"], ["geben", "gab"], ["nehmen", "nahm"], ["sitzen", "saß"], ["stehen", "stand"], ["liegen", "lag"],
+        ["fallen", "fiel"], ["fliegen", "flog"], ["werfen", "warf"], ["schreien", "schrie"], ["schlafen", "schlief"], ["trinken", "trank"],
+        ["essen", "aß"], ["helfen", "half"], ["springen", "sprang"], ["fangen", "fing"], ["bitten", "bat"], ["sein", "war"],
+        ["haben", "hatte"], ["werden", "wurde"], ["wissen", "wusste"], ["denken", "dachte"], ["bringen", "brachte"], ["rennen", "rannte"]
+      ],
+      "listen": [
+        ["Regelmäßige Verben", "Hier hängst du **-te** an: *leben → lebte, sagen → sagte, weinen → weinte, klopfen → klopfte, wohnen → wohnte, zaubern → zauberte.*"],
+        ["So prüfst du", "Unterstreiche in deinem Text alle Verben. Steht eins im Präsens (*geht, sagt*)? Dann verbessere es."]
+      ],
+      "achtung": "In der wörtlichen Rede darf das Präsens stehen: *„Ich **habe** Hunger“, sagte das Kind.*"
+    }
+  },
+  "lesen": {
+    "intro": "Hier findest du weitere Märchen der Brüder Grimm. „Frau Holle“ und „Jorinde und Joringel“ kennst du schon aus dem Unterricht. Lies allein, mit deiner Familie oder mit der Vorlesestimme. An den Stopps hörst du auf und denkst nach.",
+    "so": "Lies Abschnitt für Abschnitt. Mit dem Lautsprecher-Knopf liest dir das Handy einen Abschnitt vor.",
+    "hinweis": "Die Märchen sind nach den Brüdern Grimm bearbeitet. Bei einigen gibt es nur den Anfang. Wie es weitergeht, kannst du selbst planen.",
+    "anfang_label": "Hier hört der Anfang auf",
+    "anfang_text": "Wie könnte es weitergehen? Plane das Ende mit **D – D – A – A** in Stichwörtern.",
+    "symbole": {"fernglas": "Vorhersagen", "stern": "Märchenmerkmale", "buch": "Wörter klären", "figur": "Figuren befragen", "bogen": "Spannungsbogen", "auge": "Bilder im Kopf", "plan": "Planen"},
+    "ausnahmen": ["weisse-schlange"]
+  },
+  "detektiv_texte": {
+    "silberfaden": {
+      "titel": "Die Spindel mit dem Silberfaden",
+      "einleitung": "",
+      "quelle": "Ein Übungsmärchen, für diese App ausgedacht.",
+      "paare": [
+        ["", "[[Es war einmal|F]] ein armes Mädchen namens Marie. Es lebte mit seiner Stiefschwester in einer kleinen Hütte [[am Rand eines großen Waldes|U]]. [[Marie war freundlich und fleißig, die Stiefschwester aber war faul und geizig.|G]]"],
+        ["", "Eines Abends klopfte es an die Tür. Draußen stand eine alte Frau mit einem Stock aus Glas. „Ich habe solchen Hunger“, sagte sie. [[Marie gab ihr das letzte Stück Brot, das sie noch hatte.|P]]"],
+        ["", "„Weil du ein gutes Herz hast“, sprach die Frau, „schenke ich dir [[eine Spindel, die Fäden aus Silber spinnt|Z]]. Aber du darfst nur [[dreimal|D]] in einer Nacht spinnen.“ Dann war sie verschwunden."],
+        ["", "Marie spann [[sieben Nächte lang|D]], jede Nacht dreimal, und verkaufte den Silberfaden auf dem Markt. Die Stiefschwester wurde neidisch. Heimlich nahm sie die Spindel und [[spann die ganze Nacht, viel öfter als dreimal|P]]."],
+        ["", "Da [[sprach die Spindel mit kalter Stimme|Z]]: „Wer gierig ist, verliert alles.“ Am Morgen [[war das Haar der Stiefschwester zu grauem Spinnweb geworden|B]]. Marie aber [[heiratete einen freundlichen Jäger und lebte glücklich mit ihm|B]]. [[Und wenn sie nicht gestorben sind, dann leben sie noch heute.|F]]"]
+      ],
+      "woerter": [["Spindel", "Holzstab, mit dem man aus Wolle einen Faden dreht"], ["spinnen", "einen Faden drehen"], ["gierig", "will immer mehr haben"]]
+    },
+    "silberfaden-f": {
+      "titel": "Die Silber-Spindel",
+      "einleitung": "",
+      "quelle": "Ein Übungsmärchen, für diese App ausgedacht.",
+      "paare": [
+        ["", "[[Es war einmal|F]] ein Mädchen namens Marie. [[Marie war fleißig. Ihre Schwester war faul.|G]]"],
+        ["", "Eine alte Frau schenkte Marie [[eine Spindel aus Silber, die von allein spann|Z]]. „Spinn nur [[dreimal|D]] in der Nacht“, sagte sie."],
+        ["", "Die faule Schwester spann viel öfter. Da [[wurde ihr Haar grau wie Spinnweben|B]]. Marie aber [[wurde reich und glücklich|B]]."]
+      ],
+      "woerter": [["Spindel", "Holzstab, mit dem man einen Faden dreht"]]
+    }
+  },
+  "detektiv_rueckmeldung": {
+    "F": "Richtig: Das ist eine Märchenformel am Anfang oder am Schluss.",
+    "U": "Richtig: Der Ort ist unbestimmt. Du weißt nicht, wo genau das war.",
+    "G": "Richtig: Hier stehen Gut und Böse gegeneinander.",
+    "Z": "Richtig: Das gibt es in Wirklichkeit nicht. Das ist Zauber.",
+    "D": "Richtig: Das ist eine Märchenzahl: 3, 7 oder 12.",
+    "P": "Richtig: Das ist eine Prüfung. Die Figur zeigt, ob sie gut handelt.",
+    "B": "Richtig: Das ist eine Belohnung oder eine Strafe am Ende."
+  },
+  "etappen_namen": {"1": "Etappe 1", "2": "Etappe 2", "training": "Training"},
+  "etappen_zusatz": {"training": "ein Ende planen"},
+  "uebungen": [
+    {
+      "id": "e1-oder", "etappe": 1, "typ": "auswahl", "titel": "Märchen oder nicht?", "kurz": "Klingt das nach Märchen?",
+      "intro": "Lies den Satz. Ist das aus einem Märchen oder nicht?",
+      "siehe": "Wissen · Etappe 1",
+      "optionen": [["ja", "Märchen"], ["nein", "kein Märchen"]],
+      "items": [
+        {"text": "*Es war einmal eine Königin, die wünschte sich nichts mehr als ein Kind.*", "richtig": "ja", "erklaerung": "„Es war einmal“ ist eine Märchenformel. Die Zeit ist unbestimmt."},
+        {"text": "*Der Bus Nummer 12 fährt jeden Morgen um 7.30 Uhr zur Schule.*", "richtig": "nein", "erklaerung": "Zeit und Ort sind genau. Es gibt keinen Zauber. Die Zahlen sind hier keine Märchenzahlen."},
+        {"text": "*Da sprach der Fisch: „Was willst du denn?“*", "richtig": "ja", "erklaerung": "Ein sprechendes Tier ist Zauber."},
+        {"text": "*Fischotter fressen vor allem Fische und Krebse.*", "richtig": "nein", "erklaerung": "Das ist ein Sachtext. Er steht im Präsens und erklärt etwas."},
+        {"text": "*Kaum hatte sie den Apfel gegessen, fiel sie in einen tiefen Schlaf.*", "richtig": "ja", "erklaerung": "Ein Zauberapfel und ein Zauberschlaf: Das gibt es nur im Märchen."},
+        {"text": "*Morgen wird es in Dortmund regnen, sagt der Wetterbericht.*", "richtig": "nein", "erklaerung": "Ein genauer Ort und eine genaue Zeit. Das ist kein Märchen."},
+        {"text": "*Der jüngste Sohn musste drei Aufgaben lösen, bevor er die Prinzessin heiraten durfte.*", "richtig": "ja", "erklaerung": "Prüfungen und die Zahl 3 sind Märchenmerkmale."},
+        {"text": "*Und wenn sie nicht gestorben sind, dann leben sie noch heute.*", "richtig": "ja", "erklaerung": "Das ist eine Schlussformel."}
+      ]
+    },
+    {
+      "id": "e1-merkmal", "etappe": 1, "typ": "auswahl", "titel": "Welches Merkmal ist das?", "kurz": "Stellen und Merkmale zuordnen",
+      "intro": "Lies die Stelle. Welches Märchenmerkmal zeigt sie?",
+      "siehe": "Wissen · Etappe 1",
+      "items": [
+        {"text": "*Vor langer, langer Zeit lebte in einem fernen Land ein Müller.*", "optionen": ["unbestimmte Zeit und unbestimmter Ort", "Belohnung", "Verwandlung"], "richtig": 0, "erklaerung": "„Vor langer Zeit“ und „in einem fernen Land“ sind nicht genau."},
+        {"text": "*Kaum hatte sie den Frosch geküsst, stand ein junger Prinz vor ihr.*", "optionen": ["Verwandlung", "Prüfung", "die Zahl 7"], "richtig": 0, "erklaerung": "Der Frosch wird zum Prinzen. Das ist eine Verwandlung."},
+        {"text": "*Die böse Königin musste das Land für immer verlassen.*", "optionen": ["Bestrafung", "Belohnung", "Märchenanfang"], "richtig": 0, "erklaerung": "Die Böse wird am Ende bestraft."},
+        {"text": "*Hinter den sieben Bergen wohnten die sieben Zwerge.*", "optionen": ["die Zahl 7", "die Zahl 3", "Gut und Böse"], "richtig": 0, "erklaerung": "Sieben ist eine Märchenzahl."},
+        {"text": "*„Bring mir bis morgen früh einen Ring vom Grund des Meeres“, befahl der König.*", "optionen": ["Prüfung", "Schlussformel", "Verkleinerung"], "richtig": 0, "erklaerung": "Die Figur bekommt eine schwere Aufgabe. Das ist eine Prüfung."},
+        {"text": "*Die eine Tochter war schön und fromm, die andere hässlich und böse.*", "optionen": ["Gut und Böse", "Verwandlung", "die Zahl 12"], "richtig": 0, "erklaerung": "Die beiden Figuren sind Gegensätze."},
+        {"text": "*Zur Belohnung bekam der Junge einen Sack voll Gold.*", "optionen": ["Belohnung", "Bestrafung", "Prüfung"], "richtig": 0, "erklaerung": "Wer gut gehandelt hat, wird belohnt."},
+        {"text": "*„Tischlein, deck dich!“, rief er, und schon stand das schönste Essen da.*", "optionen": ["Zauberspruch", "unbestimmter Ort", "Bestrafung"], "richtig": 0, "erklaerung": "Ein Spruch, der etwas Magisches bewirkt."},
+        {"text": "*Das Männlein wohnte in einem kleinen Häuschen.*", "optionen": ["Verkleinerungsform", "Verwandlung", "die Zahl 3"], "richtig": 0, "erklaerung": "„Männlein“ und „Häuschen“ sind verkleinert: mit -lein und -chen."}
+      ]
+    },
+    {
+      "id": "e1-detektiv", "etappe": 1, "typ": "detektiv", "titel": "Merkmal-Detektiv", "kurz": "Merkmale in einem Märchen finden",
+      "interview": "silberfaden", "interview_einfach": "silberfaden-f",
+      "intro": "Tippe auf eine unterstrichene Stelle. Entscheide: Welches Märchenmerkmal ist das?",
+      "hilfe": "Frag bei jeder Stelle: **Gibt es das in Wirklichkeit?** Kenne ich das aus anderen Märchen? Wie heißt das Merkmal?",
+      "tipp": "Lies die Stelle noch einmal. Frag dich: Ist das Zauber? Eine Formel? Eine Zahl? Eine Prüfung?",
+      "siehe": "Wissen · Etappe 1 · So findest du Merkmale",
+      "kuerzel": ["F", "U", "G", "Z", "D", "P", "B"],
+      "optionen": [["F", "Formel"], ["U", "Ort unbestimmt"], ["G", "Gut und Böse"], ["Z", "Zauber"], ["D", "Märchenzahl"], ["P", "Prüfung"], ["B", "Belohnung oder Strafe"]]
+    },
+    {
+      "id": "e1-verben", "etappe": 1, "typ": "auswahl", "titel": "Verb-Werkstatt", "kurz": "Präteritum und Grundform",
+      "intro": "Märchen stehen im Präteritum. Finde die passende Form.",
+      "siehe": "Wissen · Märchenverben",
+      "items": [
+        {"text": "*Das Mädchen **fand** einen goldenen Schlüssel.* Wie heißt die Grundform?", "optionen": ["finden", "fanden", "fandeln"], "richtig": 0, "erklaerung": "fand → finden"},
+        {"text": "*Der Riese **schlief** unter einem Baum.* Wie heißt die Grundform?", "optionen": ["schlafen", "schliefen", "schlief"], "richtig": 0, "erklaerung": "schlief → schlafen"},
+        {"text": "Grundform **sprechen**. Wie heißt das Präteritum? *Die Fee … : „Du hast drei Wünsche frei.“*", "optionen": ["sprach", "sprechte", "spricht"], "richtig": 0, "erklaerung": "sprechen → sprach. Das ist ein unregelmäßiges Verb."},
+        {"text": "Grundform **kommen**. *Am Abend … der Prinz zum Schloss.*", "optionen": ["kam", "kommte", "kommt"], "richtig": 0, "erklaerung": "kommen → kam"},
+        {"text": "Grundform **leben**. *Es war einmal ein König, der … in einem großen Schloss.*", "optionen": ["lebte", "lob", "lebt"], "richtig": 0, "erklaerung": "leben ist regelmäßig: leben → lebte."},
+        {"text": "*Die Hexe **warf** den Apfel in den Brunnen.* Wie heißt die Grundform?", "optionen": ["werfen", "warfen", "wirft"], "richtig": 0, "erklaerung": "warf → werfen"},
+        {"text": "Grundform **rufen**. *Der Wolf … : „Mach auf!“*", "optionen": ["rief", "rufte", "ruft"], "richtig": 0, "erklaerung": "rufen → rief"},
+        {"text": "Welcher Satz steht im **Präteritum**?", "optionen": ["Die Prinzessin weinte bitterlich.", "Die Prinzessin weint bitterlich.", "Die Prinzessin wird bitterlich weinen."], "richtig": 0, "erklaerung": "weinte = Präteritum. weint = Präsens. wird weinen = Zukunft."}
+      ]
+    },
+    {
+      "id": "e1-quiz", "etappe": 1, "typ": "quiz", "titel": "Quiz zu Etappe 1", "kurz": "Gemischte Fragen, so oft du willst", "pro_runde": 8,
+      "intro": "Beantworte die Fragen. Am Ende siehst du, was du schon kannst und was du noch einmal anschauen kannst.",
+      "siehe": "Wissen · Etappe 1",
+      "fragen": [
+        {"frage": "Wer hat vor etwa 200 Jahren viele Märchen gesammelt?", "optionen": ["die Brüder Grimm", "die Bremer Stadtmusikanten", "König Ludwig"], "richtig": 0, "erklaerung": "Jacob und Wilhelm Grimm haben Märchen gesammelt und aufgeschrieben.", "thema": "Was ist ein Märchen?"},
+        {"frage": "Was ist typisch für den Anfang eines Märchens?", "optionen": ["Zeit und Ort sind unbestimmt.", "Es steht ein genaues Datum da.", "Der Anfang verrät schon das Ende."], "richtig": 0, "erklaerung": "„Es war einmal“, „vor langer Zeit“: Du weißt nicht genau, wann und wo.", "thema": "Anfang: Zeit und Ort sind unbestimmt"},
+        {"frage": "Welcher Anfang ist ein Märchenanfang?", "optionen": ["*In einem fernen Land lebte einst ein armer Schneider.*", "*Am 3. Mai 2025 fuhr Lisa nach Bochum.*", "*Der Igel ist ein Säugetier.*"], "richtig": 0, "erklaerung": "„In einem fernen Land“ und „einst“ sind unbestimmt.", "thema": "Anfang: Zeit und Ort sind unbestimmt"},
+        {"frage": "Wie sind Märchenfiguren meistens?", "optionen": ["ganz gut oder ganz böse", "mal gut, mal böse, wie im echten Leben", "immer lustig"], "richtig": 0, "erklaerung": "Im Märchen gibt es klare Gegensätze: fleißig und faul, mutig und feige.", "thema": "Figuren: Gut und Böse"},
+        {"frage": "Welche Figur ist typisch für Märchen?", "optionen": ["ein sprechender Fuchs", "eine Polizistin mit Handy", "ein Busfahrer"], "richtig": 0, "erklaerung": "Sprechende Tiere gibt es nur im Märchen.", "thema": "Figuren: Gut und Böse"},
+        {"frage": "Welche Zahlen kommen in Märchen besonders oft vor?", "optionen": ["3, 7 und 12", "2, 5 und 10", "1, 100 und 1000"], "richtig": 0, "erklaerung": "Drei Brüder, sieben Zwerge, zwölf Feen: 3, 7 und 12 sind Märchenzahlen.", "thema": "Handlung: Prüfungen und Zahlen"},
+        {"frage": "Eine Figur muss eine schwere Aufgabe lösen. Wie heißt das Merkmal?", "optionen": ["Prüfung", "Verwandlung", "Schlussformel"], "richtig": 0, "erklaerung": "Die Figur zeigt bei einer Prüfung, ob sie mutig, klug oder gut ist.", "thema": "Handlung: Prüfungen und Zahlen"},
+        {"frage": "Woran erkennst du Zauber im Märchen?", "optionen": ["Es passiert etwas, das es in Wirklichkeit nicht gibt.", "Es ist besonders traurig.", "Es kommt ein König vor."], "richtig": 0, "erklaerung": "Prüffrage: Gibt es das in Wirklichkeit? Wenn nicht, ist es Zauber.", "thema": "Zauber: Magie und Verwandlung"},
+        {"frage": "*Ein Prinz wird in einen Frosch verwandelt.* Welches Merkmal ist das?", "optionen": ["Verwandlung", "Belohnung", "unbestimmter Ort"], "richtig": 0, "erklaerung": "Eine Figur wird zu etwas anderem. Das ist eine Verwandlung.", "thema": "Zauber: Magie und Verwandlung"},
+        {"frage": "Was passiert am Ende eines Märchens meistens?", "optionen": ["Das Gute wird belohnt, das Böse bestraft.", "Das Böse gewinnt.", "Alle vergessen, was passiert ist."], "richtig": 0, "erklaerung": "Im Märchen siegt das Gute.", "thema": "Ende: Belohnung und Bestrafung"},
+        {"frage": "Welcher Satz ist eine Schlussformel?", "optionen": ["*Und wenn sie nicht gestorben sind, dann leben sie noch heute.*", "*Es war einmal ein König.*", "*Da ging die Sonne auf.*"], "richtig": 0, "erklaerung": "Mit diesem Satz enden viele Märchen.", "thema": "Ende: Belohnung und Bestrafung"},
+        {"frage": "In welcher Zeitform stehen Märchen?", "optionen": ["im Präteritum", "im Präsens", "in der Zukunft"], "richtig": 0, "erklaerung": "Märchen erzählen von früher: lebte, ging, sprach.", "thema": "Sprache: Präteritum, Formeln, Verkleinerungen"},
+        {"frage": "Welches Wort ist eine Verkleinerungsform?", "optionen": ["Häuschen", "Hausaufgabe", "Haustür"], "richtig": 0, "erklaerung": "Häuschen = kleines Haus. Die Endung -chen verkleinert.", "thema": "Sprache: Präteritum, Formeln, Verkleinerungen"},
+        {"frage": "Welche Frage hilft dir beim Merkmale-Finden?", "optionen": ["Gibt es das in Wirklichkeit?", "Wie viele Seiten hat das Buch?", "Wer hat das Bild gemalt?"], "richtig": 0, "erklaerung": "Das ist die erste der drei Fragen. Sie zeigt dir den Zauber.", "thema": "So findest du Merkmale"},
+        {"frage": "Wie klingt lautes Denken beim Merkmale-Finden?", "optionen": ["„Hier steht … . Das ist das Merkmal … , weil … .“", "„Das Märchen ist schön.“", "„Ich bin fertig.“"], "richtig": 0, "erklaerung": "Du nennst die Stelle, das Merkmal und einen Grund.", "thema": "So findest du Merkmale"}
+      ]
+    },
+    {
+      "id": "e2-bogen", "etappe": 2, "typ": "auswahl", "titel": "Spannungsbogen-Detektiv", "kurz": "Sätze den Buchstaben zuordnen",
+      "intro": "Hier ist ein Märchen in sieben Sätzen, aber durcheinander. Zu welchem Schritt gehört jeder Satz?",
+      "siehe": "Wissen · Etappe 2 · Der Spannungsbogen",
+      "optionen": [["J", "J · jemand"], ["W", "W · wollte"], ["A1", "A · aber (Problem)"], ["D1", "D · dann (Versuche)"], ["D2", "D · dann (Höhepunkt)"], ["A2", "A · also (Lösung)"], ["A3", "A · also (Schluss)"]],
+      "items": [
+        {"text": "*Aber der Brunnen im Dorf war ausgetrocknet, und eine böse Wasserhexe hielt das Wasser im Berg gefangen.*", "richtig": "A1", "erklaerung": "Hier kommt das Problem: „Aber …“"},
+        {"text": "*Es war einmal ein mutiges Hirtenmädchen namens Lina, das lebte in einem kleinen Dorf am Fuß eines hohen Berges.*", "richtig": "J", "erklaerung": "Wer? Wo? Das ist die Einleitung."},
+        {"text": "*Also kam das Wasser zurück, Lina bekam einen Krug voll Gold, und die Wasserhexe wurde nie wieder gesehen.*", "richtig": "A3", "erklaerung": "Belohnung und Strafe: der Schluss."},
+        {"text": "*Dann stieg Lina auf den Berg und half unterwegs einem verletzten Adler, der ihr eine goldene Feder schenkte.*", "richtig": "D1", "erklaerung": "Lina macht sich auf den Weg und bekommt Hilfe."},
+        {"text": "*Lina wollte, dass die Menschen im Dorf wieder Wasser hatten.*", "richtig": "W", "erklaerung": "Das ist der Wunsch der Hauptfigur."},
+        {"text": "*Also hielt Lina die goldene Feder hoch, und ihr Licht war so hell, dass die Hexe zu Stein wurde.*", "richtig": "A2", "erklaerung": "So wird es gut: die Lösung."},
+        {"text": "*Dann stand Lina vor der Höhle, und die Wasserhexe streckte ihre kalten, nassen Finger nach ihr aus.*", "richtig": "D2", "erklaerung": "Hier ist es am gefährlichsten: der Höhepunkt."}
+      ]
+    },
+    {
+      "id": "e2-hoehepunkt", "etappe": 2, "typ": "auswahl", "titel": "Wo ist der Höhepunkt?", "kurz": "Die gefährlichste Stelle finden",
+      "intro": "Der Höhepunkt ist die gefährlichste oder spannendste Stelle. Welcher Satz ist es?",
+      "siehe": "Wissen · Etappe 2 · Ein Märchen in sieben Sätzen",
+      "items": [
+        {"text": "Ein Junge sucht den Schatz im Zauberberg.", "optionen": ["*Der Drache riss sein Maul auf, und Feuer schoss heraus.*", "*Der Junge packte Brot in seinen Rucksack.*", "*Am Ende kaufte er seiner Mutter ein Haus.*"], "richtig": 0, "erklaerung": "Der Drache greift an. Hier ist die Gefahr am größten."},
+        {"text": "Drei Schwestern sollen ein Rätsel lösen.", "optionen": ["*Die jüngste hatte nur noch eine letzte Antwort, sonst musste sie für immer im Turm bleiben.*", "*Die Schwestern frühstückten zusammen.*", "*Der König lobte die jüngste Schwester.*"], "richtig": 0, "erklaerung": "Letzte Chance: Jetzt entscheidet sich alles."},
+        {"text": "Ein Prinz will eine verzauberte Prinzessin retten.", "optionen": ["*Die Dornenhecke schloss sich um ihn, und er konnte sich kaum noch bewegen.*", "*Der Prinz ritt durch ein Dorf.*", "*Die Hochzeit dauerte sieben Tage.*"], "richtig": 0, "erklaerung": "Der Prinz ist gefangen. Das ist die gefährlichste Stelle."},
+        {"text": "Ein Mädchen hat sich im Wald verlaufen.", "optionen": ["*Da sprang der Wolf aus dem Gebüsch und fletschte die Zähne.*", "*Das Mädchen pflückte Blumen.*", "*Zu Hause gab es Pfannkuchen.*"], "richtig": 0, "erklaerung": "Der Wolf greift an: Hier steigt die Spannung am höchsten."},
+        {"text": "Ein Schneider will den Riesen besiegen.", "optionen": ["*Der Riese hob einen Felsen hoch über den Kopf des Schneiders.*", "*Der Schneider nähte eine Hose.*", "*Alle im Dorf feierten den Schneider.*"], "richtig": 0, "erklaerung": "Gleich fällt der Felsen. Das ist der Höhepunkt."}
+      ]
+    },
+    {
+      "id": "e2-rollen", "etappe": 2, "typ": "auswahl", "titel": "Held, Helfer oder Gegenspieler?", "kurz": "Rollen der Figuren erkennen",
+      "intro": "Lies, was die Figur tut. Welche Rolle hat sie?",
+      "siehe": "Wissen · Etappe 2 · Figuren und ihre Rollen",
+      "optionen": [["H", "Held:in"], ["F", "Helfer:in"], ["G", "Gegenspieler:in"]],
+      "items": [
+        {"text": "*Die Stiefmutter sperrte das Mädchen in den Keller, damit es nicht zum Fest gehen konnte.*", "richtig": "G", "erklaerung": "Sie schadet der Hauptfigur."},
+        {"text": "*Ein kleiner Vogel zeigte dem Jungen den Weg aus dem Wald.*", "richtig": "F", "erklaerung": "Der Vogel hilft der Hauptfigur."},
+        {"text": "*Der jüngste Sohn zog in die Welt, um seinen verzauberten Bruder zu retten.*", "richtig": "H", "erklaerung": "Er ist die Hauptfigur mit dem Problem."},
+        {"text": "*Die gute Fee schenkte der Prinzessin einen Ring, der vor allem Bösen schützte.*", "richtig": "F", "erklaerung": "Sie hilft mit einem Zauberding."},
+        {"text": "*Der Zauberer verwandelte den Prinzen in einen Raben.*", "richtig": "G", "erklaerung": "Er macht der Hauptfigur Ärger."},
+        {"text": "*Ein Mädchen machte sich auf den Weg, um ihre verschwundene Schwester zu finden.*", "richtig": "H", "erklaerung": "Sie hat das Problem und handelt."},
+        {"text": "*Die Ameisen sammelten über Nacht alle Perlen aus dem Moos.*", "richtig": "F", "erklaerung": "Die Tiere helfen bei einer Prüfung."},
+        {"text": "*Der Wolf lauerte hinter einem Baum und wartete auf das Kind.*", "richtig": "G", "erklaerung": "Der Wolf will der Hauptfigur schaden."}
+      ]
+    },
+    {
+      "id": "e2-bilder", "etappe": 2, "typ": "saetze", "titel": "Bilder im Kopf", "kurz": "Anschauliche Sätze finden",
+      "intro": "Tippe alle Sätze an, die ein **Bild im Kopf** machen. Dann prüfst du.",
+      "siehe": "Wissen · Etappe 2 · Bilder im Kopf",
+      "saetze": [
+        {"text": "Der Prinz ging in den Wald.", "ja": false, "erklaerung": "Blass: Wie sieht der Wald aus? Wie geht er?"},
+        {"text": "Eisiger Wind heulte um den schwarzen Turm.", "ja": true, "erklaerung": "Du fühlst die Kälte und hörst den Wind."},
+        {"text": "Die Hexe war böse.", "ja": false, "erklaerung": "Du siehst nicht, was sie tut oder wie sie aussieht."},
+        {"text": "Mit zitternden Händen öffnete Lena die knarrende Tür.", "ja": true, "erklaerung": "Zitternde Hände, eine knarrende Tür: Du siehst und hörst es."},
+        {"text": "Dann passierte etwas.", "ja": false, "erklaerung": "Was passierte? Hier gibt es kein Bild."},
+        {"text": "Die Augen des Wolfes glühten wie zwei Kohlen in der Dunkelheit.", "ja": true, "erklaerung": "Ein Vergleich macht ein starkes Bild."}
+      ],
+      "fazit": "Genaue Verben, Adjektive und Geräusche machen Bilder im Kopf."
+    },
+    {
+      "id": "e2-verben", "etappe": 2, "typ": "auswahl", "titel": "Treffende Verben", "kurz": "Genauer als gehen und sagen",
+      "intro": "Welches Verb passt am besten in den Satz?",
+      "siehe": "Wissen · Etappe 2 · Treffende Verben",
+      "items": [
+        {"text": "*Ganz leise, damit der Riese nicht aufwachte, … der Junge an ihm vorbei.*", "optionen": ["schlich", "ging", "stampfte"], "richtig": 0, "erklaerung": "„schleichen“ heißt: ganz leise gehen."},
+        {"text": "*„Hilfe!“, … die Prinzessin aus dem Turm.*", "optionen": ["schrie", "sagte", "murmelte"], "richtig": 0, "erklaerung": "Wer um Hilfe ruft, schreit laut."},
+        {"text": "*„Das bleibt unser Geheimnis“, … die Fee ihm ins Ohr.*", "optionen": ["flüsterte", "brüllte", "sagte"], "richtig": 0, "erklaerung": "Ein Geheimnis sagt man leise: flüstern."},
+        {"text": "*So schnell er konnte, … der Hase über das Feld.*", "optionen": ["rannte", "ging", "schlenderte"], "richtig": 0, "erklaerung": "schnell = rennen"},
+        {"text": "*„Bringt ihn in den Kerker!“, … der König.*", "optionen": ["befahl", "flüsterte", "fragte"], "richtig": 0, "erklaerung": "Ein König gibt einen Befehl."},
+        {"text": "*Müde und schwer … der Riese durch den Schnee.*", "optionen": ["stapfte", "hüpfte", "schlich"], "richtig": 0, "erklaerung": "Schwere Schritte im Schnee: stapfen."}
+      ]
+    },
+    {
+      "id": "e2-rede", "etappe": 2, "typ": "auswahl", "titel": "Wörtliche Rede", "kurz": "Doppelpunkt, Komma, Anführungszeichen",
+      "intro": "Welcher Satz hat die richtigen Zeichen?",
+      "siehe": "Wissen · Etappe 2 · Wörtliche Rede",
+      "items": [
+        {"text": "Begleitsatz vorne", "optionen": ["Der Zwerg rief: „Halt, wer bist du?“", "Der Zwerg rief „Halt, wer bist du?“", "Der Zwerg rief: Halt, wer bist du?"], "richtig": 0, "erklaerung": "Doppelpunkt nach dem Begleitsatz, dann „ … “."},
+        {"text": "Begleitsatz hinten", "optionen": ["„Ich habe Hunger“, jammerte das Kind.", "„Ich habe Hunger.“ jammerte das Kind.", "Ich habe Hunger, jammerte das Kind."], "richtig": 0, "erklaerung": "Nach der Rede steht ein Komma vor dem Begleitsatz."},
+        {"text": "Frage mit Begleitsatz hinten", "optionen": ["„Wer klopft an meine Tür?“, fragte die Hexe.", "„Wer klopft an meine Tür“? fragte die Hexe.", "„Wer klopft an meine Tür?“ fragte die Hexe."], "richtig": 0, "erklaerung": "Das Fragezeichen steht in der Rede. Danach kommt trotzdem ein Komma."},
+        {"text": "Begleitsatz vorne", "optionen": ["Die Königin sprach: „Spieglein, Spieglein an der Wand.“", "Die Königin sprach, „Spieglein, Spieglein an der Wand.“", "Die Königin sprach: Spieglein, Spieglein an der Wand."], "richtig": 0, "erklaerung": "Doppelpunkt und Anführungszeichen."},
+        {"text": "Ausruf mit Begleitsatz hinten", "optionen": ["„Lauf weg!“, rief der Vogel.", "„Lauf weg“! rief der Vogel.", "Lauf weg! rief der Vogel."], "richtig": 0, "erklaerung": "Das Ausrufezeichen gehört in die Rede, dann Komma."}
+      ]
+    },
+    {
+      "id": "e2-zeit", "etappe": 2, "typ": "fehlerjagd", "titel": "Zeitfehler-Jagd", "kurz": "Präsens im Märchen finden",
+      "intro": "Märchen stehen im Präteritum. Tippe auf jedes Verb, das im **Präsens** steht. Ist der Satz richtig, prüfst du gleich.",
+      "ok_text": "Alle Verben stehen im Präteritum.",
+      "siehe": "Wissen · Märchenverben",
+      "items": [
+        {"falsch": "Der König geht in den Wald und fand eine Hütte.", "richtig": "Der König ging in den Wald und fand eine Hütte."},
+        {"falsch": "Die Hexe lachte und ruft ihre Raben.", "richtig": "Die Hexe lachte und rief ihre Raben."},
+        {"falsch": "Das Mädchen nahm den Korb und lief zum Brunnen.", "richtig": "Das Mädchen nahm den Korb und lief zum Brunnen."},
+        {"falsch": "Der Riese schläft tief und schnarcht laut.", "richtig": "Der Riese schlief tief und schnarchte laut."},
+        {"falsch": "Da kommt eine alte Frau und gab ihm einen Ring.", "richtig": "Da kam eine alte Frau und gab ihm einen Ring."},
+        {"falsch": "Die Prinzessin sieht den Frosch und erschrickt.", "richtig": "Die Prinzessin sah den Frosch und erschrak."}
+      ]
+    },
+    {
+      "id": "e2-quiz", "etappe": 2, "typ": "quiz", "titel": "Quiz zu Etappe 2", "kurz": "Gemischte Fragen, so oft du willst", "pro_runde": 8,
+      "intro": "Beantworte die Fragen. Am Ende siehst du, was du schon kannst und was du noch einmal anschauen kannst.",
+      "siehe": "Wissen · Etappe 2",
+      "fragen": [
+        {"frage": "Wofür steht das **W** im Spannungsbogen?", "optionen": ["wollte: Was wollte die Figur?", "Wald: Wo spielt es?", "warum: Warum ist das so?"], "richtig": 0, "erklaerung": "J – jemand, W – wollte, A – aber …", "thema": "Der Spannungsbogen: J – W – A – D – D – A – A"},
+        {"frage": "Was ist der Höhepunkt?", "optionen": ["die gefährlichste Stelle", "der erste Satz", "die Überschrift"], "richtig": 0, "erklaerung": "Beim zweiten D wird es am gefährlichsten.", "thema": "Der Spannungsbogen: J – W – A – D – D – A – A"},
+        {"frage": "Was passiert mit der Spannung nach dem Höhepunkt?", "optionen": ["Sie fällt.", "Sie steigt weiter.", "Sie bleibt immer gleich."], "richtig": 0, "erklaerung": "Nach dem Höhepunkt wird es gut: Lösung und Schluss.", "thema": "Der Spannungsbogen: J – W – A – D – D – A – A"},
+        {"frage": "*Aber ein böser Riese hatte alles Korn gestohlen.* Welcher Schritt ist das?", "optionen": ["A · aber (Problem)", "J · jemand", "A · also (Schluss)"], "richtig": 0, "erklaerung": "„Aber“ zeigt das Problem.", "thema": "Ein Märchen in sieben Sätzen"},
+        {"frage": "Mit welchem Wort beginnen oft die letzten beiden Schritte?", "optionen": ["also", "aber", "jemand"], "richtig": 0, "erklaerung": "A – also: Lösung. A – also: Schluss.", "thema": "Ein Märchen in sieben Sätzen"},
+        {"frage": "Wer ist der Helfer?", "optionen": ["eine Figur, die der Hauptfigur hilft", "die Hauptfigur selbst", "die Figur, die Ärger macht"], "richtig": 0, "erklaerung": "Helfer:innen helfen, oft mit Zauber.", "thema": "Figuren und ihre Rollen"},
+        {"frage": "Wie findest du die Rolle einer Figur heraus?", "optionen": ["Ich achte darauf, was sie tut, sagt und will.", "Ich schaue nur auf ihren Namen.", "Ich zähle, wie oft sie vorkommt."], "richtig": 0, "erklaerung": "Taten und Worte verraten die Rolle.", "thema": "Figuren und ihre Rollen"},
+        {"frage": "Welcher Satz macht Bilder im Kopf?", "optionen": ["*Der Mond warf ein bleiches Licht auf den alten Friedhof.*", "*Es war Nacht.*", "*Er ging weiter.*"], "richtig": 0, "erklaerung": "Bleiches Licht, alter Friedhof: Du siehst es vor dir.", "thema": "Bilder im Kopf"},
+        {"frage": "Welche Frage stellst du dir für Bilder im Kopf?", "optionen": ["Was sehe, höre und fühle ich?", "Wie lang ist der Satz?", "Welche Seite ist das?"], "richtig": 0, "erklaerung": "Augen zu: sehen, hören, fühlen.", "thema": "Bilder im Kopf"},
+        {"frage": "Welches Verb ist genauer als „gehen“?", "optionen": ["schleichen", "machen", "tun"], "richtig": 0, "erklaerung": "„schleichen“ zeigt, wie jemand geht: leise.", "thema": "Treffende Verben"},
+        {"frage": "Welches Verb passt, wenn jemand ganz leise spricht?", "optionen": ["flüstern", "brüllen", "befehlen"], "richtig": 0, "erklaerung": "flüstern = ganz leise sprechen", "thema": "Treffende Verben"},
+        {"frage": "Welcher Satzanfang macht spannend?", "optionen": ["Plötzlich …", "Dann …", "Und dann …"], "richtig": 0, "erklaerung": "„Plötzlich“ zeigt: Jetzt passiert etwas Unerwartetes.", "thema": "Satzanfänge: nicht immer „Dann“"},
+        {"frage": "Was steht nach dem Begleitsatz vorne?", "optionen": ["ein Doppelpunkt", "ein Komma", "ein Punkt"], "richtig": 0, "erklaerung": "*Der Wolf rief: „Mach auf!“*", "thema": "Wörtliche Rede"},
+        {"frage": "*„Wer bist du?“ … fragte der Zwerg.* Was fehlt?", "optionen": ["ein Komma nach dem Anführungszeichen", "nichts", "ein Doppelpunkt"], "richtig": 0, "erklaerung": "*„Wer bist du?“, fragte der Zwerg.* Auch nach ? und ! steht das Komma.", "thema": "Wörtliche Rede"},
+        {"frage": "Welche Schritte schreibst du, wenn du einen Märchenanfang fortsetzt?", "optionen": ["D – D – A – A", "J – W – A", "nur den Schluss"], "richtig": 0, "erklaerung": "Der Anfang erzählt J – W – A. Du schreibst D – D – A – A.", "thema": "Ein Ende planen: D – D – A – A"},
+        {"frage": "Wo beginnt dein erster Satz, wenn du einen Anfang fortsetzt?", "optionen": ["genau dort, wo der Anfang aufhört", "ganz vorne bei „Es war einmal“", "beim Schluss"], "richtig": 0, "erklaerung": "Dein Text schließt direkt an.", "thema": "Ein Ende planen: D – D – A – A"}
+      ]
+    },
+    {
+      "id": "tr-beispiel", "etappe": "training", "typ": "beispiel", "quelle": "nebelfrau", "titel": "Beispiel · Der Schmied und die Nebelfrau", "kurz": "Vom Anfang zum Plan, Schritt für Schritt",
+      "intro": "Hier siehst du an einem Beispiel, wie du ein Märchenende planst. Denk bei jedem Schritt zuerst selbst nach.",
+      "fertig": "Du kennst jetzt den Weg vom Anfang zum Plan. Genau so gehst du in der Klassenarbeit vor.",
+      "siehe": "Wissen · Etappe 2 · Ein Ende planen"
+    },
+    {
+      "id": "tr-licht", "etappe": "training", "typ": "beispiel", "quelle": "blaues-licht", "titel": "Ü1 · Das blaue Licht", "kurz": "Einen Grimm-Anfang planen",
+      "intro": "Ein echter Anfang der Brüder Grimm. Lies ihn, plane das Ende auf einem Zettel und vergleiche dann.",
+      "fertig": "Gut geplant! Dein Plan darf anders sein als die Beispiele. Wichtig ist: Er passt zum Anfang.",
+      "siehe": "Wissen · Märchen lesen · Das blaue Licht"
+    },
+    {
+      "id": "tr-schuhe", "etappe": "training", "typ": "beispiel", "quelle": "zertanzte-schuhe", "titel": "Ü2 · Die zertanzten Schuhe", "kurz": "Einen Grimm-Anfang planen",
+      "intro": "Ein echter Anfang der Brüder Grimm. Lies ihn, plane das Ende auf einem Zettel und vergleiche dann.",
+      "fertig": "Gut geplant! Dein Plan darf anders sein als die Beispiele. Wichtig ist: Er passt zum Anfang.",
+      "siehe": "Wissen · Märchen lesen · Die zertanzten Schuhe"
+    }
+  ],
+  "beispiele": {
+    "nebelfrau": {
+      "schritte": [
+        {"titel": "Den Anfang lesen", "bloecke": [
+          {"art": "text", "titel": "Der Schmied und die Nebelfrau", "text": "Es war einmal ein armer Schmied, der lebte mit seiner Tochter Lene am Rand eines großen Waldes. Eines Tages trat eine Frau aus Nebel in die Werkstatt. Ihre Augen glänzten wie zwei kalte Sterne. „Schmiede mir einen goldenen Schlüssel“, sprach sie, „sonst nehme ich dir deine Tochter.“ Der Schmied hatte aber kein Gold, nicht ein einziges Stück. In der Nacht lief Lene heimlich in den dunklen Wald. Sie wollte das Gold selbst finden und ihren Vater retten. Bald hörte sie unter einer alten Eiche ein leises Weinen."},
+          {"art": "text", "titel": "", "text": "*Ein Übungsanfang, für diese App ausgedacht.*"}
+        ]},
+        {"titel": "Was steht schon da?", "bloecke": [
+          {"art": "frage", "text": "Wer ist die Hauptfigur? Was ist das Problem?", "antwort": "Die Hauptfigur ist **Lene**. Das Problem: Die Nebelfrau will einen goldenen Schlüssel, sonst nimmt sie Lene mit. Aber es gibt kein Gold."},
+          {"art": "frage", "text": "Welche Märchenmerkmale stecken schon im Anfang?", "antwort": "„Es war einmal“ · Ort unbestimmt („am Rand eines großen Waldes“) · ein Zauberwesen (die Nebelfrau) · Gut und Böse · eine Drohung, also eine Prüfung."},
+          {"art": "frage", "text": "Welche Schritte erzählt der Anfang schon?", "antwort": "**J** Lene und ihr Vater, der Schmied · **W** Lene will Gold finden und den Vater retten · **A** Die Nebelfrau droht, und es gibt kein Gold. Du schreibst also **D – D – A – A**."}
+        ]},
+        {"titel": "Wo hört der Anfang auf?", "bloecke": [
+          {"art": "frage", "text": "Der Anfang endet mit dem Weinen unter der Eiche. Was muss dein erster Satz tun?", "antwort": "Er schließt genau dort an: Wer weint da? Zum Beispiel: *Vorsichtig schlich Lene näher und sah ein kleines Eichhörnchen, dessen Pfote unter einem Ast klemmte.*"}
+        ]},
+        {"titel": "Planen: D – D – A – A", "bloecke": [
+          {"art": "text", "titel": "Erst du", "text": "Plane zuerst selbst auf einem Zettel, in Stichwörtern. Vergleiche dann Teil für Teil."},
+          {"art": "plan", "teile": [
+            ["D · dann: Versuche", ["Eichhörnchen unter der Eiche befreien → schenkt eine goldene Nuss", "„Wirf sie, wenn du in Not bist“", "Zwerg im Berg: drei Rätsel lösen → bekommt Gold (Zahl 3)"]],
+            ["D · dann: Höhepunkt", ["Heimweg: Nebelfrau versperrt den Weg", "Nebel wird dicht und eiskalt, Lene kann kaum atmen", "Nebelfrau greift nach dem Gold"]],
+            ["A · also: Lösung", ["Lene wirft die goldene Nuss", "Sonnenlicht bricht heraus → Nebelfrau löst sich auf"]],
+            ["A · also: Schluss", ["Vater schmiedet Schlüssel, Gold reicht für ein gutes Leben (Belohnung)", "Nebelfrau nie wieder gesehen (Strafe)", "„Und wenn sie nicht gestorben sind …“"]]
+          ]}
+        ]},
+        {"titel": "Den Höhepunkt spannend machen", "bloecke": [
+          {"art": "paare", "titel": "Aus blass wird anschaulich", "text": "Lies den blassen Satz. Wie machst du ihn spannend? Denk zuerst selbst nach.", "paare": [
+            ["*Die Nebelfrau kam.*", "*Plötzlich kroch dichter, eiskalter Nebel zwischen den Bäumen hervor. Zwei Augen glänzten darin wie kalte Sterne.*"],
+            ["*Lene hatte Angst.*", "*Lenes Herz klopfte so laut, dass sie meinte, der ganze Wald müsse es hören.*"],
+            ["*Die Nebelfrau sagte etwas.*", "*„Gib mir das Gold!“, zischte die Nebelfrau und streckte ihre feuchten Finger aus.*"]
+          ]}
+        ]},
+        {"titel": "Prüfen mit dem Märchen-Check", "bloecke": [
+          {"art": "entwurf", "titel": "Finde die Fehler", "text": "So hat ein Kind den Höhepunkt geschrieben. Was würdest du verbessern?", "entwurf": "Dann kommt die Nebelfrau. Dann sagt sie Gib mir das Gold! Dann hatte Lene Angst.", "loesung": [
+            "Die Verben stehen im Präsens (*kommt, sagt*). Im Märchen: **kam, sagte**.", "Jeder Satz beginnt mit „Dann“. Besser: *Plötzlich …*, *Da …*", "Bei der wörtlichen Rede fehlen Doppelpunkt und Anführungszeichen.", "„sagte“ ist blass. Besser: *zischte*."
+          ], "verbessert": "*Plötzlich kam die Nebelfrau zwischen den Bäumen hervor. Sie zischte: „Gib mir das Gold!“ Da zitterte Lene vor Angst.*"}
+        ]}
+      ]
+    },
+    "blaues-licht": {
+      "fragen": [
+        ["Was steht schon da?", "Wer ist die Hauptfigur? Was ist das Problem?", "Die Hauptfigur ist ein **Soldat**. Er hat kein Geld mehr. Die Hexe hat ihn mit dem blauen Licht in den Brunnen fallen lassen. Er kommt nicht heraus."],
+        ["Was steht schon da?", "Welche Märchenmerkmale findest du im Anfang?", "„Es war einmal“ · eine böse Hexe · drei Aufgaben (Garten, Holz, Licht holen): die Zahl 3 · ein Zauberding: das Licht, das nie verlischt."],
+        ["Wo hört der Anfang auf?", "Der Anfang endet mit der Tabakspfeife. Woran denkst du?", "Die Pfeife und das blaue Licht sind wohl wichtig. Vielleicht zündet der Soldat die Pfeife am blauen Licht an. Dein erster Satz muss genau hier anschließen."]
+      ],
+      "plan": [
+        ["Ein möglicher Plan · D · dann: Versuche", ["Pfeife am blauen Licht anzünden → Rauch → ein schwarzes Männlein erscheint", "„Was befiehlst du, Herr?“", "Männlein bringt ihn aus dem Brunnen"]],
+        ["Ein möglicher Plan · D · dann: Höhepunkt", ["Die Hexe kommt zurück und will ihm das Licht wegnehmen", "Sie hebt ihren Zauberstab"]],
+        ["Ein möglicher Plan · A · also: Lösung und Schluss", ["Männlein hilft, die Hexe wird gefangen (Strafe)", "Soldat findet ihr Gold, lebt nie wieder in Not (Belohnung)"]],
+        ["So geht es bei den Brüdern Grimm weiter (kurz)", ["Am blauen Licht zündet der Soldat seine Pfeife an. Ein schwarzes Männlein erscheint und muss ihm gehorchen.", "Es holt ihn heraus, die Hexe wird bestraft, der Soldat bekommt ihr Gold.", "Später gerät er in große Gefahr beim König. Mit dem Männlein und dem Licht wird am Ende alles gut: Er wird selbst König."]]
+      ]
+    },
+    "zertanzte-schuhe": {
+      "fragen": [
+        ["Was steht schon da?", "Wer ist die Hauptfigur? Was ist das Problem?", "Die Hauptfigur ist ein **armer Soldat**. Er will herausfinden, wo die zwölf Königstöchter nachts tanzen. Wer es nicht schafft, muss das Land verlassen."],
+        ["Was steht schon da?", "Welche Märchenmerkmale findest du im Anfang?", "„Es war einmal“ · die Zahl 12 (zwölf Töchter) · die Zahl 3 (drei Tage und Nächte) · eine Helferin (die alte Frau) · ein Zauberding: das Mäntelchen, das unsichtbar macht."],
+        ["Wo hört der Anfang auf?", "Der Anfang endet mit dem Becher Wein. Was weiß der Soldat darüber?", "Die alte Frau hat gesagt: Er darf den Wein nicht trinken und muss so tun, als ob er schläft. Dein erster Satz schließt genau hier an."]
+      ],
+      "plan": [
+        ["Ein möglicher Plan · D · dann: Versuche", ["Wein heimlich ausgießen, laut schnarchen", "Töchter gehen durch eine geheime Treppe nach unten", "Soldat folgt mit dem Mäntelchen, unsichtbar", "Er bricht von drei Bäumen einen Zweig ab: Silber, Gold, Diamant (Beweis, Zahl 3)"]],
+        ["Ein möglicher Plan · D · dann: Höhepunkt", ["Die jüngste Tochter hört das Knacken der Zweige und schreit", "Fast wird er entdeckt"]],
+        ["Ein möglicher Plan · A · also: Lösung und Schluss", ["Am dritten Morgen zeigt er dem König die Zweige", "Die Töchter müssen es zugeben", "Er darf eine Tochter heiraten und wird später König (Belohnung)"]],
+        ["So geht es bei den Brüdern Grimm weiter (kurz)", ["Der Soldat gießt den Wein heimlich weg und folgt den zwölf unsichtbar.", "Als Beweis bricht er Zweige von Bäumen aus Silber, Gold und Diamant ab.", "Er zeigt sie dem König, wählt die älteste Tochter und wird später König."]]
+      ]
+    }
+  },
+  "raetsel": {
+    "intro": "Lies den Hinweis. Tippe die Buchstaben in der richtigen Reihenfolge an.",
+    "woerter": [
+      ["Hexe", "Sie kann zaubern und ist im Märchen meistens böse."],
+      ["Zwerg", "Ein sehr kleiner Mann, der oft in den Bergen wohnt."],
+      ["Spindel", "Holzstab, mit dem man aus Wolle einen Faden dreht."],
+      ["Brunnen", "Aus diesem tiefen Loch holt man Wasser. Bei Frau Holle fällt etwas hinein."],
+      ["Schloss", "Hier wohnen König und Königin."],
+      ["Verwandlung", "Ein Prinz wird zum Frosch. Wie heißt das Merkmal?"],
+      ["Belohnung", "Das bekommt im Märchen am Ende, wer gut gehandelt hat."],
+      ["Bestrafung", "Das bekommt im Märchen am Ende, wer böse gehandelt hat."],
+      ["Zauberstab", "Damit zaubert eine Fee."],
+      ["Prinzessin", "Die Tochter eines Königs."],
+      ["Stiefmutter", "Sie ist im Märchen oft gemein zu den Kindern ihres Mannes."],
+      ["Riese", "Eine sehr große, starke Märchenfigur."],
+      ["Fee", "Ein gutes Zauberwesen, das oft Wünsche erfüllt."],
+      ["Helfer", "Diese Figur hilft der Hauptfigur."],
+      ["Held", "Die Hauptfigur mit dem Problem."],
+      ["Gegenspieler", "Diese Figur macht der Hauptfigur Ärger."],
+      ["Spannungsbogen", "J – W – A – D – D – A – A ist ein …"],
+      ["Präteritum", "In dieser Zeitform stehen Märchen."],
+      ["Prüfung", "Eine schwere Aufgabe für die Hauptfigur."],
+      ["Grimm", "So hießen die Brüder Jacob und Wilhelm, die Märchen sammelten."],
+      ["Spiegel", "Bei Schneewittchen spricht er."],
+      ["Turm", "Hier wird im Märchen oft jemand eingesperrt."],
+      ["Wald", "Hier verirren sich Märchenfiguren oft."],
+      ["Drache", "Er speit Feuer und bewacht oft einen Schatz."]
+    ]
+  },
+  "spiele": {
+    "intro": "Spiele mit Märchenwörtern. Es gibt keine Punkte und keine Zeit. Dein Stand bleibt nur auf diesem Handy.",
+    "liste": [
+      {"id": "wuerfel", "titel": "Märchenwürfel", "kurz": "Würfeln und ein Märchen erzählen"},
+      {"id": "werbinich", "titel": "Wer bin ich?", "kurz": "Eine Märchenfigur erraten"},
+      {"id": "buchstaben", "titel": "Buchstabenrätsel", "kurz": "Buchstaben ordnen"},
+      {"id": "silben", "titel": "Silbenrätsel", "kurz": "Wörter aus Silben bauen"},
+      {"id": "memory", "titel": "Memory", "kurz": "Wort und Bedeutung finden"},
+      {"id": "suchsel", "titel": "Wörtersuche", "kurz": "Versteckte Wörter im Gitter"}
+    ],
+    "wuerfel": {
+      "intro": "Würfle eine Figur, einen Ort und einen Gegenstand. Erzähle damit ein Märchen – laut, für dich oder für deine Familie.",
+      "arten": {"figuren": "Figur", "orte": "Ort", "gegenstaende": "Gegenstand", "merkmale": "Märchenmerkmal"},
+      "stufen": [
+        {"name": "★", "text": "Drei Karten: Figur, Ort, Gegenstand.", "auftrag": "Erzähle einen Märchenanfang in **drei Sätzen**. Alle drei Karten kommen darin vor.", "merkmal": false, "bogen": false},
+        {"name": "★★", "text": "Vier Karten: dazu ein Märchenmerkmal.", "auftrag": "Erzähle einen Märchenanfang in drei bis vier Sätzen. Auch das **Märchenmerkmal** kommt vor.", "merkmal": true, "bogen": false},
+        {"name": "★★★", "text": "Vier Karten und ein ganzes Märchen.", "auftrag": "Erzähle ein **ganzes Märchen in sieben Sätzen**: J – W – A – D – D – A – A. Alle Karten kommen vor.", "merkmal": true, "bogen": true}
+      ],
+      "auftrag_titel": "Jetzt erzählst du",
+      "starter": ["*Es war einmal …*", "*… wollte …*", "*Aber …*"],
+      "bogen": [["J", "**J**emand: Wer? Wann? Wo?", false], ["W", "**w**ollte: Was wollte die Figur?", false], ["A", "**a**ber: Was kam dazwischen?", false], ["D", "**d**ann: Was tat die Figur?", false], ["D", "**d**ann: Wo wurde es am gefährlichsten?", true], ["A", "**a**lso: Wie wurde es gut?", false], ["A", "**a**lso: Wie endete es?", false]],
+      "zuhoeren": "Erzähle es jemandem aus deiner Familie. Wer zuhört, sagt: *„Ich habe das Märchenmerkmal … gehört.“* Dann fragt er: *„Und wie geht es weiter?“*"
+    },
+    "silben": {
+      "intro": "Tippe die Silben in der richtigen Reihenfolge an. Jede Runde hat vier Wörter.",
+      "pro_runde": 4,
+      "woerter": [
+        [["He", "xe"], "Sie kann zaubern."],
+        [["Prin", "zes", "sin"], "die Tochter eines Königs"],
+        [["Zau", "ber", "stab"], "Damit zaubert eine Fee."],
+        [["Spin", "del"], "Damit spinnt man einen Faden."],
+        [["Brun", "nen"], "Daraus holt man Wasser."],
+        [["Kö", "ni", "gin"], "die Frau des Königs"],
+        [["Stief", "mut", "ter"], "oft gemein im Märchen"],
+        [["Ver", "wand", "lung"], "Ein Prinz wird zum Frosch."],
+        [["Be", "loh", "nung"], "Das bekommt am Ende, wer gut war."],
+        [["Prü", "fung"], "eine schwere Aufgabe"],
+        [["Rie", "se"], "eine sehr große Figur"],
+        [["Schatz", "tru", "he"], "eine Kiste voller Gold"],
+        [["Zau", "ber", "spie", "gel"], "Er weiß alles und spricht."],
+        [["Mär", "chen", "buch"], "Darin stehen viele Märchen."],
+        [["Hö", "he", "punkt"], "die gefährlichste Stelle"],
+        [["Rum", "pel", "stilz", "chen"], "Es spinnt Stroh zu Gold."],
+        [["Leb", "ku", "chen", "haus"], "Hier wohnt die Hexe bei Hänsel und Gretel."],
+        [["Gold", "ku", "gel"], "Sie fällt der Prinzessin in den Brunnen."],
+        [["Zau", "ber", "trank"], "ein magisches Getränk"],
+        [["Dra", "che"], "Er speit Feuer."],
+        [["Zwer", "ge"], "Es sind sieben bei Schneewittchen."],
+        [["Sie", "ben", "mei", "len", "stie", "fel"], "Damit macht man riesige Schritte."]
+      ]
+    },
+    "memory": {"intro": "Finde Paare: ein Märchenwort und seine Bedeutung.", "paare": 6},
+    "suchsel": {
+      "intro": "Suche die Wörter im Gitter. Sie stehen waagerecht oder senkrecht. Tippe auf den ersten und dann auf den letzten Buchstaben.",
+      "groesse": 8,
+      "pro_runde": 6,
+      "woerter": ["HEXE", "ZWERG", "RIESE", "FEE", "KÖNIG", "PRINZ", "SCHLOSS", "TURM", "WALD", "BRUNNEN", "SPINDEL", "ZAUBER", "SPIEGEL", "DRACHE", "WOLF", "KRONE", "SCHATZ", "RING", "FROSCH", "MÄRCHEN", "GRIMM", "PRÜFUNG", "BESEN"]
+    },
+    "werbinich": {
+      "intro": "Lies den Hinweis. Weißt du schon, wer gemeint ist? Wenn nicht, hol dir den nächsten Hinweis.",
+      "frage": "Wer bin ich?",
+      "naechste": "Nächste Figur",
+      "merke": "Was eine Figur **tut** und **sagt**, verrät am meisten über sie. Genau so findest du auch ihre Rolle heraus: Held, Helfer oder Gegenspieler.",
+      "eigenes": "Denk dir selbst ein Rätsel zu einer Figur aus deinem Lese-Märchen aus: vier Hinweise, der verräterischste zuletzt.",
+      "arten": {"W": "Wo", "R": "Rolle", "T": "Was ich tue", "S": "Was ich sage"},
+      "figuren": [
+        {"name": "Frau Holle", "hinweise": [["W", "Ich wohne auf einer Wiese tief unten in einem Brunnen."], ["R", "Ich belohne Fleißige und bestrafe Faule."], ["T", "Ich schenke einem Mädchen Gold und dem anderen Pech."], ["S", "„Schüttle meine Betten gut, dann schneit es in der Welt.“"]]},
+        {"name": "Rumpelstilzchen", "hinweise": [["W", "Ich tanze nachts um ein Feuer im Wald."], ["R", "Erst helfe ich, dann will ich etwas sehr Wertvolles dafür."], ["T", "Ich spinne Stroh zu Gold."], ["S", "„Ach, wie gut, dass niemand weiß …“"]]},
+        {"name": "Der Wolf", "hinweise": [["W", "Ich lauere im Wald."], ["R", "Ich bin der Gegenspieler eines Mädchens."], ["T", "Ich lege mich ins Bett der Großmutter."], ["S", "„Damit ich dich besser fressen kann!“"]]},
+        {"name": "Der Froschkönig", "hinweise": [["W", "Ich wohne in einem Brunnen."], ["R", "Ich helfe einer Prinzessin, wenn sie mir etwas verspricht."], ["T", "Ich hole eine goldene Kugel aus dem Wasser."], ["S", "„Königstochter, jüngste, mach mir auf!“"]]},
+        {"name": "Die Hexe im Lebkuchenhaus", "hinweise": [["W", "Ich wohne mitten im Wald."], ["R", "Ich bin die Gegenspielerin von zwei Geschwistern."], ["T", "Ich will einen Jungen dick füttern."], ["S", "„Knusper, knusper, knäuschen, wer knuspert an meinem Häuschen?“"]]},
+        {"name": "Die Königin mit dem Spiegel", "hinweise": [["W", "Ich wohne in einem Schloss."], ["R", "Ich bin die Stiefmutter und die Gegenspielerin."], ["T", "Ich bringe einem Mädchen einen giftigen Apfel."], ["S", "„Spieglein, Spieglein an der Wand, wer ist die Schönste im ganzen Land?“"]]},
+        {"name": "Rapunzel", "hinweise": [["W", "Ich wohne in einem Turm ohne Tür."], ["R", "Ich bin die Heldin."], ["T", "Ich lasse jemanden an meinen Haaren hochklettern."], ["S", "Man ruft mir zu: „… lass dein Haar herunter!“"]]}
+      ]
+    }
+  },
+  "zuhause": {
+    "titel": "Zuhause und in den Ferien",
+    "intro": "Märchen sind zum Erzählen da, schon seit Hunderten von Jahren. In den Ferien kannst du mit deiner Familie Märchen lesen, erzählen und hören.",
+    "ideen": ["Vorlesen", "Erzählen", "Märchen aus deiner Familie", "Märchenfilm", "Bilder im Kopf malen", "Märchenwürfel"],
+    "schritte": [
+      {"titel": "Ein Märchen aus deiner Familie", "text": "Frag jemanden aus deiner Familie nach einem Märchen, das er als Kind gehört hat – gern auch in einer **anderen Sprache**. Lass es dir erzählen. Prüfe danach: Findest du **J – W – A – D – D – A – A**? Welche **Märchenmerkmale** gibt es? Wenn du magst, erzählst du es in der Schule weiter."},
+      {"titel": "Reihum erzählen", "text": "Erzählt zusammen ein Märchen. Jeder übernimmt einen Buchstaben des Spannungsbogens: Einer sagt **J**, der Nächste **W**, dann **A** … Wer den Höhepunkt (das zweite **D**) hat, muss es besonders spannend machen. Den Märchenwürfel unter **Spiele** könnt ihr dafür nehmen."},
+      {"titel": "Vorlesen wie ein Profi", "text": "Lies ein Märchen unter **Wissen → Märchen lesen** laut vor. Gib jeder Figur eine eigene Stimme. Lies an spannenden Stellen langsam und leise. Mach vor dem Höhepunkt eine kleine Pause. So übst du auch für das Projekt **Vorlesen**."},
+      {"titel": "Märchenfilm-Detektiv", "text": "Schau mit deiner Familie einen Märchenfilm. Sammle Märchenmerkmale: Zauber, die Zahl 3, Gut und Böse, Belohnung und Strafe. Wo ist der Höhepunkt? Was ist im Film anders als im Märchen?"},
+      {"titel": "Bilder im Kopf malen", "text": "Jemand liest dir eine Stelle aus einem Märchen vor. Du machst die Augen zu. Male danach auf ein eigenes Blatt, was du gesehen hast. Welche Wörter haben das Bild gemacht?"},
+      {"titel": "Märchen-Rätsel für die Familie", "text": "Denk dir eine Märchenfigur aus. Gib vier Hinweise: Wo wohnt sie? Welche Rolle hat sie? Was tut sie? Was sagt sie? Wer errät sie zuerst? Im Spiel **Wer bin ich?** findest du Beispiele."}
+    ],
+    "sicherheit_titel": "Gut zu wissen",
+    "sicherheit": [
+      "Deinen Text für die Klassenarbeit schreibst du **nur in der Schule**. Zu Hause übst du Lesen, Erzählen und Planen.",
+      "In den Plan unten schreibst du nur **Stichwörter**. Ganze Texte schreibst du von Hand ins Heft.",
+      "Märchen aus anderen Ländern sind genauso Märchen. Viele haben dieselben Merkmale.",
+      "Märchenfilme und Hörspiele sind freiwillig. Ein Erwachsener hilft dir bei der Auswahl."
+    ],
+    "plan": {
+      "titel": "Mein Plan für ein eigenes Märchen",
+      "hinweis": "Plane ein eigenes Märchen oder ein Märchen aus deiner Familie in Stichwörtern. Der Plan bleibt auf diesem Gerät.",
+      "felder": [["titel", "Überschrift"], ["j", "J · jemand: Wer? Wann? Wo?"], ["w", "W · wollte: Was wollte die Figur?"], ["a1", "A · aber: Was kam dazwischen?"], ["d1", "D · dann: Was tat die Figur? (oft dreimal)"], ["d2", "D · dann: Wo wurde es am gefährlichsten?"], ["a2", "A · also: Wie wurde es gut?"], ["a3", "A · also: Wie endete es? Belohnung oder Strafe"], ["merkmale", "Meine Märchenmerkmale"]]
+    },
+    "check_titel": "Märchen-Check für dein eigenes Märchen"
+  },
+  "einfach": {
+    "titel": "Einfache Fassung",
+    "text": "Kürzere Übungen mit weniger Antworten, ein kürzeres Märchen im Detektiv und die Blätter mit „F“ im Lernweg.",
+    "an": "Die einfache Fassung ist eingeschaltet.",
+    "kopf": "Einfache Fassung",
+    "max_karten": 5,
+    "max_optionen": 2,
+    "quiz_fragen": 5,
+    "satzbau_max_teile": 4
+  },
+  "sperrliste": ["Lämmchen", "Fischchen", "süße Brei", "süßen Brei", "Hirtenjunge", "Kerzenmacherin", "Fechtmeister", "drei Brüder", "drei Faulen", "Gans des Bauern", "Plumpsklo", "Zauberrezept", "Fliege", "goldene Gans", "goldenen Gans", "Dummling", "weiße Schlange", "weißen Schlange", "drei Federn", "Kröte", "Hutzelbein", "Sperlinge"],
+  "elterninfo": {
+    "titel": "Für Eltern",
+    "sprachwahl": "Sprache · Language",
+    "sprachen": [
+      {"code": "de", "name": "Deutsch", "titel": "Für Eltern", "absaetze": [
+        "Diese App begleitet die Deutsch-Reihe „Märchen“ in Jahrgang 5. Die Kinder lernen Märchenmerkmale und den Aufbau eines Märchens kennen und schreiben einen Märchenanfang spannend zu Ende.",
+        "Die Nutzung ist **freiwillig**. Es gibt keine Noten, keine Punkte und keine Ranglisten.",
+        "**Datenschutz:** Es gibt keine Anmeldung, keine Namen und keine Werbung. Die App sendet keine Daten. Häkchen und Notizen werden nur auf diesem Gerät gespeichert. Mit „Alles löschen“ entfernen Sie sie.",
+        "**Offline:** Nach dem ersten Öffnen funktioniert die App auch ohne Internet. Sie können sie über das Teilen-Menü des Browsers zum Startbildschirm hinzufügen.",
+        "**So können Sie helfen:** Erzählen Sie Ihrem Kind ein Märchen, das Sie selbst als Kind gehört haben – gern in Ihrer Familiensprache. Lassen Sie sich auch ein Märchen von Ihrem Kind erzählen und fragen Sie: „Wo wird es am gefährlichsten? Wer wird am Ende belohnt?“ Im Bereich „Zuhause“ finden Sie weitere Ideen.",
+        "**Klassenarbeit:** Den Text für die Klassenarbeit schreiben die Kinder nur in der Schule. Bitte helfen Sie nicht beim Schreiben dieses Textes. Zu Hause üben die Kinder Lesen, Erzählen und Planen.",
+        "Die Märchentexte sind nach den Brüdern Grimm bearbeitet und für Kinder vereinfacht. Einige kurze Märchen sind für diese App ausgedacht.",
+        "**KI-Hinweis:** Diese App wurde mit Unterstützung künstlicher Intelligenz (KI) programmiert. Die meisten Inhalte sind KI-generierte Texte. Sie wurden von den Lehrkräften geprüft und werden von ihnen verantwortet."
+      ]},
+      {"code": "uk", "name": "Українська", "titel": "Для батьків", "absaetze": [
+        "Цей застосунок супроводжує цикл уроків німецької мови «Märchen» (казки) у 5-му класі. Діти вивчають ознаки казки та її будову і дописують цікаве продовження до початку казки.",
+        "Сам застосунок німецькою мовою, тому що діти вивчають німецьку. Ця сторінка пояснює його для батьків.",
+        "Користування **добровільне**. Немає оцінок, балів і рейтингів.",
+        "**Захист даних:** Немає реєстрації, імен і реклами. Застосунок не надсилає жодних даних. Позначки й нотатки зберігаються лише на цьому пристрої. Ви можете видалити їх кнопкою «Alles löschen» (видалити все).",
+        "**Офлайн:** Після першого відкриття застосунок працює і без інтернету. Ви можете додати його на головний екран через меню «Поділитися» у браузері.",
+        "**Як ви можете допомогти:** Розкажіть дитині казку, яку ви самі чули в дитинстві, — можна вашою рідною мовою. Попросіть дитину розповісти вам казку й запитайте: «Де найнебезпечніше місце? Хто наприкінці отримує нагороду?» Більше ідей ви знайдете в розділі «Zuhause» (вдома).",
+        "**Контрольна робота:** Текст для контрольної роботи діти пишуть тільки в школі. Будь ласка, не допомагайте писати цей текст. Удома діти вправляються в читанні, розповіданні та плануванні.",
+        "Тексти казок оброблено за братами Грімм і спрощено для дітей. Кілька коротких казок вигадано спеціально для цього застосунку.",
+        "**Примітка щодо ШІ:** Цей застосунок створено за допомогою штучного інтелекту (ШІ). Більшість матеріалів — це тексти, згенеровані ШІ. Їх перевірили вчителі, які несуть за них відповідальність."
+      ], "hinweis_uebersetzung": "Цей переклад також створено за допомогою ШІ, тому він може бути неточним."},
+      {"code": "ar", "name": "العربية", "titel": "لأولياء الأمور", "rtl": true, "absaetze": [
+        "يرافق هذا التطبيق وحدة دروس اللغة الألمانية «Märchen» (الحكايات الخيالية) في الصف الخامس. يتعرّف الأطفال على سمات الحكاية الخيالية وبنائها، ويكملون بداية حكاية بنهاية مشوّقة.",
+        "التطبيق نفسه باللغة الألمانية لأن الأطفال يتعلّمون الألمانية. تشرح هذه الصفحة التطبيق لأولياء الأمور.",
+        "استخدام التطبيق **اختياري**. لا توجد درجات ولا نقاط ولا ترتيب للتلاميذ.",
+        "**حماية البيانات:** لا يوجد تسجيل دخول ولا أسماء ولا إعلانات. لا يرسل التطبيق أي بيانات. تُحفظ العلامات والملاحظات على هذا الجهاز فقط. يمكنكم حذفها بالزر «Alles löschen» (حذف الكل).",
+        "**دون اتصال بالإنترنت:** بعد فتح التطبيق مرة واحدة يعمل أيضًا دون إنترنت. يمكنكم إضافته إلى الشاشة الرئيسية من خلال قائمة المشاركة في المتصفح.",
+        "**كيف يمكنكم المساعدة:** احكوا لطفلكم حكاية سمعتموها في طفولتكم، ويمكن أن تكون بلغة عائلتكم. واطلبوا منه أن يحكي لكم حكاية، واسألوه: «أين أخطر لحظة؟ من يُكافأ في النهاية؟» تجدون أفكارًا أخرى في قسم «Zuhause» (في البيت).",
+        "**الاختبار الصفّي:** يكتب الأطفال نصّ الاختبار في المدرسة فقط. نرجو ألّا تساعدوا في كتابة هذا النص. في البيت يتمرّن الأطفال على القراءة والسرد والتخطيط.",
+        "نصوص الحكايات مقتبسة عن الأخوين غريم ومبسّطة للأطفال. وبعض الحكايات القصيرة مؤلَّفة خصيصًا لهذا التطبيق.",
+        "**ملاحظة حول الذكاء الاصطناعي:** بُرمج هذا التطبيق بمساعدة الذكاء الاصطناعي. ومعظم المحتويات نصوص أنتجها الذكاء الاصطناعي، وقد راجعها المعلمون وهم يتحمّلون مسؤوليتها."
+      ], "hinweis_uebersetzung": "هذه الترجمة أيضًا من إنتاج الذكاء الاصطناعي، وقد تكون غير دقيقة."},
+      {"code": "tr", "name": "Türkçe", "titel": "Veliler için", "absaetze": [
+        "Bu uygulama, 5. sınıftaki «Märchen» (masallar) Almanca ders ünitesine eşlik eder. Çocuklar masalın özelliklerini ve yapısını öğrenir ve verilen bir masal başlangıcını heyecanlı bir sonla tamamlar.",
+        "Uygulamanın kendisi Almancadır, çünkü çocuklar Almanca öğreniyor. Bu sayfa uygulamayı veliler için açıklar.",
+        "Kullanım **isteğe bağlıdır**. Not, puan ve sıralama yoktur.",
+        "**Veri koruma:** Giriş yapma, isim ve reklam yoktur. Uygulama hiçbir veri göndermez. İşaretler ve notlar yalnızca bu cihazda kaydedilir. «Alles löschen» (hepsini sil) düğmesiyle silebilirsiniz.",
+        "**Çevrimdışı:** İlk açılıştan sonra uygulama internet olmadan da çalışır. Tarayıcının paylaş menüsünden ana ekrana ekleyebilirsiniz.",
+        "**Nasıl yardımcı olabilirsiniz:** Çocuğunuza kendi çocukluğunuzda dinlediğiniz bir masalı anlatın – dilerseniz aile dilinizde. Çocuğunuzdan da bir masal anlatmasını isteyin ve sorun: «En tehlikeli yer neresi? Sonunda kim ödüllendiriliyor?» «Zuhause» (evde) bölümünde başka fikirler bulabilirsiniz.",
+        "**Sınav:** Çocuklar sınav metnini yalnızca okulda yazar. Lütfen bu metnin yazılmasına yardım etmeyin. Evde çocuklar okuma, anlatma ve plan yapma alıştırması yapar.",
+        "Masal metinleri Grimm Kardeşler'den uyarlanmış ve çocuklar için sadeleştirilmiştir. Bazı kısa masallar bu uygulama için yazılmıştır.",
+        "**Yapay zekâ notu:** Bu uygulama yapay zekâ (YZ) desteğiyle programlanmıştır. İçeriklerin çoğu YZ tarafından üretilmiş metinlerdir. Öğretmenler tarafından kontrol edilmiştir ve sorumluluğu onlara aittir."
+      ], "hinweis_uebersetzung": "Bu çeviri de yapay zekâ ile yapılmıştır, bu yüzden hatalı olabilir."},
+      {"code": "en", "name": "English", "titel": "For parents", "absaetze": [
+        "This app accompanies the German unit «Märchen» (fairy tales) in Year 5. The children learn the features and structure of fairy tales and write an exciting ending to the beginning of a fairy tale.",
+        "The app itself is in German because the children are learning German. This page explains it for parents.",
+        "Using the app is **voluntary**. There are no grades, no points and no rankings.",
+        "**Data protection:** There is no login, no names and no advertising. The app does not send any data. Ticks and notes are stored only on this device. You can delete them with «Alles löschen» (delete everything).",
+        "**Offline:** After the first time you open it, the app also works without internet. You can add it to your home screen via the browser's share menu.",
+        "**How you can help:** Tell your child a fairy tale you heard as a child – in your family language if you like. Ask your child to tell you a fairy tale too, and ask: «Where does it get most dangerous? Who is rewarded in the end?» You will find more ideas in the «Zuhause» (at home) section.",
+        "**Class test:** The children write their class test text only at school. Please do not help with writing this text. At home, the children practise reading, telling and planning.",
+        "The fairy tales are adapted from the Brothers Grimm and simplified for children. A few short fairy tales were written for this app.",
+        "**AI notice:** This app was programmed with the help of artificial intelligence (AI). Most of the content consists of AI-generated texts. They have been checked by the teachers, who are responsible for them."
+      ], "hinweis_uebersetzung": "This translation was also made with AI, so it may not be accurate."},
+      {"code": "fr", "name": "Français", "titel": "Pour les parents", "absaetze": [
+        "Cette application accompagne la séquence d'allemand «Märchen» (contes) en classe de 5e année (Jahrgang 5). Les enfants découvrent les caractéristiques et la structure des contes et écrivent une fin captivante pour un début de conte.",
+        "L'application elle-même est en allemand, car les enfants apprennent l'allemand. Cette page l'explique aux parents.",
+        "L'utilisation est **facultative**. Il n'y a ni notes, ni points, ni classements.",
+        "**Protection des données :** pas d'inscription, pas de noms, pas de publicité. L'application n'envoie aucune donnée. Les coches et les notes sont enregistrées uniquement sur cet appareil. Vous pouvez les effacer avec «Alles löschen» (tout effacer).",
+        "**Hors ligne :** après la première ouverture, l'application fonctionne aussi sans internet. Vous pouvez l'ajouter à l'écran d'accueil via le menu de partage du navigateur.",
+        "**Comment vous pouvez aider :** racontez à votre enfant un conte que vous avez entendu enfant – volontiers dans votre langue familiale. Demandez aussi à votre enfant de vous raconter un conte et posez-lui la question : «Où est-ce le plus dangereux ? Qui est récompensé à la fin ?» Vous trouverez d'autres idées dans la rubrique «Zuhause» (à la maison).",
+        "**Contrôle en classe :** les enfants écrivent le texte du contrôle uniquement à l'école. Merci de ne pas aider à écrire ce texte. À la maison, les enfants s'entraînent à lire, à raconter et à planifier.",
+        "Les contes sont adaptés des frères Grimm et simplifiés pour les enfants. Quelques contes courts ont été inventés pour cette application.",
+        "**Remarque sur l'IA :** cette application a été programmée avec l'aide de l'intelligence artificielle (IA). La plupart des contenus sont des textes générés par l'IA. Ils ont été vérifiés par les enseignants, qui en sont responsables."
+      ], "hinweis_uebersetzung": "Cette traduction a également été réalisée avec l'IA ; elle peut donc être imprécise."}
+    ]
+  }
+}

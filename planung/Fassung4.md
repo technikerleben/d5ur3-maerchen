@@ -237,3 +237,18 @@ Die Sammelkarten sind in Gelingensnachweisen und in der Klassenarbeit nicht erla
 - **App:** Anfang (★–★★★) mit Anknüpfung und Erwartungen je K, Schreibrahmen und LRS-Nachteilsausgleich (K6 dann nur Satzschlusszeichen und wörtliche Rede), automatische Rückmeldung mit Überarbeitungstipp für die Schreibkonferenz. Druck: Rückmeldung fürs Kind (1 Seite), **ausgefüllter Bewertungsbogen im Layout der Kollegin**, Raster für Eltern, jeweils auch als Klassensatz. CSV, JSON-Sicherung, Daten nur im Browser.
 - **Bestanden und Re-Test (14.12.2026, wie Zootiere):** bestanden ab ausreichend; bei befriedigend oder ausreichend Re-Test freiwillig, bei mangelhaft oder ungenügend verpflichtend mit Termin. Der Re-Test übt höchstens drei Bereiche unter dem Regelstandard (zuerst Stufe 0–1, dann die stärker gewichteten), von Hand änderbar, und zählt zur sonstigen Mitarbeit. Status auf Rückmeldung (Kasten oben, Hinweis im Elternteil), Bewertungsbogen, Raster, Liste und CSV; der Überarbeitungstipp meidet die Re-Test-Bereiche.
 - Die alte `apps/auswertung-lek` (Fassung 3, 24 Punkte) bleibt unverändert liegen.
+
+## Lern-App für zu Hause (15.12.2026)
+
+Nach dem Vorbild der Zootiere-Lernapp (gleiche Vorlage, gleicher Datenschutz: keine Anmeldung, keine Daten nach außen, Häkchen nur auf dem Gerät, offline nutzbar). Adresse: `https://d5ur3-maerchen.vercel.app/lernapp/`. Gedacht vor allem für die Weihnachtsferien.
+
+| Bereich | Inhalt |
+|---|---|
+| Mein Weg | Märchen lesen (Leseübungen), Etappe 1, Etappe 2, Klassenarbeit (Abgabe aus `klassenarbeit.json`), Nach der Abgabe, Wahlzeit P1–P3; einfache Fassung mit den F-Blättern |
+| Wissen | Etappe 1 (8 Karten) und Etappe 2 (8 Karten) mit Frage und aufdeckbarer Antwort, Merkkarte F; **Märchen lesen** (Frau Holle, Rumpelstilzchen, Jorinde und Joringel, Das blaue Licht, Die zertanzten Schuhe mit den Stopps aus `lesestrang.json`, Vorlesestimme je Absatz, Wörterhilfe); Strategiekarten (ohne „Ein Ende in 45 Minuten“); Märchen-Check K1–K6 + K7 Schreibplan; Märchenverben |
+| Üben | Etappe 1: Märchen oder nicht?, Welches Merkmal?, Merkmal-Detektiv (eigenes Übungsmärchen), Verb-Werkstatt, Quiz · Etappe 2: Spannungsbogen-Detektiv, Höhepunkt, Rollen, Bilder im Kopf, Treffende Verben, Wörtliche Rede, Zeitfehler-Jagd, Quiz · Training: Beispiel „Der Schmied und die Nebelfrau“ (Anfang → Plan → Höhepunkt → Prüfen), Ü1 „Das blaue Licht“, Ü2 „Die zertanzten Schuhe“ (planen, mit möglichem Plan und Grimm-Ende vergleichen) |
+| Spiele | Märchenwürfel (neu: Figur/Ort/Gegenstand/Merkmal aus den Sammelkarten, ★–★★★ bis J-W-A-D-D-A-A), Wer bin ich? (Märchenfiguren), Buchstabenrätsel, Silbenrätsel, Memory, Wörtersuche |
+| Zuhause | Ideen für die Ferien (Märchen aus der Familie, reihum erzählen, vorlesen, Märchenfilm, Bilder im Kopf), Plan für ein eigenes Märchen (Stichwörter), Märchen-Check |
+| Für Eltern | Deutsch, Ukrainisch, Arabisch, Türkisch, Englisch, Französisch; Hinweis: Text der Klassenarbeit nur in der Schule |
+
+**Nicht in der App** (prüft das Bauskript): die fünf Anfänge der Klassenarbeit, Texte von GN1 und GN2, Kiosk-Lösungen, Material der Kollegin. Kein Schreibfeld für ganze Texte.
