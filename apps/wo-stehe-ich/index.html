@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+</head>
+<body>
+<title>Wo stehe ich? Märchen</title>
+<meta name="claude:search" content="Digitales Klassenplakat „Wo stehe ich?“ für eine Märchen-Unterrichtsreihe: sechs Stationen von Start über Etappe 1 und 2, Klassenarbeit und Nach der Abgabe bis zur Wahlzeit. Namensetiketten lassen sich beschriften, per Ziehen oder Pfeiltasten verschieben und mit Haken oder Hilfe markieren. Der Stand wird als JSON gesichert und wieder geladen. Ähnlich einer Lernstandswand, Kanban-Tafel oder Wäscheklammer-Übersicht.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1926);--ink:light-dark(#13233a,#e7eef6);--mut:light-dark(#4c5f75,#a9b9ca);--blue:#245688;--mint:#48DCCB;--or:#F0A66F;--line:light-dark(#cfdbe7,#2b425b);--lab:light-dark(#fff,#1b3048);--pn:light-dark(#fff,#132437)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Jost,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+header{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+header .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:700}
+.sub{margin:4px 0 0;opacity:.85;font-size:17px}
+.meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.meta input{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;color:#fff;font-size:16px;width:9em;color-scheme:dark}
+.meta input::placeholder{color:rgba(255,255,255,.7)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:500}
+.acts button:hover{background:rgba(255,255,255,.24)}
+.acts .pri{background:var(--mint);color:#0d2a3d}
+.acts .pri:hover{background:#6fe6d8}
+.acts button:disabled{opacity:.4;cursor:default}
+.sum{display:flex;gap:2px;height:14px;padding:2px;border-radius:7px;overflow:hidden;margin-top:16px;background:#fff}
+.sum i{display:block;height:100%;transition:flex-grow .3s}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:6px;opacity:.9}
+.leg b{font-weight:500}
+main{padding-block:22px 120px}
+.note{font-size:14px;color:var(--mut);margin:0 0 12px}
+.st{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:0;margin-bottom:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.hd{display:flex;gap:12px;align-items:flex-start;padding:14px;background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.tx{flex:1}
+.tx h2{font-size:21px;hyphens:auto;overflow-wrap:break-word;line-height:1.15;margin:2px 0 2px;font-weight:700}
+.tx p{margin:0;font-size:14px;hyphens:auto;color:var(--mut)}
+[contenteditable]{border-radius:4px;outline-offset:2px}
+[contenteditable]:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.cnt{flex:none;font-weight:700;font-size:22px;color:var(--c);min-width:1.5em;text-align:right}
+.zone{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:12px;min-height:72px;background:color-mix(in srgb,var(--c) 6%,var(--bg));transition:background .15s}
+.zone.hot{background:color-mix(in srgb,var(--c) 26%,var(--bg))}
+.empty{color:var(--mut);font-size:14px;align-self:center;padding-left:4px}
+.lab{position:relative;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--lab);font-size:18px;font-weight:500;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.2;box-shadow:0 1px 0 var(--line)}
+.lab.ok{border-color:#1fa596;background:color-mix(in srgb,var(--mint) 24%,var(--lab))}
+.lab.ok::after{content:" ✓";color:#13806f;font-weight:700}
+.lab.help{border-color:var(--or);border-style:dashed}
+.lab.help::before{content:"?";position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--or);color:#3a1d06;font-size:13px;font-weight:700;display:grid;place-items:center}
+.lab.sel{outline:3px solid var(--blue);outline-offset:2px}
+.lab.drag{opacity:.35}
+.ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.25);rotate:-3deg}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--pn);border-top:2px solid var(--blue);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+#bar .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bar input{flex:1 1 180px;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+.bt{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:500}
+.bt:hover{border-color:var(--blue)}
+.bt.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bt.warn{border-color:#c4502a;color:#c4502a}
+.bt.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+#ov{position:fixed;inset:0;z-index:80;background:rgba(8,20,34,.55);display:grid;place-items:center;padding:16px}
+.pn{position:relative;background:var(--pn);border-radius:16px;padding:22px;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto}
+.pn h3{margin:0 0 6px;font-size:24px}
+.pn p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.pn textarea{width:100%;min-height:180px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+.pn .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.pn label{display:flex;gap:8px;align-items:center;font-size:15px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--mut)}
+.msg{font-size:15px;margin-top:10px;min-height:1.4em}
+.msg.bad{color:#c4502a}.msg.good{color:#13806f}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+input[type=file]{font-size:15px;max-width:100%}
+@media(max-width:640px){.st{grid-template-columns:minmax(0,1fr)}.hd{padding:12px}.acts button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header{background:none;color:#000;padding:0}.acts,.meta input{display:none}#bar,#ov,.note{display:none!important}.sum{display:none}.leg{display:none}main{padding:10px 0}.lab{box-shadow:none}}
+</style>
+
+<header class="band">
+  <div class="in top">
+    <div>
+      <h1>Wo stehe ich?</h1>
+      <p class="sub">Märchen · Deutsch 5</p>
+      <div class="meta">
+        <input id="klasse" placeholder="Klasse" aria-label="Klasse">
+        <input id="datum" type="date" aria-label="Datum">
+      </div>
+    </div>
+    <div class="acts">
+      <button id="undo" disabled>Rückgängig</button>
+      <button id="oadd" class="pri">Namen hinzufügen</button>
+      <button id="osave">Sichern (JSON)</button>
+      <button id="oload">Laden</button>
+      <button id="full">Vollbild</button>
+    </div>
+  </div>
+  <div class="in"><div class="sum" id="sum"></div><div class="leg" id="leg"></div></div>
+</header>
+
+<main class="band">
+  <div class="in">
+    <p class="note" id="note">Etiketten ziehen oder antippen und mit ◀ ▶ verschieben. Titel und Untertitel der Stationen lassen sich direkt anklicken und ändern.</p>
+    <div id="board"></div>
+  </div>
+</main>
+
+<div id="bar" class="band" hidden>
+  <div class="in">
+    <input id="selname" aria-label="Name auf dem Etikett">
+    <button class="bt" id="prev" aria-label="Eine Station zurück">◀</button>
+    <button class="bt" id="next" aria-label="Eine Station weiter">▶</button>
+    <button class="bt" id="tick">✓ geschafft</button>
+    <button class="bt" id="help">? Hilfe</button>
+    <button class="bt warn" id="del">Löschen</button>
+    <button class="bt blue" id="done">Fertig</button>
+  </div>
+</div>
+
+<div id="ov" hidden>
+  <div class="pn" role="dialog" aria-modal="true">
+    <button class="x" id="close" aria-label="Schließen">×</button>
+    <section data-p="add">
+      <h3>Namen hinzufügen</h3>
+      <p>Ein Name pro Zeile oder durch Komma getrennt. Neue Etiketten landen bei „Start“.</p>
+      <textarea id="names" placeholder="Ada&#10;Ben&#10;Can"></textarea>
+      <label id="clrwrap"><input type="checkbox" id="clr" checked> Beispielnamen vorher entfernen</label>
+      <div class="row"><button class="bt blue" id="doadd">Hinzufügen</button></div>
+      <hr>
+      <div class="row"><button class="bt" id="allstart">Alle zurück auf Start</button><button class="bt" id="allok">Alle Haken entfernen</button><button class="bt warn" id="allclr">Alle Etiketten löschen</button></div>
+      <div class="msg" id="amsg"></div>
+    </section>
+    <section data-p="save">
+      <h3>Arbeitsstand sichern</h3>
+      <p>Lade die Datei herunter. Falls der Download hier nicht startet, kopiere den Text und speichere ihn als .json-Datei.</p>
+      <textarea id="json" readonly spellcheck="false"></textarea>
+      <div class="row"><button class="bt blue" id="dl">Datei herunterladen</button><button class="bt" id="copy">Text kopieren</button></div>
+      <div class="msg" id="smsg"></div>
+    </section>
+    <section data-p="load">
+      <h3>Arbeitsstand laden</h3>
+      <p>Datei wählen oder JSON-Text einfügen. Der aktuelle Stand wird ersetzt; „Rückgängig“ holt ihn zurück.</p>
+      <input type="file" id="file" accept=".json,application/json">
+      <textarea id="paste" placeholder="JSON hier einfügen" spellcheck="false" style="margin-top:12px;min-height:120px"></textarea>
+      <div class="row"><button class="bt blue" id="doload">Laden</button></div>
+      <div class="msg" id="lmsg"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='wo-stehe-ich-maerchen-v1';
+const DEF=[
+  {id:'start',titel:'Start',info:'Märchen lesen, mein Lese-Märchen wählen'},
+  {id:'e1',titel:'Etappe 1',info:'Märchenmerkmale · GN1'},
+  {id:'e2',titel:'Etappe 2',info:'Spannungsbogen, spannend erzählen · GN2'},
+  {id:'ka',titel:'Klassenarbeit',info:'Märchenanfang zu Ende schreiben · Abgabe bis 13.01.'},
+  {id:'na',titel:'Nach der Abgabe',info:'Schreibkonferenz, überarbeiten'},
+  {id:'wz',titel:'Wahlzeit',info:'P1 Märchenbuch · P2 Vorlesen · P3 Umformen'}];
+const COL=['#6a7f96','#245688','#3474b5','#d4703a','#1c9e8f','#0f6f66'];
+const SAMPLE=[['Ada',1],['Ben',1],['Can',2],['Dila',2],['Emil',1],['Finn',0],['Greta',2],['Hamza',1],['Ida',2],['Jonas',0]];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fresh=()=>({app:'wo-stehe-ich',version:1,klasse:'',datum:today(),beispiel:true,
+  stationen:DEF.map(s=>({...s})),
+  etiketten:SAMPLE.map(([n,i],k)=>({id:uid(),name:n,station:DEF[i].id,haken:k===2||k===3,hilfe:k===5}))});
+
+function clean(o){
+  if(!o||!Array.isArray(o.stationen)||!Array.isArray(o.etiketten)||!o.stationen.length) throw new Error('Das ist kein gültiger Arbeitsstand.');
+  const st=o.stationen.map(s=>({id:String(s.id||uid()),titel:String(s.titel??''),info:String(s.info??'')}));
+  const ids=new Set(st.map(s=>s.id));
+  const et=o.etiketten.filter(e=>e&&String(e.name??'').trim()).map(e=>({id:String(e.id||uid()),name:String(e.name).trim(),station:ids.has(String(e.station))?String(e.station):st[0].id,haken:!!e.haken,hilfe:!!e.hilfe}));
+  return {app:'wo-stehe-ich',version:1,klasse:String(o.klasse??''),datum:String(o.datum||today()),beispiel:!!o.beispiel,stationen:st,etiketten:et};
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return clean(JSON.parse(r))}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+let S=load(),hist=[],sel=null,delArm=false;
+function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();$('#undo').disabled=false}
+function change(fn){snap();fn();save();render()}
+const lab=id=>S.etiketten.find(e=>e.id===id);
+const idx=sid=>S.stationen.findIndex(s=>s.id===sid);
+
+function render(){
+  const st=S.stationen;
+  $('#board').innerHTML=st.map((s,i)=>{
+    const labs=S.etiketten.filter(e=>e.station===s.id).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+    return `<section class="st" style="--c:${COL[i%COL.length]}" data-s="${esc(s.id)}">
+      <div class="hd"><span class="num">${i+1}</span><div class="tx">
+        <h2 contenteditable="true" spellcheck="false" data-f="titel" data-s="${esc(s.id)}">${esc(s.titel)}</h2>
+        <p contenteditable="true" spellcheck="false" data-f="info" data-s="${esc(s.id)}">${esc(s.info)}</p></div>
+        <span class="cnt" aria-label="Anzahl">${labs.length}</span></div>
+      <div class="zone" data-s="${esc(s.id)}">${labs.map(e=>`<button class="lab${e.haken?' ok':''}${e.hilfe?' help':''}${sel===e.id?' sel':''}" data-id="${esc(e.id)}">${esc(e.name)}</button>`).join('')||'<span class="empty">Hierher ziehen</span>'}</div>
+    </section>`}).join('');
+  const n=S.etiketten.length||1;
+  $('#sum').innerHTML=st.map((s,i)=>`<i style="background:${COL[i%COL.length]};flex-grow:${S.etiketten.filter(e=>e.station===s.id).length}"></i>`).join('');
+  $('#leg').innerHTML=st.map(s=>{const c=S.etiketten.filter(e=>e.station===s.id).length;return `<span>${esc(s.titel)} <b>${c}</b></span>`}).join('')+`<span>gesamt <b>${S.etiketten.length}</b></span>`;
+  if(document.activeElement!==$('#klasse'))$('#klasse').value=S.klasse;
+  if(document.activeElement!==$('#datum'))$('#datum').value=S.datum;
+  $('#note').textContent=S.beispiel?'Das sind Beispielnamen. Über „Namen hinzufügen“ trägst du deine Klasse ein. Etiketten ziehen oder antippen und mit ◀ ▶ verschieben.':'Etiketten ziehen oder antippen und mit ◀ ▶ verschieben. Titel und Untertitel der Stationen lassen sich direkt anklicken und ändern.';
+  bar();
+}
+function bar(){
+  const e=sel&&lab(sel);
+  if(!e){sel=null;$('#bar').hidden=true;return}
+  $('#bar').hidden=false;
+  if(document.activeElement!==$('#selname'))$('#selname').value=e.name;
+  const i=idx(e.station);
+  $('#prev').disabled=i<=0;$('#next').disabled=i>=S.stationen.length-1;
+  $('#tick').classList.toggle('on',e.haken);$('#help').classList.toggle('on',e.hilfe);
+  $('#del').textContent=delArm?'Wirklich löschen?':'Löschen';
+}
+function select(id){sel=sel===id?null:id;delArm=false;render()}
+function move(d){const e=lab(sel);if(!e)return;const i=idx(e.station)+d;if(i<0||i>=S.stationen.length)return;change(()=>{e.station=S.stationen[i].id;e.haken=false;e.hilfe=false})}
+
+/* Ziehen mit Maus, Stift und Finger */
+let dr=null,hot=null;
+const board=$('#board');
+function zoneAt(x,y){const el=document.elementFromPoint(x,y);const st=el&&el.closest('.st');return st?st.querySelector('.zone'):null}
+function setHot(z){if(hot===z)return;hot&&hot.classList.remove('hot');hot=z;hot&&hot.classList.add('hot')}
+board.addEventListener('pointerdown',ev=>{
+  const l=ev.target.closest('.lab');if(!l||ev.button>0)return;
+  dr={id:l.dataset.id,el:l,x:ev.clientX,y:ev.clientY,on:false};
+  try{l.setPointerCapture(ev.pointerId)}catch(e){}
+});
+document.addEventListener('pointermove',ev=>{
+  if(!dr)return;
+  const dx=ev.clientX-dr.x,dy=ev.clientY-dr.y;
+  if(!dr.on){if(dx*dx+dy*dy<64)return;dr.on=true;const g=dr.el.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');document.body.appendChild(g);dr.g=g;dr.el.classList.add('drag')}
+  dr.g.style.transform=`translate(${ev.clientX-dr.g.offsetWidth/2}px,${ev.clientY-dr.g.offsetHeight/2}px)`;
+  setHot(zoneAt(ev.clientX,ev.clientY));
+  if(ev.clientY<70)scrollBy(0,-14);else if(ev.clientY>innerHeight-70)scrollBy(0,14);
+});
+function endDrag(ev,cancel){
+  if(!dr)return;const d=dr;dr=null;
+  if(d.on){d.g.remove();d.el.classList.remove('drag');const z=!cancel&&zoneAt(ev.clientX,ev.clientY);setHot(null);
+    const e=lab(d.id);
+    if(z&&e&&z.dataset.s!==e.station)change(()=>{e.station=z.dataset.s;e.haken=false;e.hilfe=false});
+  }else if(!cancel)select(d.id);
+}
+document.addEventListener('pointerup',ev=>endDrag(ev,false));
+document.addEventListener('pointercancel',ev=>endDrag(ev,true));
+board.addEventListener('click',ev=>{const l=ev.target.closest('.lab');if(l&&ev.detail===0)select(l.dataset.id)});
+
+/* Stationen umbenennen */
+board.addEventListener('focusin',ev=>{const t=ev.target.closest('[contenteditable]');if(t)t.dataset.old=t.textContent});
+board.addEventListener('focusout',ev=>{
+  const t=ev.target.closest('[contenteditable]');if(!t)return;
+  const v=t.textContent.replace(/\s+/g,' ').trim();
+  if(v===t.dataset.old)return;
+  const s=S.stationen.find(x=>x.id===t.dataset.s);if(!s)return;
+  change(()=>{s[t.dataset.f]=v||(t.dataset.f==='titel'?'Station':'')});
+});
+board.addEventListener('keydown',ev=>{const t=ev.target.closest('[contenteditable]');if(t&&ev.key==='Enter'){ev.preventDefault();t.blur()}});
+
+/* Leiste für das gewählte Etikett */
+$('#selname').addEventListener('change',ev=>{const e=lab(sel);const v=ev.target.value.trim();if(e&&v&&v!==e.name)change(()=>{e.name=v})});
+$('#selname').addEventListener('keydown',ev=>{if(ev.key==='Enter')ev.target.blur()});
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+$('#tick').onclick=()=>{const e=lab(sel);if(e)change(()=>{e.haken=!e.haken;if(e.haken)e.hilfe=false})};
+$('#help').onclick=()=>{const e=lab(sel);if(e)change(()=>{e.hilfe=!e.hilfe})};
+$('#del').onclick=()=>{if(!delArm){delArm=true;bar();return}const id=sel;sel=null;delArm=false;change(()=>{S.etiketten=S.etiketten.filter(e=>e.id!==id)})};
+$('#done').onclick=()=>{sel=null;delArm=false;render()};
+document.addEventListener('keydown',ev=>{
+  if(!sel||!$('#ov').hidden)return;
+  const tag=document.activeElement&&document.activeElement.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||document.activeElement.isContentEditable)return;
+  if(ev.key==='ArrowRight'){ev.preventDefault();move(1)}
+  else if(ev.key==='ArrowLeft'){ev.preventDefault();move(-1)}
+  else if(ev.key==='Escape'){sel=null;render()}
+});
+
+/* Kopf */
+$('#klasse').addEventListener('change',ev=>change(()=>{S.klasse=ev.target.value.trim()}));
+$('#datum').addEventListener('change',ev=>change(()=>{S.datum=ev.target.value||today()}));
+$('#undo').onclick=()=>{const p=hist.pop();if(!p)return;S=JSON.parse(p);sel=null;save();render();$('#undo').disabled=!hist.length};
+$('#full').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}};
+
+/* Fenster */
+function open(p){
+  $('#ov').hidden=false;
+  document.querySelectorAll('.pn section').forEach(s=>s.hidden=s.dataset.p!==p);
+  ['#amsg','#smsg','#lmsg'].forEach(m=>{$(m).textContent='';$(m).className='msg'});
+  if(p==='add'){$('#clrwrap').hidden=!S.beispiel;$('#names').focus()}
+  if(p==='save'){
+    const txt=JSON.stringify({...S,gesichert:new Date().toLocaleString('de-DE')},null,2);
+    $('#json').value=txt;
+    fname=`wo-stehe-ich_${(S.klasse||'klasse').replace(/[^\wäöüÄÖÜß.-]+/g,'-')}_${S.datum}.json`;
+  }
+  if(p==='load'){$('#paste').value='';$('#file').value=''}
+}
+function close(){$('#ov').hidden=true}
+let fname='wo-stehe-ich.json',dlApi;
+const getDl=()=>dlApi??=(window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null));
+$('#dl').onclick=async()=>{
+  const txt=$('#json').value;
+  const d=await getDl();
+  if(d){try{await d.save({filename:fname,data:txt});msg('#smsg','Gespeichert als '+fname+'.',true)}catch(e){msg('#smsg','Nicht gespeichert. Du kannst den Text kopieren und als .json-Datei speichern.')}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg('#smsg','Download gestartet: '+fname,true)}
+  catch(e){msg('#smsg','Download nicht möglich. Bitte den Text kopieren.')}
+};
+$('#oadd').onclick=()=>open('add');
+$('#osave').onclick=()=>open('save');
+$('#oload').onclick=()=>open('load');
+$('#close').onclick=close;
+$('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')close()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#ov').hidden)close()});
+function msg(id,t,good){const m=$(id);m.textContent=t;m.className='msg '+(good?'good':'bad')}
+
+$('#doadd').onclick=()=>{
+  const ns=$('#names').value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
+  if(!ns.length){msg('#amsg','Bitte mindestens einen Namen eintragen.');return}
+  change(()=>{
+    if(S.beispiel&&$('#clr').checked)S.etiketten=[];
+    S.beispiel=false;
+    ns.forEach(n=>S.etiketten.push({id:uid(),name:n,station:S.stationen[0].id,haken:false,hilfe:false}));
+  });
+  $('#names').value='';msg('#amsg',`${ns.length} Etikett${ns.length===1?'':'en'} bei „${S.stationen[0].titel}“ angelegt.`,true);$('#clrwrap').hidden=true;
+};
+$('#allstart').onclick=()=>{change(()=>S.etiketten.forEach(e=>{e.station=S.stationen[0].id;e.haken=false;e.hilfe=false}));msg('#amsg','Alle Etiketten stehen wieder bei Start.',true)};
+$('#allok').onclick=()=>{change(()=>S.etiketten.forEach(e=>{e.haken=false;e.hilfe=false}));msg('#amsg','Haken und Hilfe-Markierungen entfernt.',true)};
+let clrArm=false;
+$('#allclr').onclick=()=>{
+  if(!clrArm){clrArm=true;$('#allclr').textContent='Wirklich alle löschen?';setTimeout(()=>{clrArm=false;$('#allclr').textContent='Alle Etiketten löschen'},4000);return}
+  clrArm=false;$('#allclr').textContent='Alle Etiketten löschen';sel=null;
+  change(()=>{S.etiketten=[];S.beispiel=false});msg('#amsg','Alle Etiketten gelöscht. „Rückgängig“ holt sie zurück.',true);
+};
+
+$('#copy').onclick=async()=>{
+  const t=$('#json');
+  try{await navigator.clipboard.writeText(t.value);msg('#smsg','Kopiert.',true)}
+  catch(e){t.focus();t.select();msg('#smsg','Text ist markiert – jetzt mit Strg/⌘ + C kopieren.',true)}
+};
+
+function applyText(txt){
+  try{const o=clean(JSON.parse(txt));snap();S=o;sel=null;save();render();msg('#lmsg',`Geladen: ${S.etiketten.length} Etiketten${S.klasse?', Klasse '+S.klasse:''}.`,true);setTimeout(close,900)}
+  catch(e){msg('#lmsg',e instanceof SyntaxError?'Die Datei ist kein gültiges JSON.':e.message)}
+}
+$('#file').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>applyText(String(r.result));r.onerror=()=>msg('#lmsg','Die Datei konnte nicht gelesen werden.');r.readAsText(f)});
+$('#doload').onclick=()=>{const t=$('#paste').value.trim();if(!t){msg('#lmsg','Bitte eine Datei wählen oder Text einfügen.');return}applyText(t)};
+
+document.documentElement.lang='de';
+render();
+}
+</script>
+
+</body>
+</html>
