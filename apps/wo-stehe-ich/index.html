@@ -169,13 +169,12 @@ const DEF=[
   {id:'na',titel:'Nach der Abgabe',info:'Schreibkonferenz, überarbeiten'},
   {id:'wz',titel:'Wahlzeit',info:'P1 Märchenbuch · P2 Vorlesen · P3 Umformen'}];
 const COL=['#6a7f96','#245688','#3474b5','#d4703a','#1c9e8f','#0f6f66'];
-const SAMPLE=[['Ada',1],['Ben',1],['Can',2],['Dila',2],['Emil',1],['Finn',0],['Greta',2],['Hamza',1],['Ida',2],['Jonas',0]];
 const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fresh=()=>({app:'wo-stehe-ich',version:1,klasse:'',datum:today(),beispiel:true,
+const fresh=()=>({app:'wo-stehe-ich',version:1,klasse:'',datum:today(),beispiel:false,
   stationen:DEF.map(s=>({...s})),
-  etiketten:SAMPLE.map(([n,i],k)=>({id:uid(),name:n,station:DEF[i].id,haken:k===2||k===3,hilfe:k===5}))});
+  etiketten:[]});
 
 function clean(o){
   if(!o||!Array.isArray(o.stationen)||!Array.isArray(o.etiketten)||!o.stationen.length) throw new Error('Das ist kein gültiger Arbeitsstand.');
@@ -209,7 +208,7 @@ function render(){
   $('#leg').innerHTML=st.map(s=>{const c=S.etiketten.filter(e=>e.station===s.id).length;return `<span>${esc(s.titel)} <b>${c}</b></span>`}).join('')+`<span>gesamt <b>${S.etiketten.length}</b></span>`;
   if(document.activeElement!==$('#klasse'))$('#klasse').value=S.klasse;
   if(document.activeElement!==$('#datum'))$('#datum').value=S.datum;
-  $('#note').textContent=S.beispiel?'Das sind Beispielnamen. Über „Namen hinzufügen“ trägst du deine Klasse ein. Etiketten ziehen oder antippen und mit ◀ ▶ verschieben.':'Etiketten ziehen oder antippen und mit ◀ ▶ verschieben. Titel und Untertitel der Stationen lassen sich direkt anklicken und ändern.';
+  $('#note').textContent=!S.etiketten.length?'Noch keine Namen. Über „Namen hinzufügen“ trägst du die Klasse ein, oder du lädst eine gesicherte Datei über „Laden“.':S.beispiel?'Das sind Beispielnamen. Über „Namen hinzufügen“ trägst du deine Klasse ein. Etiketten ziehen oder antippen und mit ◀ ▶ verschieben.':'Etiketten ziehen oder antippen und mit ◀ ▶ verschieben. Titel und Untertitel der Stationen lassen sich direkt anklicken und ändern.';
   bar();
 }
 function bar(){
