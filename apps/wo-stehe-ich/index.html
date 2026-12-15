@@ -34,6 +34,10 @@ h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:700}
 .acts button:hover{background:rgba(255,255,255,.24)}
 .acts .pri{background:var(--mint);color:#0d2a3d}
 .acts .pri:hover{background:#6fe6d8}
+.acts #delmode.on{background:#c4502a;color:#fff}
+body.del .lab{border-color:#c4502a;cursor:pointer}
+body.del .lab::after{content:" ×";color:#c4502a;font-weight:700}
+body.del .lab:hover{background:color-mix(in srgb,#c4502a 14%,var(--lab))}
 .acts button:disabled{opacity:.4;cursor:default}
 .sum{display:flex;gap:2px;height:14px;padding:2px;border-radius:7px;overflow:hidden;margin-top:16px;background:#fff}
 .sum i{display:block;height:100%;transition:flex-grow .3s}
@@ -99,6 +103,7 @@ input[type=file]{font-size:15px;max-width:100%}
     <div class="acts">
       <button id="undo" disabled>Rückgängig</button>
       <button id="oadd" class="pri">Namen hinzufügen</button>
+      <button id="delmode">Namen löschen</button>
       <button id="osave">Sichern (JSON)</button>
       <button id="oload">Laden</button>
       <button id="full">Vollbild</button>
@@ -186,7 +191,7 @@ function clean(o){
 function load(){try{const r=localStorage.getItem(KEY);if(r)return clean(JSON.parse(r))}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-let S=load(),hist=[],sel=null,delArm=false;
+let S=load(),hist=[],sel=null,delArm=false,delMode=false;
 function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();$('#undo').disabled=false}
 function change(fn){snap();fn();save();render()}
 const lab=id=>S.etiketten.find(e=>e.id===id);
@@ -208,7 +213,7 @@ function render(){
   $('#leg').innerHTML=st.map(s=>{const c=S.etiketten.filter(e=>e.station===s.id).length;return `<span>${esc(s.titel)} <b>${c}</b></span>`}).join('')+`<span>gesamt <b>${S.etiketten.length}</b></span>`;
   if(document.activeElement!==$('#klasse'))$('#klasse').value=S.klasse;
   if(document.activeElement!==$('#datum'))$('#datum').value=S.datum;
-  $('#note').textContent=!S.etiketten.length?'Noch keine Namen. Über „Namen hinzufügen“ trägst du die Klasse ein, oder du lädst eine gesicherte Datei über „Laden“.':S.beispiel?'Das sind Beispielnamen. Über „Namen hinzufügen“ trägst du deine Klasse ein. Etiketten ziehen oder antippen und mit ◀ ▶ verschieben.':'Etiketten ziehen oder antippen und mit ◀ ▶ verschieben. Titel und Untertitel der Stationen lassen sich direkt anklicken und ändern.';
+  $('#note').textContent=delMode?'Löschmodus: Tippe auf einen Namen, um ihn zu löschen. „Rückgängig“ holt ihn zurück. Zum Beenden „Fertig mit Löschen“ drücken.':!S.etiketten.length?'Noch keine Namen. Über „Namen hinzufügen“ trägst du die Klasse ein, oder du lädst eine gesicherte Datei über „Laden“.':S.beispiel?'Das sind Beispielnamen. Über „Namen hinzufügen“ trägst du deine Klasse ein. Etiketten ziehen oder antippen und mit ◀ ▶ verschieben.':'Etiketten ziehen oder antippen und mit ◀ ▶ verschieben. Titel und Untertitel der Stationen lassen sich direkt anklicken und ändern.';
   bar();
 }
 function bar(){
@@ -230,7 +235,7 @@ const board=$('#board');
 function zoneAt(x,y){const el=document.elementFromPoint(x,y);const st=el&&el.closest('.st');return st?st.querySelector('.zone'):null}
 function setHot(z){if(hot===z)return;hot&&hot.classList.remove('hot');hot=z;hot&&hot.classList.add('hot')}
 board.addEventListener('pointerdown',ev=>{
-  const l=ev.target.closest('.lab');if(!l||ev.button>0)return;
+  const l=ev.target.closest('.lab');if(!l||ev.button>0||delMode)return;
   dr={id:l.dataset.id,el:l,x:ev.clientX,y:ev.clientY,on:false};
   try{l.setPointerCapture(ev.pointerId)}catch(e){}
 });
@@ -251,7 +256,10 @@ function endDrag(ev,cancel){
 }
 document.addEventListener('pointerup',ev=>endDrag(ev,false));
 document.addEventListener('pointercancel',ev=>endDrag(ev,true));
-board.addEventListener('click',ev=>{const l=ev.target.closest('.lab');if(l&&ev.detail===0)select(l.dataset.id)});
+board.addEventListener('click',ev=>{const l=ev.target.closest('.lab');if(!l)return;
+  if(delMode){const id=l.dataset.id;change(()=>{S.etiketten=S.etiketten.filter(e=>e.id!==id)});return}
+  if(ev.detail===0)select(l.dataset.id)});
+$('#delmode').onclick=()=>{delMode=!delMode;sel=null;delArm=false;document.body.classList.toggle('del',delMode);$('#delmode').classList.toggle('on',delMode);$('#delmode').textContent=delMode?'Fertig mit Löschen':'Namen löschen';render()};
 
 /* Stationen umbenennen */
 board.addEventListener('focusin',ev=>{const t=ev.target.closest('[contenteditable]');if(t)t.dataset.old=t.textContent});
