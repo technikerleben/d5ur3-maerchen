@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernweg 12 Monate – Etappe 1</title>
+<meta name="claude:search" content="Interaktiver Lernweg für Deutsch als Zweitsprache mit Erklärungen auf Ukrainisch in leichter Sprache. Die Schülerin lernt Wörter, liest das Märchen „12 Monate“ in einfachem Deutsch, beantwortet Fragen, lernt Märchenmerkmale, findet sie im Text und erkennt Verben. Sieben Stationen auf einem Weg, mit Vorlesefunktion und Fortschritt.">
+<style>
+:root{color-scheme:light;--slate-d:#2C3D4C;--slate:#3E5668;--slate-m:#6A8599;--slate-p:#D0DCE6;--slate-g:#EEF3F7;--rust-d:#9E4E22;--rust:#D97A4A;--rust-p:#F5DDD1;--rust-g:#FBF0EB;--sage-d:#4D8B3F;--sage:#7DBB6F;--sage-p:#DDF0D8;--err:#C0392B;--err-p:#FDECEA;--err-t:#7A1B14;--warn-p:#FFF3CC;--warn-t:#5C4400;--bg:#F5F4F1;--ink:#1E2A35;--muted:#5A6A78;--line:#D4D0C8;--sh:rgba(62,86,104,.12)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px;border-radius:6px}
+button{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--slate);background:#fff;color:var(--slate-d);padding:8px 16px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+.wrap{max-width:980px;margin:0 auto;padding:16px 20px 120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--slate);color:#fff}
+header .wrap{padding-bottom:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:clamp(22px,3.4vw,30px);line-height:1.1}
+header .sub{color:var(--slate-p);font-size:15px}
+header .sub[lang=uk]{color:#F5DDD1}
+#home-btn{background:transparent;color:#fff;border-color:#fff}
+.uk{background:var(--slate-g);border-left:5px solid var(--slate-m);border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0;display:flex;gap:10px;align-items:flex-start}
+.uk .fl{font-size:22px;line-height:1.2}
+.uk p{flex:1;font-size:17px}
+.say{border:none;background:var(--slate-p);font-size:20px;padding:4px 10px;flex:none}
+.card{background:#fff;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 10px var(--sh)}
+.card h2{font-size:23px;line-height:1.2;margin-bottom:4px;color:var(--slate-d)}
+.task{border-left:5px solid var(--rust)}
+.btn-go{background:var(--rust-d);border-color:var(--rust-d);color:#fff}
+.btn-ok{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fb{margin-top:12px;padding:12px 14px;border-radius:0 10px 10px 0;font-weight:600}
+.fb.r{background:var(--sage-p);border-left:5px solid var(--sage-d);color:#2D5C25}
+.fb.f{background:var(--err-p);border-left:5px solid var(--err);color:var(--err-t)}
+.fb small{display:block;font-weight:400;margin-top:4px}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1 id="h-title">Mein Lernweg · Etappe 1</h1>
+      <div class="sub">Märchen erkennen · Das Märchen „12 Monate“</div>
+      <div class="sub" lang="uk">Мій шлях навчання · Етап 1 · Впізнати казку</div>
+    </div>
+    <button id="home-btn" hidden>🏠 Lernweg</button>
+  </div>
+</header>
+
+<style>
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:6px}
+.st{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 10px var(--sh);color:var(--ink);font-weight:400}
+.st .n{flex:none;width:54px;height:54px;border-radius:50%;background:var(--rust-p);display:grid;place-items:center;font-size:26px}
+.st b{display:block;font-size:19px;color:var(--slate-d)}
+.st span[lang]{color:var(--muted);font-size:16px}
+.st.done{border-color:var(--sage-d);background:var(--sage-g,#F0FAF0)}
+.st.done .n{background:var(--sage-p)}
+.st .ck{margin-left:auto;font-size:15px;font-weight:700;color:var(--sage-d);flex:none}
+.bar{height:12px;background:var(--slate-p);border-radius:6px;overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;background:var(--sage);transition:width .4s}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+</style>
+<main class="wrap" id="view"></main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--slate-d);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+.dock.on{display:flex}
+.dock .de{font-size:22px;font-weight:700}
+.dock .ukw{font-size:20px;color:#F5DDD1}
+.dock button{background:var(--slate-p);border:none;color:var(--slate-d)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.vc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;font-weight:600;border-color:var(--line)}
+.vc .e{font-size:40px;line-height:1.1}
+.vc .u{font-weight:400;color:var(--rust-d);min-height:1.5em}
+.vc.seen{border-color:var(--sage-d)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px}
+.opts .big{font-size:44px;padding:14px}
+.story p.t{font-size:20px;line-height:1.9}
+.w{border-bottom:2px dotted var(--slate-m);cursor:pointer;padding:0 1px}
+.w:active,.w.hl{background:var(--warn-p)}
+.ans{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ans button{text-align:left;font-weight:500}
+.ans button.r,.seq button.r{background:var(--sage-p);border-color:var(--sage-d);color:#2D5C25}
+.ans button.f{background:var(--err-p);border-color:var(--err);color:var(--err-t)}
+.seqlist{list-style:none;counter-reset:s;margin:10px 0;display:flex;flex-direction:column;gap:6px}
+.seqlist li{counter-increment:s;background:var(--sage-p);border-radius:10px;padding:8px 12px}
+.seqlist li::before{content:counter(s) ". ";font-weight:700}
+.seq{display:flex;flex-direction:column;gap:8px}
+.mk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.mk button{display:flex;gap:10px;align-items:center;text-align:left;border-color:var(--line)}
+.mk button .e{font-size:30px}
+.mk button.seen{border-color:var(--sage-d)}
+.detail{background:var(--rust-g);border:2px solid var(--rust);border-radius:14px;padding:16px;margin-top:12px}
+.detail h3{font-size:24px;color:var(--rust-d)}
+.ex{font-style:italic;margin-top:6px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.words button{font-size:22px;font-weight:500;border-color:var(--line);padding:8px 14px}
+.words button.r{background:var(--sage-p);border-color:var(--sage-d);color:#2D5C25}
+.words button.f{background:var(--err-p);border-color:var(--err)}
+.big-msg{font-size:24px;font-weight:700;color:var(--slate-d)}
+.faces{display:flex;gap:8px}
+.faces button{font-size:26px;padding:4px 10px;border-color:var(--line)}
+.faces button.on{border-color:var(--rust-d);background:var(--rust-p)}
+.can{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.can p[lang]{color:var(--muted);font-size:15px}
+.reset{margin-top:10px;font-size:14px;border-color:var(--line);color:var(--muted);font-weight:400}
+</style>
+<div class="dock" id="dock" role="status" aria-live="polite">
+  <span class="de" id="d-de"></span><span aria-hidden="true">→</span><span class="ukw" id="d-uk" lang="uk"></span>
+  <button id="d-say" aria-label="Wort vorlesen">🔊</button>
+  <button id="d-x" aria-label="Schließen">✕</button>
+</div>
+
+<script>
+{
+/* ===== Daten ===== */
+const VOCAB=[
+["das Mädchen","дівчинка","👧"],["die Stiefmutter","мачуха","👩"],["die Stiefschwester","зведена сестра","👱‍♀️"],
+["der Winter","зима","☃️"],["der Schnee","сніг","❄️"],["der Wald","ліс","🌲"],["das Feuer","вогонь","🔥"],
+["der Monat","місяць","📅"],["der Stab","палиця","🪄"],["die Veilchen","фіалки","💜"],["die Erdbeeren","полуниці","🍓"],
+["die Äpfel","яблука","🍎"],["fleißig","працьовита","💪"],["faul","лінива","😴"],["freundlich","привітна","😊"],
+["frech","нахабна","😠"],["der Schneesturm","хуртовина","🌬️"],["glücklich","щаслива","🥰"],["Danke!","Дякую!","🙏"]];
+
+const STORY=[
+{de:"Marie und Holena",t:"Es war einmal ein Mädchen. Es hieß Marie. Marie lebte bei ihrer Stiefmutter. Die Stiefmutter hatte auch eine Tochter. Die Tochter hieß Holena. Marie war fleißig und freundlich. Holena war faul und böse. Marie musste die ganze Arbeit machen.",
+ uk:"Жила-була дівчинка Марія. Вона жила з мачухою. У мачухи була дочка Голена. Марія працьовита і привітна. Голена лінива і зла. Марія мусила робити всю роботу."},
+{de:"Veilchen im Winter?",t:"Es war Winter. Draußen lag viel Schnee. Holena sagte: „Ich will Veilchen haben!“ Die Stiefmutter sagte zu Marie: „Geh in den Wald und hol Veilchen!“ Im Winter wuchsen aber keine Veilchen. Marie weinte. Trotzdem ging sie in den kalten Wald.",
+ uk:"Зима. Надворі багато снігу. Голена хоче фіалки. Мачуха каже Марії: «Іди в ліс і принеси фіалки!» Але взимку фіалки не ростуть. Марія плаче. Все одно вона йде в холодний ліс."},
+{de:"Die zwölf Monate",t:"Im Wald sah Marie ein Feuer. Um das Feuer saßen zwölf Männer. Das waren die zwölf Monate. Der Januar war alt und hatte einen langen Bart. Marie grüßte freundlich und erzählte von den Veilchen. Der Januar gab dem März seinen Stab. Da schmolz der Schnee. Überall wuchsen Veilchen. Marie pflückte Veilchen und sagte: „Danke!“",
+ uk:"У лісі Марія бачить вогонь. Біля вогню сидять дванадцять чоловіків. Це дванадцять місяців. Січень старий, у нього довга борода. Марія привітно вітається і розповідає про фіалки. Січень дає Березню свою палицю. Сніг тане. Всюди ростуть фіалки. Марія збирає фіалки і каже: «Дякую!»"},
+{de:"Noch zwei Aufgaben",t:"Am nächsten Tag wollte Holena Erdbeeren. Wieder musste Marie in den Wald. Diesmal half der Juni. Am dritten Tag wollte Holena Äpfel. Da half der September. Marie brachte zwei rote Äpfel nach Hause.",
+ uk:"Наступного дня Голена хоче полуниці. Марія знову мусить іти в ліс. Цього разу допомагає Червень. На третій день Голена хоче яблука. Допомагає Вересень. Марія приносить додому два червоні яблука."},
+{de:"Holena geht in den Wald",t:"Holena aß die Äpfel. Sie wollte noch mehr Äpfel. Also ging sie selbst in den Wald. Sie fand die zwölf Monate. Aber sie grüßte nicht und sagte nicht „Danke“. Sie war frech. Da wurde der Januar böse. Er schwang seinen Stab. Ein großer Schneesturm kam. Holena fand nicht mehr nach Hause. Die Stiefmutter suchte sie im Schnee. Beide kamen nie mehr zurück.",
+ uk:"Голена їсть яблука. Вона хоче ще більше яблук. Тому вона сама йде в ліс. Вона знаходить дванадцять місяців. Але вона не вітається і не каже «Дякую». Вона нахабна. Січень сердиться. Він змахує палицею. Приходить велика хуртовина. Голена не знаходить дорогу додому. Мачуха шукає її в снігу. Обидві більше ніколи не повертаються."},
+{de:"Das Ende",t:"Marie lebte nun allein im Haus. Bald heiratete sie einen guten Mann. Sie war sehr glücklich. Und wenn sie nicht gestorben ist, dann lebt sie noch heute.",
+ uk:"Марія тепер живе сама в домі. Скоро вона виходить заміж за доброго чоловіка. Вона дуже щаслива. І якщо вона не померла, то живе ще й сьогодні."}];
+
+const GL={"mädchen":"дівчинка","hieß":"звали","lebte":"жила","stiefmutter":"мачуха","tochter":"дочка","fleißig":"працьовита","freundlich":"привітно","faul":"лінива","böse":"зла / сердитий","arbeit":"робота","ganze":"вся","machen":"робити","musste":"мусила","winter":"зима","draußen":"надворі","lag":"лежав","viel":"багато","schnee":"сніг","sagte":"сказала","will":"хочу","veilchen":"фіалки","haben":"мати","geh":"іди","hol":"принеси","wald":"ліс","wuchsen":"росли","keine":"жодних","weinte":"плакала","trotzdem":"все одно","ging":"пішла","kalten":"холодний","sah":"побачила","feuer":"вогонь","saßen":"сиділи","zwölf":"дванадцять","männer":"чоловіки","monate":"місяці","januar":"січень","alt":"старий","langen":"довгу","bart":"борода","grüßte":"привіталася","erzählte":"розповіла","gab":"дав","märz":"березень","stab":"палиця","schmolz":"розтанув","überall":"всюди","pflückte":"зірвала","danke":"дякую","nächsten":"наступний","tag":"день","wollte":"хотіла","erdbeeren":"полуниці","wieder":"знову","diesmal":"цього разу","half":"допоміг","juni":"червень","dritten":"третій","äpfel":"яблука","september":"вересень","brachte":"принесла","zwei":"два","rote":"червоні","hause":"додому","aß":"з'їла","noch":"ще","mehr":"більше","also":"тому","selbst":"сама","fand":"знайшла","frech":"нахабна","wurde":"став","schwang":"змахнув","großer":"великий","schneesturm":"хуртовина","kam":"прийшов","suchte":"шукала","beide":"обидві","kamen":"прийшли","nie":"ніколи","zurück":"назад","allein":"сама","haus":"дім","bald":"скоро","heiratete":"вийшла заміж","guten":"доброго","mann":"чоловік","sehr":"дуже","glücklich":"щаслива","gestorben":"померла","heute":"сьогодні","einmal":"колись","nun":"тепер","aber":"але"};
+
+const QUIZ=[
+{q:"Wie ist Marie?",u:"Яка Марія?",a:["fleißig und freundlich","faul und böse","frech"],ex:"Marie ist fleißig und freundlich. – Марія працьовита і привітна."},
+{q:"Was will Holena im Winter?",u:"Що хоче Голена взимку?",a:["Veilchen","Schnee","Feuer"],ex:"Holena will Veilchen. – Голена хоче фіалки."},
+{q:"Wen trifft Marie im Wald?",u:"Кого Марія зустрічає в лісі?",a:["die zwölf Monate","einen Wolf","einen König"],ex:"Marie trifft die zwölf Monate. – Марія зустрічає дванадцять місяців."},
+{q:"Wer hilft bei den Veilchen?",u:"Хто допомагає з фіалками?",a:["der März","der Juni","der September"],ex:"Der Januar gibt dem März den Stab. – Січень дає палицю Березню."},
+{q:"Was macht Holena im Wald falsch?",u:"Що Голена робить неправильно в лісі?",a:["Sie ist frech und sagt nicht Danke.","Sie pflückt Blumen.","Sie singt ein Lied."],ex:"Holena ist frech. – Голена нахабна."},
+{q:"Wie endet das Märchen für Marie?",u:"Як закінчується казка для Марії?",a:["Sie ist glücklich.","Sie ist traurig.","Sie friert im Wald."],ex:"Marie ist glücklich. – Марія щаслива."}];
+
+const SEQ=["Holena will Veilchen.","Marie trifft die zwölf Monate.","Marie bringt Erdbeeren und Äpfel.","Holena ist frech zu den Monaten.","Marie ist glücklich."];
+
+const MK=[
+{n:"„Es war einmal …“",e:"📖",u:"Так починаються багато казок. Українською: «Жили-були…».",x:"Es war einmal ein Mädchen."},
+{n:"„Und wenn sie nicht gestorben sind …“",e:"🔚",u:"Так закінчуються багато казок. Це означає: вони живуть і сьогодні.",x:"… dann leben sie noch heute."},
+{n:"die unbestimmte Zeit",e:"⏳",u:"Ми не знаємо, коли це було. Немає року і немає дати.",x:"Es war einmal …"},
+{n:"der unbestimmte Ort",e:"🗺️",u:"Ми не знаємо точно, де це було. Просто «ліс» або «замок», без назви міста.",x:"Sie ging in den Wald."},
+{n:"Gut und Böse",e:"⚖️",u:"Є добрі герої і злі герої.",x:"Die gute Schwester und die böse Schwester."},
+{n:"die Zahl 3",e:"3️⃣",u:"Число 3 часто є в казках: 3 брати, 3 завдання, 3 бажання.",x:"Drei Brüder gingen in die Welt."},
+{n:"die Zahl 7",e:"7️⃣",u:"Число 7 часто є в казках: 7 гномів, 7 козенят.",x:"Schneewittchen und die sieben Zwerge."},
+{n:"die Magie",e:"✨",u:"Чари: чарівна паличка, чарівні слова, чарівні речі.",x:"Ein Zauberstab."},
+{n:"die Verwandlung",e:"🐸",u:"Щось змінюється через чари. Наприклад: принц стає жабою.",x:"Der Prinz wurde ein Frosch."},
+{n:"die Prüfung",e:"🧗",u:"Герой мусить зробити важке завдання. Це випробування.",x:"Hol mir Gold aus dem Berg!"},
+{n:"die Belohnung",e:"🎁",u:"Добрий герой отримує нагороду.",x:"Sie bekam einen Sack voll Gold."},
+{n:"die Bestrafung",e:"⛈️",u:"Злий герой отримує покарання.",x:"Die böse Hexe musste gehen."}];
+
+const FIND=[
+{m:0,y:1,s:["Es war einmal ein Mädchen.","Es war Winter.","Marie weinte."]},
+{m:3,y:1,s:["Trotzdem ging sie in den kalten Wald.","Marie weinte.","Holena aß die Äpfel."],ex:"Wald – welcher Wald? Das wissen wir nicht. – Який ліс? Ми не знаємо."},
+{m:4,y:1,s:["Marie war fleißig und freundlich. Holena war faul und böse.","Draußen lag viel Schnee.","Diesmal half der Juni."]},
+{m:9,y:1,s:["„Geh in den Wald und hol Veilchen!“","Holena aß die Äpfel.","Sie war sehr glücklich."],ex:"Veilchen im Winter – das ist sehr schwer! – Фіалки взимку – це дуже важко!"},
+{m:5,y:1,s:["Am dritten Tag wollte Holena Äpfel.","Um das Feuer saßen zwölf Männer.","Marie brachte zwei rote Äpfel nach Hause."],ex:"Veilchen, Erdbeeren, Äpfel = 3 Aufgaben. – 3 завдання."},
+{m:6,y:0,ex:"Hier gibt es keine 7. Aber es gibt die 12! Nicht jedes Märchen hat alle Merkmale. – Тут немає числа 7, але є 12! Не кожна казка має всі ознаки."},
+{m:7,y:1,s:["Der Januar gab dem März seinen Stab. Da schmolz der Schnee.","Marie pflückte Veilchen.","Die Stiefmutter suchte sie im Schnee."],ex:"Im Winter wachsen plötzlich Veilchen. Das ist Zauber! – Це чари!"},
+{m:10,y:1,s:["Bald heiratete sie einen guten Mann. Sie war sehr glücklich.","Marie musste die ganze Arbeit machen.","Marie weinte."]},
+{m:11,y:1,s:["Ein großer Schneesturm kam. Holena fand nicht mehr nach Hause.","Holena sagte: „Ich will Veilchen haben!“","Am nächsten Tag wollte Holena Erdbeeren."]},
+{m:1,y:1,s:["Und wenn sie nicht gestorben ist, dann lebt sie noch heute.","Sie war sehr glücklich.","Beide kamen nie mehr zurück."]}];
+
+const VERBS=[
+{s:"Marie ging in den Wald.",v:"ging",g:"gehen",u:"йти"},
+{s:"Im Wald sah Marie ein Feuer.",v:"sah",g:"sehen",u:"бачити"},
+{s:"Der Januar gab dem März seinen Stab.",v:"gab",g:"geben",u:"давати"},
+{s:"Marie pflückte Veilchen.",v:"pflückte",g:"pflücken",u:"збирати (квіти)"},
+{s:"Holena aß die Äpfel.",v:"aß",g:"essen",u:"їсти"},
+{s:"Ein großer Schneesturm kam.",v:"kam",g:"kommen",u:"приходити"},
+{s:"Marie weinte im Haus.",v:"weinte",g:"weinen",u:"плакати"}];
+
+const CAN=[["Ich kenne wichtige Wörter aus dem Märchen.","Я знаю важливі слова з казки."],["Ich kann das Märchen „12 Monate“ lesen und verstehen.","Я можу читати і розуміти казку «12 місяців»."],["Ich kenne Märchenmerkmale.","Я знаю ознаки казки."],["Ich finde Märchenmerkmale im Text.","Я знаходжу ознаки казки в тексті."],["Ich erkenne Verben.","Я впізнаю дієслова."]];
+
+const ST=[
+{i:"🔤",de:"Wörter lernen",uk:"Вчимо слова"},
+{i:"📖",de:"Das Märchen lesen",uk:"Читаємо казку"},
+{i:"🤔",de:"Das Märchen verstehen",uk:"Розуміємо казку"},
+{i:"🏰",de:"Märchenmerkmale kennen",uk:"Знаємо ознаки казки"},
+{i:"🔍",de:"Merkmale im Text finden",uk:"Шукаємо ознаки в тексті"},
+{i:"🏃‍♀️",de:"Verben finden",uk:"Шукаємо дієслова"},
+{i:"⭐",de:"Bin ich bereit?",uk:"Я готова?"}];
+
+/* ===== Speicher ===== */
+const KEY="hbg_d5ur3_lernweg_uk_e1";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({done:{},vseen:{},read:{},mseen:{},can:{}},S||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ===== Hilfen ===== */
+const $=s=>document.querySelector(s), V=$("#view");
+let SAY=[];
+function speak(t,l){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l||"de-DE";u.rate=u.lang=="de-DE"?.8:.95;const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const say=(t,l)=>{SAY.push([t,l||"de-DE"]);return `<button class="say" data-say="${SAY.length-1}" aria-label="Vorlesen">🔊</button>`};
+const uk=t=>`<div class="uk" lang="uk"><span class="fl" aria-hidden="true">🇺🇦</span><p>${t}</p>${say(t,"uk-UA")}</div>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=w=>w.toLowerCase().replace(/[„“"!?.,:;]/g,"");
+function done(n){S.done[n]=1;save()}
+function finish(n,next){done(n);return `<div class="card" style="border-left:5px solid var(--sage-d)"><p class="big-msg">⭐ Super! Station ${n+1} ist fertig.</p>${uk("Чудово! Станцію "+(n+1)+" завершено.")}<div class="row">${next<ST.length?`<button class="btn-go" data-go="${next}">Weiter: ${ST[next].de} ➜</button>`:""}<button data-go="home">🏠 Zum Lernweg</button></div></div>`}
+function head(n,deT,ukT){return `<div class="card task"><h2>${ST[n].i} Station ${n+1}: ${ST[n].de}</h2><p>${deT} ${say(deT)}</p>${uk(ukT)}</div>`}
+
+/* ===== Lernweg ===== */
+function home(){
+  const c=ST.filter((_,i)=>S.done[i]).length;
+  V.innerHTML=`<div class="card"><h2>So gehst du: Station für Station.</h2>${uk("Іди крок за кроком: від станції 1 до станції 7. Натисни на станцію. Кнопка 🔊 читає текст уголос.")}
+  <div class="bar" aria-hidden="true"><i style="width:${c/ST.length*100}%"></i></div><p style="font-size:15px;color:var(--muted)">${c} von ${ST.length} Stationen fertig · ${c} з ${ST.length} станцій</p></div>
+  <div class="path">${ST.map((s,i)=>`<button class="st ${S.done[i]?"done":""}" data-go="${i}"><span class="n" aria-hidden="true">${s.i}</span><span><b>${i+1}. ${s.de}</b><span lang="uk">${s.uk}</span></span>${S.done[i]?'<span class="ck">✓ fertig</span>':""}</button>`).join("")}</div>
+  <p class="note">Text „12 Monate“: Nacherzählung in einfacher Sprache nach einem slawischen Volksmärchen. Dein Fortschritt bleibt nur auf diesem Gerät gespeichert.</p>
+  <button class="reset" id="reset">Alles zurücksetzen</button>`;
+}
+
+/* Station 1: Wörter */
+function s1(){
+  V.innerHTML=head(0,"Tippe auf ein Bild. Hör zu und sprich nach.","Натисни на картинку. Слухай і повторюй слово німецькою. Під словом ти бачиш переклад.")+
+  `<div class="card"><div class="vocab">${VOCAB.map((v,i)=>`<button class="vc ${S.vseen[i]?"seen":""}" data-v="${i}"><span class="e" aria-hidden="true">${v[2]}</span>${v[0]}<span class="u" lang="uk">${S.vseen[i]?v[1]:""}</span></button>`).join("")}</div></div>
+  <div class="card task"><h2>🎧 Hör-Spiel</h2><p>Hör zu. Welches Bild passt?</p>${uk("Слухай слово. Яка картинка підходить?")}<button class="btn-go" id="g-start">Spiel starten ▶</button><div id="game"></div></div>`;
+}
+let G;
+function gRound(){
+  const g=$("#game");
+  if(G.r>=8){g.innerHTML=`<p class="big-msg" style="margin-top:12px">${G.p} von 8 richtig!</p>`+(G.p>=6?finish(0,1):`<div class="fb f">Noch einmal üben! <small lang="uk">Потренуйся ще раз! Потрібно щонайменше 6 правильних відповідей.</small></div>`);return}
+  const v=G.list[G.r];const opts=shuffle([v,...shuffle(VOCAB.filter(x=>x!==v)).slice(0,3)]);
+  g.innerHTML=`<p style="margin-top:12px">Wort ${G.r+1} von 8 · Punkte: ${G.p}</p><button id="g-again">🔊 Noch einmal hören</button><div class="opts">${opts.map(o=>`<button class="big" data-gv="${VOCAB.indexOf(o)}" aria-label="${o[0]}">${o[2]}</button>`).join("")}</div><div id="g-fb"></div>`;
+  G.cur=v;speak(v[0]);
+}
+
+/* Station 2: Lesen */
+function s2(){
+  V.innerHTML=head(1,"Lies das Märchen. Tippe auf ein unterstrichenes Wort: Du siehst es auf Ukrainisch.","Читай казку частинами. Натисни на підкреслене слово – внизу з’явиться переклад. Кнопка 🔊 читає частину вголос. Потім натисни «Gelesen».")+
+  `<div class="story">${STORY.map((p,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><h2>Teil ${i+1}: ${p.de}</h2>${say(p.t)}</div>
+  <p class="t">${p.t.split(" ").map(w=>GL[norm(w)]?`<span class="w" data-w="${norm(w)}" role="button" tabindex="0">${w}</span>`:w).join(" ")}</p>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600;color:var(--slate)">🇺🇦 Коротко українською</summary>${uk(p.uk)}</details>
+  <div class="row" style="margin-top:10px"><button class="${S.read[i]?"btn-ok":""}" data-read="${i}">${S.read[i]?"✓ Gelesen":"Gelesen"}</button></div></div>`).join("")}</div><div id="s2end"></div>`;
+  s2check();
+}
+function s2check(){if(STORY.every((_,i)=>S.read[i]))$("#s2end").innerHTML=finish(1,2)}
+
+/* Station 3: Verstehen */
+let Q;
+function s3(){Q={i:0,seq:[],order:shuffle(SEQ)};
+  V.innerHTML=head(2,"Beantworte die Fragen zum Märchen.","Дай відповіді на питання про казку. Якщо помилишся – спробуй ще раз.")+`<div id="qbox"></div>`;qRender()}
+function qRender(){
+  const b=$("#qbox");
+  if(Q.i<QUIZ.length){const q=QUIZ[Q.i];
+    b.innerHTML=`<div class="card"><p style="color:var(--muted)">Frage ${Q.i+1} von ${QUIZ.length}</p><h2>${q.q} ${say(q.q)}</h2><p lang="uk" style="color:var(--rust-d)">${q.u}</p><div class="ans">${shuffle(q.a).map(a=>`<button data-qa="${q.a.indexOf(a)}">${a}</button>`).join("")}</div><div id="qfb"></div></div>`;return}
+  if(Q.seq.length<SEQ.length){
+    b.innerHTML=`<div class="card task"><h2>Was passiert zuerst? Was danach?</h2><p>Tippe die Sätze in der richtigen Reihenfolge an.</p>${uk("Що стається спочатку? Що потім? Натискай на речення по порядку.")}
+    <ol class="seqlist">${Q.seq.map(s=>`<li>${s}</li>`).join("")}</ol><div class="seq">${Q.order.filter(s=>!Q.seq.includes(s)).map(s=>`<button data-sq="${SEQ.indexOf(s)}" style="text-align:left;font-weight:500">${s}</button>`).join("")}</div><div id="qfb"></div></div>`;return}
+  b.innerHTML=`<div class="card"><ol class="seqlist">${Q.seq.map(s=>`<li>${s}</li>`).join("")}</ol></div>`+finish(2,3);
+}
+
+/* Station 4: Merkmale kennen */
+function s4(){
+  V.innerHTML=head(3,"Märchen haben Merkmale. Tippe jede Karte an.","Казки мають особливі ознаки. Натисни на кожну картку і прочитай пояснення. Цих 12 ознак ти будеш шукати в казці.")+
+  `<div class="card"><div class="mk">${MK.map((m,i)=>`<button class="${S.mseen[i]?"seen":""}" data-mk="${i}"><span class="e" aria-hidden="true">${m.e}</span><span>${m.n}</span></button>`).join("")}</div><div id="mkd"></div></div><div id="s4end"></div>`;
+  if(MK.every((_,i)=>S.mseen[i]))$("#s4end").innerHTML=finish(3,4);
+}
+
+/* Station 5: Merkmale finden */
+let F;
+function s5(){F={i:0,step:0};V.innerHTML=head(4,"Gibt es das Merkmal im Märchen „12 Monate“? Wenn ja: Welcher Satz zeigt es?","Чи є ця ознака в казці «12 місяців»? Натисни «Ja» (так) або «Nein» (ні). Якщо так – знайди речення, яке це показує.")+`<div id="fbox"></div>`;fRender()}
+function fRender(){
+  const b=$("#fbox");
+  if(F.i>=FIND.length){b.innerHTML=finish(4,5);return}
+  const f=FIND[F.i],m=MK[f.m];
+  b.innerHTML=`<div class="card"><p style="color:var(--muted)">Merkmal ${F.i+1} von ${FIND.length}</p><h2>${m.e} ${m.n}</h2><p lang="uk" style="color:var(--muted)">${m.u}</p>
+  ${F.step==0?`<p style="margin-top:10px;font-weight:600">Gibt es das im Märchen? · Чи є це в казці?</p><div class="row" style="margin-top:8px"><button data-yn="1">👍 Ja · Так</button><button data-yn="0">👎 Nein · Ні</button></div>`
+  :`<p style="margin-top:10px;font-weight:600">Welcher Satz zeigt es? · Яке речення це показує?</p><div class="ans">${(F.order||(F.order=shuffle(f.s))).map(s=>`<button data-fs="${f.s.indexOf(s)}">${s}</button>`).join("")}</div>`}<div id="ffb"></div></div>`;
+}
+function fNext(msg){$("#ffb").innerHTML=`<div class="fb r">✓ Richtig! ${msg||""}</div><button class="btn-go" id="fnext" style="margin-top:10px">Weiter ➜</button>`;$("#fbox").querySelectorAll("[data-yn],[data-fs]").forEach(x=>x.disabled=true)}
+
+/* Station 6: Verben */
+let Vb;
+function s6(){Vb={i:0};
+  V.innerHTML=head(5,"Ein Verb sagt: Was macht jemand? Tippe auf das Verb im Satz.","Дієслово (Verb) каже, що хтось робить. Наприклад: ging – пішла, sagte – сказала. У казках дієслова стоять у минулому часі. Натисни на дієслово в реченні.")+`<div id="vbox"></div>`;vRender()}
+function vRender(){
+  const b=$("#vbox");if(Vb.i>=VERBS.length){b.innerHTML=finish(5,6);return}
+  const v=VERBS[Vb.i];
+  b.innerHTML=`<div class="card"><p style="color:var(--muted)">Satz ${Vb.i+1} von ${VERBS.length}</p><div class="row">${say(v.s)}<span>Hör zu · Послухай</span></div><div class="words">${v.s.replace(".","").split(" ").map(w=>`<button data-vw="${w}">${w}</button>`).join("")}<span style="font-size:22px">.</span></div><div id="vfb"></div></div>`;
+}
+
+/* Station 7: Abschluss */
+function s7(){
+  V.innerHTML=head(6,"Was kannst du schon? Wähle ein Gesicht.","Що ти вже вмієш? Вибери обличчя: 😊 – так, я вмію. 😐 – трохи. 😟 – ще ні.")+
+  `<div class="card">${CAN.map((c,i)=>`<div class="can"><div><p>${c[0]}</p><p lang="uk">${c[1]}</p></div><div class="faces">${["😊","😐","😟"].map((f,j)=>`<button class="${S.can[i]===j?"on":""}" data-can="${i}-${j}" aria-label="${["gut","etwas","noch nicht"][j]}">${f}</button>`).join("")}</div></div>`).join("")}</div><div id="s7end"></div>`;
+  s7check();
+}
+function s7check(){
+  if(CAN.every((_,i)=>S.can[i]!=null)){done(6);
+    const open=ST.slice(0,6).map((s,i)=>S.done[i]?null:i+1).filter(Boolean);
+    $("#s7end").innerHTML=`<div class="card" style="border-left:5px solid var(--sage-d)"><p class="big-msg">${open.length?"Fast geschafft!":"⭐ Etappe 1 geschafft!"}</p>`+
+    (open.length?uk("Тобі ще потрібно зробити станції: "+open.join(", ")+". Потім повертайся сюди."):
+    `<p>Zeig diese Seite deiner Lehrkraft. Dann machst du den Gelingensnachweis 1 (GN1).</p>`+uk("Покажи цю сторінку вчителю або вчительці. Потім ти пишеш перевірку «Gelingensnachweis 1» (GN1). Якщо десь стоїть 😟 – повтори цю станцію ще раз."))+`<button data-go="home">🏠 Zum Lernweg</button></div>`}
+}
+
+/* ===== Router ===== */
+const VIEWS=[s1,s2,s3,s4,s5,s6,s7];
+function route(){
+  SAY=[];hideDock();const h=location.hash.replace("#","");const m=h.match(/^station-(\d)$/);
+  if(m&&VIEWS[m[1]-1]){VIEWS[m[1]-1]();$("#home-btn").hidden=false}else{home();$("#home-btn").hidden=true}
+  scrollTo(0,0);
+}
+function go(t){location.hash=t==="home"?"lernweg":"station-"+(+t+1)}
+addEventListener("hashchange",route);
+
+/* Wörter-Leiste */
+let dockW="";
+function showDock(w){dockW=w;$("#d-de").textContent=w;$("#d-uk").textContent=GL[w];$("#dock").classList.add("on");speak(w)}
+function hideDock(){$("#dock").classList.remove("on")}
+$("#d-say").onclick=()=>speak(dockW);$("#d-x").onclick=hideDock;
+$("#home-btn").onclick=()=>go("home");
+
+/* ===== Klicks ===== */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,.w");if(!t)return;const d=t.dataset;
+  if(d.say!=null){const s=SAY[d.say];if(s)speak(s[0],s[1]);return}
+  if(d.go!=null){go(d.go);return}
+  if(t.id==="reset"){if(t.dataset.sure){S={done:{},vseen:{},read:{},mseen:{},can:{}};save();home()}else{t.dataset.sure=1;t.textContent="Wirklich alles löschen? Noch einmal tippen. · Видалити все?"}return}
+  if(d.v!=null){const v=VOCAB[d.v];S.vseen[d.v]=1;save();t.classList.add("seen");t.querySelector(".u").textContent=v[1];speak(v[0]);return}
+  if(t.id==="g-start"){G={r:0,p:0,list:shuffle(VOCAB).slice(0,8)};gRound();return}
+  if(t.id==="g-again"){speak(G.cur[0]);return}
+  if(d.gv!=null){const ok=VOCAB[d.gv]===G.cur;$("#game").querySelectorAll("[data-gv]").forEach(b=>b.disabled=true);
+    t.style.background=ok?"var(--sage-p)":"var(--err-p)";if(ok)G.p++;
+    $("#g-fb").innerHTML=`<div class="fb ${ok?"r":"f"}">${ok?"✓ Richtig!":"✗ Das war: "+G.cur[2]} ${G.cur[0]} <small lang="uk">${G.cur[1]}</small></div>`;
+    G.r++;setTimeout(gRound,1600);return}
+  if(t.classList.contains("w")){document.querySelectorAll(".w.hl").forEach(x=>x.classList.remove("hl"));t.classList.add("hl");showDock(d.w);return}
+  if(d.read!=null){S.read[d.read]=1;save();t.className="btn-ok";t.textContent="✓ Gelesen";s2check();return}
+  if(d.qa!=null){const q=QUIZ[Q.i];
+    if(d.qa==="0"){t.classList.add("r");t.parentNode.querySelectorAll("button").forEach(b=>b.disabled=true);
+      $("#qfb").innerHTML=`<div class="fb r">✓ Richtig! <small>${q.ex}</small></div><button class="btn-go" id="qnext" style="margin-top:10px">Weiter ➜</button>`}
+    else{t.classList.add("f");t.disabled=true;$("#qfb").innerHTML=`<div class="fb f">✗ Noch nicht. Versuch es noch einmal! <small lang="uk">Ще ні. Спробуй ще раз! Подивись у текст (станція 2).</small></div>`}return}
+  if(t.id==="qnext"){Q.i++;qRender();return}
+  if(d.sq!=null){const want=SEQ[Q.seq.length];
+    if(SEQ[d.sq]===want){Q.seq.push(want);qRender()}else{t.classList.add("f");$("#qfb").innerHTML=`<div class="fb f">✗ Das kommt später. <small lang="uk">Це буде пізніше. Що відбувається раніше?</small></div>`;setTimeout(()=>t.classList.remove("f"),900)}return}
+  if(d.mk!=null){const m=MK[d.mk];S.mseen[d.mk]=1;save();t.classList.add("seen");
+    $("#mkd").innerHTML=`<div class="detail"><h3>${m.e} ${m.n} ${say(m.n)}</h3>${uk(m.u)}<p class="ex">Beispiel: ${m.x} ${say(m.x)}</p></div>`;
+    if(MK.every((_,i)=>S.mseen[i]))$("#s4end").innerHTML=finish(3,4);return}
+  if(d.yn!=null){const f=FIND[F.i];
+    if(+d.yn===f.y){if(f.y){F.step=1;F.order=null;fRender()}else fNext(f.ex)}
+    else{t.disabled=true;$("#ffb").innerHTML=`<div class="fb f">✗ Schau noch einmal genau. <small lang="uk">${f.y?"Подумай ще раз. Ця ознака є в казці!":"Подумай ще раз. Чи справді є таке число в казці?"}</small></div>`}return}
+  if(d.fs!=null){const f=FIND[F.i];
+    if(d.fs==="0"){t.classList.add("r");fNext(f.ex)}else{t.classList.add("f");t.disabled=true;$("#ffb").innerHTML=`<div class="fb f">✗ Dieser Satz passt nicht. <small lang="uk">Це речення не підходить. Спробуй інше.</small></div>`}return}
+  if(t.id==="fnext"){F.i++;F.step=0;F.order=null;fRender();return}
+  if(d.vw!=null){const v=VERBS[Vb.i];
+    if(d.vw===v.v){t.classList.add("r");t.parentNode.querySelectorAll("button").forEach(b=>b.disabled=true);
+      $("#vfb").innerHTML=`<div class="fb r">✓ Richtig! <b>${v.v}</b> ist das Verb. Grundform: <b>${v.g}</b> <small lang="uk">${v.v} → ${v.g} = ${v.u}</small></div><button class="btn-go" id="vnext" style="margin-top:10px">Weiter ➜</button>`}
+    else{t.classList.add("f");$("#vfb").innerHTML=`<div class="fb f">✗ Das ist kein Verb. <small lang="uk">Це не дієслово. Запитай себе: що хтось робить?</small></div>`;setTimeout(()=>t.classList.remove("f"),900)}return}
+  if(t.id==="vnext"){Vb.i++;vRender();return}
+  if(d.can!=null){const[i,j]=d.can.split("-").map(Number);S.can[i]=j;save();t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));s7check();return}
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("w")){e.preventDefault();e.target.click()}});
+try{speechSynthesis.getVoices()}catch(e){}
+route();
+}
+</script>
+</body>
+</html>
