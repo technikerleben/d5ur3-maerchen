@@ -2906,6 +2906,47 @@
       "**So können Sie helfen:** Erzählen Sie Ihrem Kind ein Märchen aus Ihrer Kindheit – gern in Ihrer Familiensprache – und lassen Sie sich eins erzählen. Fragen Sie: „Wo wird es am gefährlichsten? Wer wird am Ende belohnt?“",
       "**Klassenarbeit:** Den Text dafür schreiben die Kinder nur in der Schule. Bitte helfen Sie nicht beim Schreiben dieses Textes.",
       "**KI-Hinweis:** Die App wurde mit Unterstützung künstlicher Intelligenz (KI) programmiert, die meisten Texte sind KI-generiert. Sie wurden von den Lehrkräften geprüft und werden von ihnen verantwortet."
-    ]
+    ],
+    "a5": {
+      "titel": "Märchen – Lern-App für zu Hause",
+      "schritte": [
+        "Mit der Handy-Kamera scannen. Die App öffnet sich im Browser.",
+        "Teilen-Menü → „Zum Home-Bildschirm“. Dann geht es auch ohne Internet."
+      ],
+      "einfach_hinweis": "Öffnet die einfache Fassung mit kürzeren Übungen.",
+      "regel": "In der Schule ist das Handy **aus** und bleibt in der **Schultasche**. Die App ist zum Lernen **zu Hause**.",
+      "eltern": [
+        "Die App begleitet die Deutsch-Reihe „Märchen“, gerade für die **Weihnachtsferien**. **Freiwillig** und ohne Noten. Keine Anmeldung, keine Werbung, es werden keine Daten gesendet.",
+        "**Klassenarbeit:** Den Text schreiben die Kinder nur in der Schule. Bitte helfen Sie nicht dabei.",
+        "**KI-Hinweis:** Mit KI erstellt, von den Lehrkräften geprüft und verantwortet."
+      ],
+      "sprachen": [
+        [
+          "uk",
+          "Інформація українською: відкрийте застосунок, натисніть {i} угорі праворуч.",
+          "(ШІ)"
+        ],
+        [
+          "ar",
+          "معلومات بالعربية: افتحوا التطبيق واضغطوا على {i} في الأعلى.",
+          "(ذكاء اصطناعي)"
+        ],
+        [
+          "tr",
+          "Türkçe: Uygulamayı açın, sağ üstteki {i} işaretine dokunun.",
+          "(YZ)"
+        ],
+        [
+          "en",
+          "English: open the app and tap {i} at the top right.",
+          "(AI)"
+        ],
+        [
+          "fr",
+          "En français : ouvrez l'application, touchez {i} en haut à droite.",
+          "(IA)"
+        ]
+      ]
+    }
   }
 }

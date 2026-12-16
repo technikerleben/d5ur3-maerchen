@@ -255,4 +255,6 @@ Nach dem Vorbild der Zootiere-Lernapp (gleiche Vorlage, gleicher Datenschutz: ke
 
 **QR-Elternzettel** (`python3 tools/build_qrzettel_f4.py` → `ausgabe/f4/qr/`): `QR_Lernapp_Elternzettel_A4.pdf` und `QR_Lernapp_Elternzettel_Einfach_A4.pdf`, je 2 Seiten A4 in Graustufen, in Originalgröße drucken. Seite 1 für die Eltern (Hinweis auf die Ferien, Datenschutz, Klassenarbeit nur in der Schule, Elterninfo in fünf weiteren Sprachen in der App), Seite 2 acht Schnipsel fürs Heft. Ausgeben vor dem 22.12.
 
+Zusätzlich als **2 × A5** (16.12.2026): `QR_Lernapp_Elternzettel_2xA5.pdf` und `QR_Lernapp_Elternzettel_Einfach_2xA5.pdf`, A4 quer, Seite 1 zwei gleiche A5-Elternzettel (Mitte durchschneiden; gekürzte Texte aus `qrzettel.a5`, Hinweise in fünf Sprachen bleiben), Seite 2 acht Heft-Schnipsel im Querformat.
+
 **Farben der Lern-App (15.12.2026):** Variante „Waldhütte“, damit sie sich von der Zootiere-App abhebt: Tannengrün `#23453C`/`#35665A` (Kopf, Überschriften, Knöpfe), Beerenrot `#82232F`/`#B23A48` (Akzente, Hinweise, Hauptknopf), Pergament `#F7F3E8` (Hintergrund); Grün `#3F7533` bleibt nur für „richtig“. Alle Textfarben mit Kontrast ≥ 5,7 : 1. Werte in `tools/vorlagen/lernapp_vorlage.html` (`:root`), Manifest und Icon in `tools/build_lernapp_f4.py`.
