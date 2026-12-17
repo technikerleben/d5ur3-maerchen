@@ -390,7 +390,7 @@ function viewWeg(){
 /* ---------- Wissen ---------- */
 function viewWissen(part, sub){
   if (part === "lesen" && sub) return viewLesetext(sub);
-  const chips = D.wissen.etappen.map(e => ["e" + e.etappe, "Etappe " + e.etappe]).concat([["lesen", "Märchen lesen"], ["strategien", "Strategien"], ["pruefen", "Märchen-Check"], ["woerter", "Märchenverben"]]);
+  const chips = D.wissen.etappen.map(e => ["e" + e.etappe, "Etappe " + e.etappe]).concat([["lesen", "Märchen lesen"], ["nogo", "Passt nicht ins Märchen"], ["strategien", "Strategien"], ["pruefen", "Märchen-Check"], ["woerter", "Märchenverben"]]);
   let h = '<h1>Wissen</h1><div class="chips" role="tablist">' + chips.map(c => '<a class="chip" href="#/wissen/' + c[0] + '"' + (c[0] === part ? ' aria-current="true"' : "") + '>' + c[1] + '</a>').join("") + '</div>';
   const et = D.wissen.etappen.find(e => "e" + e.etappe === part);
   if (et) {
@@ -416,6 +416,16 @@ function viewWissen(part, sub){
       h += '<a class="exlink" href="#/wissen/lesen/' + t.id + '"><span class="t"><b>' + esc(t.titel) + '</b><span>' + esc(t.kurz) + (t.stopps.length ? ' · ' + n + ' von ' + t.stopps.length + ' Stopps' : "") + '</span></span><span class="badge' + (t.stopps.length && n === t.stopps.length ? " ok" : "") + '" aria-hidden="true">' + ICON_OK + '</span></a>';
     });
     h += '<div class="card calm">' + md(D.lesen.hinweis) + '</div>';
+  } else if (part === "nogo") {
+    const N = D.wissen.nogo;
+    h += '<p class="lead">' + md(N.intro) + '</p><div class="card calm"><span class="label">Prüffrage</span><div><b>' + md(N.prueffrage) + '</b></div><div class="small" style="margin-top:6px">' + md(N.zauber) + '</div></div>';
+    N.gruppen.forEach(g => {
+      h += '<section class="card"><div class="cardhead"><h3>' + esc(g.titel) + '</h3>' + sayBtn(g.titel + ". Passt nicht: " + g.nein.join(", ") + ". Besser: " + g.ja.join(", ")) + '</div>';
+      h += '<span class="label" style="color:var(--rust-dark)">Passt nicht</span><div>' + g.nein.map(esc).join(" · ") + '</div>';
+      if (g.ausnahme) h += '<div class="small" style="margin-top:4px">' + md(g.ausnahme) + '</div>';
+      h += '<span class="label" style="color:var(--sage-dark)">Besser im Märchen</span><div>' + g.ja.map(esc).join(" · ") + '</div></section>';
+    });
+    h += '<div class="card calm">' + md(N.abschluss) + '</div>';
   } else if (part === "strategien") {
     h += '<p class="lead">' + md(D.wissen.strategien_intro) + '</p>';
     D.wissen.strategien.forEach((k, ki) => {

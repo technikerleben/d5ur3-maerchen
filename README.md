@@ -62,7 +62,7 @@ Unterrichtsreihe 3 im Jahrgang 5 (Aufgabentyp 6, produktionsorientiertes Schreib
 | Wahlzeit: Lernweg (+F), Wahlhilfe, Projekte P1–P3, Reinschriftvorlage Märchenbuch | erstellt 19.10.2026 (`python3 tools/build_wahlzeit.py` → `ausgabe/wahlzeit/`) |
 | Kontroll-Kiosk Blatt 1–11, Training 12–13 | erstellt 19.10.2026 (`python3 tools/build_kiosk.py` → `apps/kontroll-kiosk/index.html`, offline, ohne Kinderdaten) |
 | Auswertungs-App LEK (K1–K6, 0–4 Punkte, Gewichtung, Notenschlüssel) | erstellt 19.10.2026 (`python3 tools/build_auswertung.py` → `apps/auswertung-lek/index.html`) |
-| Lern-App für zu Hause F4 (Mein Weg, Wissen, Märchen lesen, 16 Übungen, 6 Spiele, Zuhause, Elterninfo in 6 Sprachen) | erstellt 15.12.2026 (`python3 tools/build_lernapp_f4.py` → `lernapp/`) |
+| Lern-App für zu Hause F4 (Mein Weg, Wissen, Märchen lesen, Passt nicht ins Märchen, 17 Übungen, 6 Spiele, Zuhause, Elterninfo in 6 Sprachen) | erstellt 15.12.2026 (`python3 tools/build_lernapp_f4.py` → `lernapp/`) |
 | Auswertungs-App Klassenarbeit F4 (K1–K7, 100 Punkte, Bewertungsbogen der Kollegin + Schreibplan, Variante A) | erstellt 13.12.2026 (`python3 tools/build_auswertung_f4.py` → `apps/auswertung-klassenarbeit/index.html`) |
 | Druckpakete und Druckplan W1–W6 | erstellt 19.10.2026 (`python3 tools/build_pakete.py` → `ausgabe/pakete/`, ZIP nicht im Repo) |
 

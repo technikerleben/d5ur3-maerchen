@@ -198,7 +198,7 @@ def daten() -> dict:
         "app": app["app"], "start": app["start"], "elterninfo": app["elterninfo"], "stand": date.today().strftime("%d.%m.%Y"),
         "weg": weg,
         "wissen": {"etappen": wissen_et, "strategien": strat, "strategien_intro": app["wissen"]["strategien_intro"],
-                   "checkliste": checkliste, "check_intro": app["wissen"]["check_intro"], "woerter": woerter},
+                   "checkliste": checkliste, "check_intro": app["wissen"]["check_intro"], "woerter": woerter, "nogo": app["wissen"]["nogo"]},
         "lesen": lesen,
         "uebungen": app["uebungen"], "detektiv_rueckmeldung": app["detektiv_rueckmeldung"],
         "etappen_namen": app["etappen_namen"], "etappen_zusatz": app["etappen_zusatz"],
@@ -473,7 +473,7 @@ def browsertest(data: dict, shots: Path | None = None):
 
         lese_ids = [t["id"] for t in data["lesen"]["texte"]]
         for tab in ["weg", "wissen/e1", "wissen/e2", "wissen/lesen"] + ["wissen/lesen/" + i for i in lese_ids] + [
-                "wissen/strategien", "wissen/pruefen", "wissen/woerter", "ueben", "raetsel", "raetsel/buchstaben", "raetsel/silben",
+                "wissen/nogo", "wissen/strategien", "wissen/pruefen", "wissen/woerter", "ueben", "raetsel", "raetsel/buchstaben", "raetsel/silben",
                 "raetsel/memory", "raetsel/suchsel", "raetsel/werbinich", "raetsel/wuerfel", "zuhause", "info"]:
             geh(pg, base + "#/" + tab)
             pg.wait_for_timeout(120)

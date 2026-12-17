@@ -578,6 +578,227 @@
         ]
       ],
       "achtung": "In der wörtlichen Rede darf das Präsens stehen: *„Ich **habe** Hunger“, sagte das Kind.*"
+    },
+    "nogo": {
+      "intro": "Ein Märchen spielt **vor langer Zeit**. Manche Dinge gab es damals noch nicht. Wenn sie in deinem Märchen vorkommen, klingt es nicht mehr wie ein Märchen. Hier findest du, was nicht passt, und was du stattdessen nehmen kannst.",
+      "prueffrage": "Gab es das schon vor 200 Jahren? Wenn nicht, ersetze es durch ein Märchending.",
+      "zauber": "Zauber ist erlaubt, auch wenn es ihn in Wirklichkeit nicht gibt: Feen, Hexen, Zauberspiegel und sprechende Tiere gehören ins Märchen. Technik von heute gehört nicht hinein.",
+      "gruppen": [
+        {
+          "titel": "Handy und Elektronik",
+          "nein": [
+            "Smartphone",
+            "Tablet",
+            "Computer",
+            "Internet",
+            "Fernseher",
+            "Spielkonsole",
+            "Kopfhörer",
+            "Kamera",
+            "Taschenlampe",
+            "Strom und Steckdose",
+            "Roboter"
+          ],
+          "ja": [
+            "Zauberspiegel, der alles zeigt",
+            "ein Vogel bringt eine Nachricht",
+            "ein Brief mit Siegel",
+            "Kerze, Laterne, Fackel",
+            "Glühwürmchen",
+            "eine Kristallkugel"
+          ]
+        },
+        {
+          "titel": "Fahrzeuge",
+          "nein": [
+            "Auto",
+            "Bus",
+            "Zug",
+            "Flugzeug",
+            "Hubschrauber",
+            "Motorrad",
+            "E-Roller",
+            "Fahrrad",
+            "Rakete"
+          ],
+          "ja": [
+            "Pferd",
+            "Kutsche",
+            "Esel",
+            "Boot oder Floß",
+            "Siebenmeilenstiefel",
+            "ein großer Vogel, der dich trägt",
+            "fliegender Teppich"
+          ]
+        },
+        {
+          "titel": "Weltraum und Science-Fiction",
+          "nein": [
+            "Außerirdische",
+            "UFOs",
+            "Raumschiffe",
+            "Laserschwerter",
+            "Zeitmaschine",
+            "Monster aus dem Labor"
+          ],
+          "ja": [
+            "Riesen",
+            "Zwerge",
+            "Feen",
+            "Drachen",
+            "ein Stern, der vom Himmel fällt",
+            "eine Tür in eine andere Welt"
+          ]
+        },
+        {
+          "titel": "Waffen",
+          "nein": [
+            "Pistole",
+            "Gewehr",
+            "Panzer",
+            "Bomben",
+            "Granaten"
+          ],
+          "ausnahme": "**Ausnahme:** Ein **Jäger** darf ein Gewehr (eine Flinte) haben. So ist es auch in den Märchen der Brüder Grimm.",
+          "ja": [
+            "Schwert",
+            "Pfeil und Bogen",
+            "Speer",
+            "Axt des Holzfällers",
+            "Steinschleuder",
+            "eine List statt einer Waffe"
+          ]
+        },
+        {
+          "titel": "Berufe von heute",
+          "nein": [
+            "Polizist",
+            "Feuerwehrfrau",
+            "Pilotin",
+            "Arzt im Krankenhaus",
+            "Programmierer",
+            "Influencerin",
+            "YouTuber",
+            "Busfahrer",
+            "Verkäuferin im Supermarkt"
+          ],
+          "ja": [
+            "König und Königin",
+            "Müller",
+            "Schneider",
+            "Schmied",
+            "Jäger",
+            "Hirtin",
+            "Fischer",
+            "Soldat",
+            "Köchin",
+            "Holzfäller",
+            "Kaufmann",
+            "weise Frau"
+          ]
+        },
+        {
+          "titel": "Orte von heute",
+          "nein": [
+            "Supermarkt",
+            "Kino",
+            "Krankenhaus",
+            "Flughafen",
+            "Bahnhof",
+            "Hochhaus",
+            "Freizeitpark",
+            "Fußballstadion",
+            "Straße mit Ampel"
+          ],
+          "ja": [
+            "Schloss",
+            "Burg",
+            "Hütte",
+            "Mühle",
+            "Wald",
+            "Brunnen",
+            "Turm",
+            "Markt",
+            "Wirtshaus",
+            "Höhle"
+          ]
+        },
+        {
+          "titel": "Essen, Medizin und Dinge von heute",
+          "nein": [
+            "Pizza",
+            "Pommes",
+            "Cola",
+            "Tabletten",
+            "Spritze",
+            "Plastiktüte",
+            "Geld aus dem Automaten"
+          ],
+          "ja": [
+            "Brot",
+            "Apfel",
+            "Brei",
+            "Kuchen",
+            "Wein und Wasser",
+            "Heilkraut",
+            "Zaubertrank",
+            "Goldstücke und Taler"
+          ]
+        },
+        {
+          "titel": "Echte Namen, Orte und Zeiten",
+          "nein": [
+            "genaue Jahreszahl",
+            "Uhrzeit",
+            "Dortmund oder andere echte Städte",
+            "echte Menschen und Stars",
+            "Fußballvereine",
+            "Markennamen"
+          ],
+          "ja": [
+            "Es war einmal …",
+            "vor langer Zeit",
+            "in einem fernen Land",
+            "hinter den sieben Bergen",
+            "eines Tages",
+            "um Mitternacht"
+          ]
+        },
+        {
+          "titel": "Figuren aus Filmen und Spielen",
+          "nein": [
+            "Superhelden",
+            "Figuren aus Videospielen",
+            "Figuren aus Zeichentrick- und Kinofilmen"
+          ],
+          "ja": [
+            "eigene Märchenfiguren: eine kluge Müllerstochter, ein mutiger Hirte, eine listige Füchsin, ein Zauberer im Turm"
+          ]
+        },
+        {
+          "titel": "Sprache von heute",
+          "nein": [
+            "cool",
+            "okay",
+            "chillen",
+            "krass",
+            "Digga",
+            "Emojis",
+            "voll",
+            "mega"
+          ],
+          "ja": [
+            "sprach, rief, flüsterte",
+            "wunderschön",
+            "sogleich",
+            "fürwahr",
+            "da",
+            "geschwind",
+            "von Herzen"
+          ]
+        }
+      ],
+      "abschluss": "Beim **Märchen-Check** fragst du dich: Klingt mein Text wie ein Märchen? Wenn etwas aus der Liste „Passt nicht“ darin steht, ersetze es."
     }
   },
   "lesen": {
@@ -1576,6 +1797,72 @@
         {
           "falsch": "Die Prinzessin sieht den Frosch und erschrickt.",
           "richtig": "Die Prinzessin sah den Frosch und erschrak."
+        }
+      ]
+    },
+    {
+      "id": "e2-passt",
+      "etappe": 2,
+      "typ": "auswahl",
+      "titel": "Passt das ins Märchen?",
+      "kurz": "Dinge von heute erkennen",
+      "intro": "Ein Kind hat diese Sätze für sein Märchen geschrieben. Passt der Satz ins Märchen?",
+      "siehe": "Wissen · Passt nicht ins Märchen",
+      "optionen": [
+        [
+          "ja",
+          "passt"
+        ],
+        [
+          "nein",
+          "passt nicht"
+        ]
+      ],
+      "items": [
+        {
+          "text": "*Die Prinzessin schrieb ihrem Vater schnell eine Nachricht auf dem Handy.*",
+          "richtig": "nein",
+          "erklaerung": "Handys gab es damals nicht. Besser: *Sie schickte eine weiße Taube mit einem Brief.*"
+        },
+        {
+          "text": "*Der Jäger nahm seine Flinte und ging in den Wald.*",
+          "richtig": "ja",
+          "erklaerung": "Ein Jäger darf im Märchen ein Gewehr haben."
+        },
+        {
+          "text": "*Plötzlich landete ein UFO auf der Wiese vor dem Schloss.*",
+          "richtig": "nein",
+          "erklaerung": "UFOs gehören zur Science-Fiction. Besser: *Plötzlich stand ein Riese auf der Wiese.*"
+        },
+        {
+          "text": "*Der Müller ritt auf seinem Esel zum Markt.*",
+          "richtig": "ja",
+          "erklaerung": "Müller, Esel und Markt passen in ein Märchen."
+        },
+        {
+          "text": "*Die Hexe war voll krass drauf.*",
+          "richtig": "nein",
+          "erklaerung": "„voll krass“ ist Sprache von heute. Besser: *Die Hexe war böse und voller Zorn.*"
+        },
+        {
+          "text": "*Der Junge rief die Polizei, und sie kam mit Blaulicht.*",
+          "richtig": "nein",
+          "erklaerung": "Polizei mit Blaulicht gab es damals nicht. Besser: *Er lief zum König, und die Wachen kamen.*"
+        },
+        {
+          "text": "*Die Fee schwang ihren Zauberstab, und der Kürbis wurde zur Kutsche.*",
+          "richtig": "ja",
+          "erklaerung": "Zauber ist erlaubt, auch wenn es ihn in Wirklichkeit nicht gibt."
+        },
+        {
+          "text": "*Am 3. März 2024 fuhr der Prinz mit dem Auto nach Dortmund.*",
+          "richtig": "nein",
+          "erklaerung": "Genaue Zeit, echte Stadt, Auto: Das passt nicht. Besser: *Eines Tages ritt der Prinz in ein fernes Land.*"
+        },
+        {
+          "text": "*Die kranke Königin trank einen Zaubertrank aus Heilkräutern.*",
+          "richtig": "ja",
+          "erklaerung": "Heilkräuter und Zaubertrank passen. Tabletten würden nicht passen."
         }
       ]
     },

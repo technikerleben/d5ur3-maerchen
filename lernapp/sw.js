@@ -1,5 +1,5 @@
 /* Service Worker der Lern-App: speichert die App für die Offline-Nutzung. */
-const CACHE = "maerchen-lernapp-d31bc935ce";
+const CACHE = "maerchen-lernapp-b2065a7c29";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
