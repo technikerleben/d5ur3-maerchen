@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film rehberi · Tischlein deck dich</title>
+<meta name="claude:search" content="Türkische Filmhilfe zum Märchenfilm „Tischlein deck dich“ (WDR 2008) für eine Schülerin, die nur Türkisch spricht: Figuren, Zauberdinge, Handlung in 11 Szenen passend zum Beobachtungsbogen, Wörter mit Vorlesefunktion, Wörterliste zum Bogen und ein kurzes Quiz.">
+<style>
+:root{color-scheme:light;--slate-d:#2C3D4C;--slate:#3E5668;--slate-m:#6A8599;--slate-p:#D0DCE6;--slate-g:#EEF3F7;--rust-d:#9E4E22;--rust:#D97A4A;--rust-p:#F5DDD1;--rust-g:#FBF0EB;--sage-d:#4D8B3F;--sage:#7DBB6F;--sage-p:#DDF0D8;--err:#C0392B;--err-p:#FDECEA;--err-t:#7A1B14;--bg:#F5F4F1;--ink:#1E2A35;--muted:#5A6A78;--line:#D4D0C8;--sh:rgba(62,86,104,.12)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 -apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px;border-radius:6px}
+button{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--slate);background:#fff;color:var(--slate-d);padding:6px 14px;font-weight:600}
+.wrap{max-width:980px;margin:0 auto;padding:16px 20px}
+header{background:var(--slate);color:#fff}
+header h1{font-size:clamp(24px,3.6vw,32px);line-height:1.15}
+header .de{color:var(--slate-p);font-size:16px}
+nav{position:sticky;top:0;z-index:4;background:var(--slate-d)}
+nav .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+nav a:hover{background:rgba(255,255,255,.25)}
+section{scroll-margin-top:70px;margin:22px 0 30px}
+h2{font-size:25px;line-height:1.2;color:var(--slate-d);margin-bottom:4px}
+h2 small{display:block;font-size:16px;font-weight:400;color:var(--muted)}
+.intro{background:var(--rust-g);border-left:6px solid var(--rust);border-radius:0 14px 14px 0;padding:14px 18px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:12px}
+.card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px var(--sh)}
+.card h3{font-size:20px;color:var(--slate-d);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .ic{font-size:28px}
+.card .tr-name{font-size:15px;color:var(--muted);font-weight:400}
+.say{border:none;background:var(--slate-p);font-size:18px;padding:2px 10px;min-height:36px;min-width:40px}
+.magic{border-left:6px solid var(--rust)}
+.spruch{display:inline-block;margin-top:8px;background:var(--rust-p);border-radius:8px;padding:4px 10px;font-weight:700}
+.scene{display:grid;grid-template-columns:62px 1fr;gap:14px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px var(--sh);margin-top:12px}
+.scene .num{width:56px;height:56px;border-radius:50%;background:var(--slate-p);display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--slate-d)}
+.scene.hp{border:3px solid var(--rust)}
+.scene.hp .num{background:var(--rust);color:#fff}
+.step{display:inline-block;font-size:14px;font-weight:700;background:var(--sage-p);color:#2D5C25;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.scene.hp .step{background:var(--rust-p);color:var(--rust-d)}
+.scene p.trtx{font-size:18px}
+.scene .detx{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:16px;display:flex;gap:8px;align-items:flex-start}
+.scene .detx span{flex:1}
+.arc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.arc div{flex:1 1 110px;background:#fff;border-radius:10px;padding:8px;text-align:center;box-shadow:0 1px 6px var(--sh);font-size:15px}
+.arc b{display:block;font-size:22px;color:var(--slate-d)}
+.arc .h{background:var(--rust-p)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px var(--sh);margin-top:12px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--slate-g);text-align:left;vertical-align:middle}
+th{background:var(--slate-g);font-size:15px;color:var(--slate-d)}
+td.de{font-weight:700;white-space:nowrap}
+td.sp{width:56px}
+.q{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px var(--sh);margin-top:12px}
+.q .row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.q button.ok{background:var(--sage-p);border-color:var(--sage-d)}
+.q button.no{background:var(--err-p);border-color:var(--err)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:0 10px 10px 0;font-weight:600}
+.fb.r{background:var(--sage-p);border-left:5px solid var(--sage-d);color:#2D5C25}
+.fb.f{background:var(--err-p);border-left:5px solid var(--err);color:var(--err-t)}
+#score{margin-top:14px;font-size:20px;font-weight:700;color:var(--slate-d)}
+footer{color:var(--muted);font-size:14px;padding:20px 0 40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <h1>Film rehberi: „Tischlein deck dich“</h1>
+  <div>Sihirli sofra, altın eşek ve torbadan çıkan sopa</div>
+  <div class="de" lang="de">Filmhilfe auf Türkisch · Märchenfilm (WDR, 2008, ca. 1 Stunde)</div>
+</div></header>
+
+<nav aria-label="Bölümler"><div class="wrap">
+  <a href="#kisiler">1 Kişiler</a>
+  <a href="#esyalar">2 Sihirli eşyalar</a>
+  <a href="#hikaye">3 Hikâye</a>
+  <a href="#kelimeler">4 Kelimeler</a>
+  <a href="#kagit">5 Çalışma kağıdı</a>
+  <a href="#test">6 Test</a>
+</div></nav>
+
+<main class="wrap">
+
+<div class="intro">
+  <p><b>Merhaba!</b> Bugün sınıfta bir masal filmi izliyoruz. Film Almanca. Bu sayfa filmi anlamana yardım eder.</p>
+  <p>Önce <b>kişileri</b> ve <b>sihirli eşyaları</b> oku. Sonra <b>hikâyeyi</b> adım adım oku. Film sırasında sayfaya tekrar bakabilirsin.</p>
+  <p>🔊 düğmesine basınca kelimeyi Almanca duyarsın.</p>
+</div>
+
+<section id="kisiler">
+  <h2>1 · Kişiler <small lang="de">Die Figuren</small></h2>
+  <div class="grid">
+    <div class="card"><h3><span class="ic">👦</span><span lang="de">Max</span></h3><p><b>Hikâyenin kahramanı.</b> Üç kardeşin en küçüğü. Lotte'yi seviyor. Herkes onu çok genç ve beceriksiz sanıyor.</p></div>
+    <div class="card"><h3><span class="ic">👨</span><span lang="de">der Vater</span> <button class="say" data-de="der Vater" aria-label="Almanca dinle">🔊</button><span class="tr-name">baba</span></h3><p>Max'in babası. Biraz sert ve mutsuz. Keçinin yalanına inanıyor.</p></div>
+    <div class="card"><h3><span class="ic">👨‍👦</span><span lang="de">Emil und Jockel</span></h3><p>Max'in iki ağabeyi. Bir meslek öğrenmek için yola çıkıyorlar. Biri marangoz, biri değirmenci oluyor.</p></div>
+    <div class="card"><h3><span class="ic">🐐</span><span lang="de">die Ziege Berta</span> <button class="say" data-de="die Ziege" aria-label="Almanca dinle">🔊</button><span class="tr-name">keçi Berta</span></h3><p><b>Konuşan bir keçi.</b> Yalan söylüyor: „Bana yemek vermediler!“ Bu yüzden baba Max'e kızıyor.</p></div>
+    <div class="card"><h3><span class="ic">👧</span><span lang="de">Lotte</span></h3><p>Komşu kızı. Max'i seviyor ve onun dönmesini bekliyor.</p></div>
+    <div class="card"><h3><span class="ic">🎩</span><span lang="de">Johann</span></h3><p>Zengin ama biraz saf bir adam. Lotte'nin annesi, Lotte'nin onunla evlenmesini istiyor, çünkü aile fakir.</p></div>
+    <div class="card"><h3><span class="ic">👩</span><span lang="de">Imme</span></h3><p>Lotte'nin annesi.</p></div>
+    <div class="card"><h3><span class="ic">🧵</span><span lang="de">die Schneidersleute</span> <button class="say" data-de="der Schneider" aria-label="Almanca dinle">🔊</button><span class="tr-name">terzi ve karısı</span></h3><p>Fakir bir terzi çifti. Max onların yanında terzilik öğreniyor. <b>Max'e yardım ediyorlar.</b></p></div>
+    <div class="card"><h3><span class="ic">🍺</span><span lang="de">die Wirtsleute</span> <button class="say" data-de="der Wirt" aria-label="Almanca dinle">🔊</button><span class="tr-name">hancı ve karısı</span></h3><p>Bir hanları var (yemek yenen ve uyunan bir ev). <b>Çok açgözlüler.</b> Sihirli eşyaları çalıyorlar.</p></div>
+    <div class="card"><h3><span class="ic">🗡️</span><span lang="de">die Räuber</span> <button class="say" data-de="die Räuber" aria-label="Almanca dinle">🔊</button><span class="tr-name">haydutlar</span></h3><p>Ormanda Max'e saldırıyorlar.</p></div>
+    <div class="card"><h3><span class="ic">🐕</span><span lang="de">der Hund</span> <button class="say" data-de="der Hund" aria-label="Almanca dinle">🔊</button><span class="tr-name">köpek</span></h3><p>Max yolda aç, küçük bir köpek buluyor.</p></div>
+  </div>
+</section>
+
+<section id="esyalar">
+  <h2>2 · Sihirli eşyalar <small lang="de">Die Zauberdinge</small></h2>
+  <div class="grid">
+    <div class="card magic"><h3><span class="ic">🍽️</span><span lang="de">das Tischlein deck dich</span> <button class="say" data-de="Tischlein, deck dich!" aria-label="Almanca dinle">🔊</button></h3><p>Küçük, sihirli bir masa. Sihirli sözü söyleyince masa kendi kendine kurulur. Üstünde en güzel yemekler olur.</p><span class="spruch" lang="de">„Tischlein, deck dich!“</span><p><small>= Masacık, kurul!</small></p></div>
+    <div class="card magic"><h3><span class="ic">🫏</span><span lang="de">der Goldesel</span> <button class="say" data-de="der Goldesel" aria-label="Almanca dinle">🔊</button></h3><p>Sihirli bir eşek. Sihirli sözü duyunca <b>altın paralar</b> düşürür.</p><p><small><span lang="de">Gold</span> = altın · <span lang="de">Esel</span> = eşek</small></p></div>
+    <div class="card magic"><h3><span class="ic">🪵</span><span lang="de">der Knüppel aus dem Sack</span> <button class="say" data-de="Knüppel, aus dem Sack!" aria-label="Almanca dinle">🔊</button></h3><p>Torbadaki sihirli sopa. Sahibine kötülük yapmak isteyen herkesi döver.</p><span class="spruch" lang="de">„Knüppel, aus dem Sack!“</span><p><small>= Sopa, torbadan çık!</small></p></div>
+  </div>
+</section>
+
+<section id="hikaye">
+  <h2>3 · Hikâye adım adım <small lang="de">Die Handlung in 11 Szenen</small></h2>
+  <p>Numaralar çalışma kağıdındaki sahnelerle aynı. Her sahnenin altında kağıttaki Almanca cümle var.</p>
+  <div class="arc" aria-label="Masalın gerilim eğrisi">
+    <div><b>J</b>Giriş<br><small>Kim? Nerede?</small></div>
+    <div><b>W</b>İstek</div>
+    <div><b>A</b>Sorun</div>
+    <div><b>D</b>Denemeler</div>
+    <div class="h"><b>D</b>Doruk noktası<br><small>en tehlikeli yer</small></div>
+    <div><b>A</b>Çözüm</div>
+    <div><b>A</b>Son</div>
+  </div>
+  <div id="scenes"></div>
+</section>
+
+<section id="kelimeler">
+  <h2>4 · Önemli kelimeler <small lang="de">Wichtige Wörter</small></h2>
+  <table><thead><tr><th lang="de">Deutsch</th><th>Türkçe</th><th class="sp"></th></tr></thead><tbody id="words"></tbody></table>
+</section>
+
+<section id="kagit">
+  <h2>5 · Çalışma kağıdındaki kelimeler <small lang="de">Wörter auf dem Beobachtungsbogen</small></h2>
+  <p>Kağıtta sadece çarpı koyuyorsun (<span lang="de">ankreuzen</span>). Yazmana gerek yok. Bu kelimeler sana yardım eder.</p>
+  <table><thead><tr><th lang="de">Deutsch</th><th>Türkçe</th></tr></thead><tbody id="sheet"></tbody></table>
+</section>
+
+<section id="test">
+  <h2>6 · Küçük test <small lang="de">Quiz</small></h2>
+  <p>Film bittikten sonra: Doğru mu, yanlış mı?</p>
+  <div id="quiz"></div>
+  <div id="score" aria-live="polite"></div>
+</section>
+
+</main>
+<footer><div class="wrap">HBG Dortmund · Deutsch 5 · Märchen. Hiçbir veri kaydedilmez. · <a href="../../">Startseite</a></div></footer>
+
+<script>
+const SCENES = [
+  {s:"J · Giriş", tr:"Max küçük bir köyde yaşıyor: babası, iki ağabeyi ve keçi Berta ile. Max komşu kızı Lotte'yi seviyor.", de:"Max lebt mit dem Vater, zwei Brüdern und der Ziege Berta in einem kleinen Dorf. Er mag Lotte."},
+  {s:"W · İstek", tr:"Ağabeyler bir meslek öğrenmek için dünyaya açılıyor. Max de gitmek ve neler yapabildiğini göstermek istiyor. Ama baba „Sen daha çok gençsin“ diyor.", de:"Max möchte wie seine Brüder in die Welt ziehen und zeigen, was er kann."},
+  {s:"A · Sorun", tr:"Max keçiyi otlatıyor. Keçi „Doydum“ diyor. Ama sonra babaya yalan söylüyor: „Hiçbir şey yemedim!“ Baba Max'e çok kızıyor. Max üzgün, evden gidiyor.", de:"Die Ziege lügt. Der Vater schimpft mit Max. Max zieht enttäuscht los."},
+  {s:"D · Denemeler", tr:"Ormanda haydutlar Max'e saldırıyor. Max bir hileyle kaçıyor. Yolda aç bir köpek buluyor.", de:"Räuber überfallen Max im Wald. Mit einem Trick entkommt er."},
+  {s:"D · Denemeler", tr:"Max köpek için terzinin pastasını alıyor. Sonra pastayı geri getirip özür diliyor. Terzi ve karısı bunu çok beğeniyor. Max onların yanında terzilik öğreniyor. Yeni bir pantolon icat ediyor: askılı pantolon (<span lang=\"de\">Latzhose</span>). Herkes bu pantolonu istiyor. Vedada terziler Max'e sihirli sopayı hediye ediyor.", de:"Max lernt beim Schneider. Zum Abschied bekommt er den Knüppel aus dem Sack."},
+  {s:"A · Sorun", tr:"Bu sırada köyde: Lotte'nin ailesinin parası yok. Annesi, Lotte'nin zengin Johann ile evlenmesini istiyor. Ama Lotte istemiyor ve Max'i bekliyor.", de:"Lotte soll den reichen Johann heiraten."},
+  {s:"A · Sorun", tr:"Ağabeyler de ustalarından hediye alıyor: sihirli masa ve altın eşek. Eve dönerken bir handa kalıyorlar. Hancı ve karısı gece sihirli eşyaları gizlice sahte eşyalarla değiştiriyor.", de:"Im Wirtshaus tauschen die Wirtsleute Tischlein und Goldesel heimlich aus."},
+  {s:"D · Denemeler", tr:"Ormanda kardeşler Max ile karşılaşıyor. Sihirli eşyaları göstermek istiyorlar, ama çalışmıyor! Eşyaların sahte olduğunu anlıyorlar. Geri almaya çalışıyorlar, ama başaramıyorlar.", de:"Die Brüder wollen ihre Geschenke zurückholen. Es klappt nicht."},
+  {s:"D · Doruk noktası", hp:true, tr:"Max hana gidiyor. Hancılara torbasında çok değerli bir şey olduğunu söylüyor. Gece hancılar torbayı çalmak istiyor. Max bağırıyor: „<span lang=\"de\">Knüppel, aus dem Sack!</span>“ Sopa hancıları dövüyor. <b>Filmin en heyecanlı yeri!</b>", de:"In der Nacht wollen die Wirtsleute Max den Sack stehlen: „Knüppel, aus dem Sack!“"},
+  {s:"A · Çözüm", tr:"Hancılar sihirli masayı ve altın eşeği geri veriyor.", de:"Die Wirtsleute geben Tischlein und Goldesel zurück."},
+  {s:"A · Son", tr:"Kardeşler eve dönüyor ve kutlama yapıyor. Baba keçinin yalanını anlıyor ve Max'ten özür diliyor. Max ve Lotte evleniyor. Baba ile Lotte'nin annesi Imme de birbirini buluyor. Herkes mutlu.", de:"Der Vater entschuldigt sich. Max und Lotte heiraten. Alle feiern."}
+];
+
+const WORDS = [
+  ["der Bruder","erkek kardeş"],["die Ziege","keçi"],["der Vater","baba"],["der Tisch","masa"],
+  ["das Tischlein","küçük masa, masacık"],["der Esel","eşek"],["das Gold","altın"],["der Knüppel","sopa"],
+  ["der Sack","torba, çuval"],["der Schneider","terzi"],["der Wirt","hancı"],["das Wirtshaus","han"],
+  ["der Räuber","haydut"],["der Wald","orman"],["die Hose","pantolon"],["lügen","yalan söylemek"],
+  ["schimpfen","azarlamak, kızmak"],["stehlen","çalmak"],["zurückgeben","geri vermek"],
+  ["sich entschuldigen","özür dilemek"],["heiraten","evlenmek"],["feiern","kutlamak"]
+];
+
+const SHEET = [
+  ["ankreuzen","çarpı koymak, işaretlemek"],["ja · nein","evet · hayır"],["das Merkmal","özellik"],
+  ["Wo im Film?","Filmde nerede?"],["„Es war einmal …“","„Bir varmış, bir yokmuş …“"],
+  ["die unbestimmte Zeit","belirsiz zaman (hangi yıl, bilmiyoruz)"],["der unbestimmte Ort","belirsiz yer (yerin adı yok)"],
+  ["Gut und Böse","iyi ve kötü"],["die Zahl 3 · die Zahl 7","üç sayısı · yedi sayısı"],["die Magie","sihir, büyü"],
+  ["das sprechende Tier","konuşan hayvan"],["die Verwandlung","dönüşüm (biri başka bir şeye dönüşüyor)"],
+  ["die Prüfung","sınav, zor görev"],["Sprüche","sihirli sözler"],
+  ["die Verkleinerung (-chen, -lein)","küçültme eki: Tisch → Tischlein (masa → masacık)"],
+  ["die Belohnung","ödül"],["die Bestrafung","ceza"],
+  ["„Und wenn sie nicht gestorben sind …“","„Onlar ermiş muradına …“ (masalın sonu)"],
+  ["die Szene","sahne"],["die Einleitung","giriş"],["der Wunsch","istek"],["das Problem","sorun"],
+  ["die Versuche","denemeler"],["der Höhepunkt","doruk noktası (en heyecanlı yer)"],["die Lösung","çözüm"],
+  ["der Schluss","son"],["der Held","kahraman"],["der Gegenspieler","karşı taraf, kötü kişi"],["der Helfer","yardımcı"],
+  ["Vorsicht: Nicht alles stimmt!","Dikkat: Her şey doğru değil!"]
+];
+
+const QUIZ = [
+  ["Max üç kardeşin en büyüğü.", false, "Max en küçük kardeş."],
+  ["Keçi Berta babaya yalan söylüyor.", true, "Keçi „Hiçbir şey yemedim!“ diyor ama doymuştu."],
+  ["Max terzinin yanında terzilik öğreniyor.", true, "Terzi ve karısı ona yardım ediyor."],
+  ["Hancı ve karısı sihirli masayı ve altın eşeği çalıyor.", true, "Onları gizlice sahte eşyalarla değiştiriyorlar."],
+  ["Max sihirli eşyaları sihirli sopa ile geri alıyor.", true, "„Knüppel, aus dem Sack!“ – sopa hancıları dövüyor."],
+  ["Sonunda Lotte zengin Johann ile evleniyor.", false, "Lotte Max ile evleniyor."]
+];
+
+const deVoice = () => (speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('de')) || null);
+function speak(t){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang='de-DE'; u.rate=0.85;
+  const v = deVoice(); if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sayBtn = t => `<button class="say" data-de="${esc(t)}" aria-label="Almanca dinle">🔊</button>`;
+
+document.getElementById('scenes').innerHTML = SCENES.map((x,i) => `
+  <div class="scene${x.hp?' hp':''}">
+    <div class="num">${i+1}</div>
+    <div><span class="step">${x.s}</span>
+      <p class="trtx">${x.tr}</p>
+      <div class="detx" lang="de">${sayBtn(x.de)}<span>${esc(x.de)}</span></div>
+    </div>
+  </div>`).join('');
+
+document.getElementById('words').innerHTML = WORDS.map(([d,t]) =>
+  `<tr><td class="de" lang="de">${esc(d)}</td><td>${esc(t)}</td><td class="sp">${sayBtn(d)}</td></tr>`).join('');
+
+document.getElementById('sheet').innerHTML = SHEET.map(([d,t]) =>
+  `<tr><td class="de" lang="de">${esc(d)}</td><td>${esc(t)}</td></tr>`).join('');
+
+let right = 0, answered = 0;
+document.getElementById('quiz').innerHTML = QUIZ.map(([q],i) => `
+  <div class="q" id="q${i}"><p><b>${i+1}.</b> ${esc(q)}</p>
+    <div class="row"><button class="ok" data-q="${i}" data-a="1">✔ Doğru</button><button class="no" data-q="${i}" data-a="0">✘ Yanlış</button></div>
+    <div class="fbh"></div></div>`).join('');
+
+document.addEventListener('click', e => {
+  const s = e.target.closest('.say'); if(s){ speak(s.dataset.de); return; }
+  const b = e.target.closest('.q button'); if(!b) return;
+  const i = +b.dataset.q, box = document.getElementById('q'+i);
+  if(box.dataset.done) return;
+  box.dataset.done = 1; answered++;
+  const ok = (b.dataset.a === '1') === QUIZ[i][1];
+  if(ok) right++;
+  box.querySelectorAll('button').forEach(x => x.disabled = true);
+  box.querySelector('.fbh').innerHTML = `<div class="fb ${ok?'r':'f'}">${ok?'Bravo! 🎉':'Maalesef olmadı.'} ${esc(QUIZ[i][2])}</div>`;
+  if(answered === QUIZ.length) document.getElementById('score').textContent = `${right} / ${QUIZ.length} doğru. Aferin!`;
+});
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+</script>
+</body>
+</html>
